@@ -12,7 +12,7 @@
 > **Khai báo Phạm vi & Tính trung thực Dữ liệu (Anti-AI-Cheat Disclosure):**
 > - **Quy mô mẫu thực tế:** Chỉ thực hiện được **`3 / 7` người tham gia chính thức (`P1`, `P2`, `P3`)** và **`0 / 1` phiên Pilot** (các tệp mẫu chưa thực hiện gồm `02-pilot.md` và `sessions/P4.md`–`P7.md` đã được sinh viên xóa bỏ trước khi nộp vì không tuyển thêm được người tham gia ngoài lớp học). Sinh viên **không bịa đặt hay nội suy bất kỳ dữ liệu người tham gia giả nào** và chấp nhận rủi ro trừ điểm về kích thước mẫu.
 > - **Giới hạn thống kê:** Với `n = 3`, mọi giá trị trung bình, độ lệch chuẩn và tần suất trong báo cáo này chỉ phản ánh định lượng mô tả trên 3 phiên quay thực tế đã ghi nhận (`P1`, `P2`, `P3`), không dùng để suy diễn thống kê tổng thể cho toàn bộ quần thể người dùng.
-> - **Tính xác thực hồ sơ:** `P1` (`Nguyễn Lê Nam`), `P2` (`Nguyễn Lê Trung Hiếu`), và `P3` (`Lê Anh Thư` — `19 / Sinh viên / Công nghệ thực phẩm`, mua hàng `Thường xuyên`, hình thức `Video Call`) đều có video ghi hình trực tiếp và SĐT/Zalo đã che 4 số giữa *(riêng ở `P2.md` vẫn giữ nguyên chuỗi `VD: 037****229` theo bản gốc sinh viên điền)*.
+> - **Tính xác thực hồ sơ:** `P1` (`Nguyễn Lê Nam`), `P2` (`Nguyễn Lê Trung Hiếu`), và `P3` (`Lê Anh Thư` — `19 / Sinh viên / Công nghệ thực phẩm`, mua hàng `Thường xuyên`, hình thức `Video Call`) đều có video ghi hình trực tiếp và SĐT/Zalo đã che 4 số giữa (`038****352`, `037****229`, `097****246`).
 
 ---
 

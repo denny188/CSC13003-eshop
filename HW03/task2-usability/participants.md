@@ -13,5 +13,5 @@
 | Mã | Vai trò | Họ và tên | Nhóm đối tượng / Ngành nghề | Tần suất mua sắm online | Liên hệ xác thực (che 4 số giữa) | Ngày & Hình thức chạy | Trạng thái |
 | :---: | :---: | :--- | :--- | :--- | :--- | :--- | :---: |
 | **P1** | Chính thức | `Nguyễn Lê Nam` | `17 / Học sinh` | `Ít dùng` | `038****352` | `13/11/2026 (Trực tiếp)` | *Completed* |
-| **P2** | Chính thức | `Nguyễn Lê Trung Hiếu` | `15 / Học sinh` | `Thỉnh thoảng` | `037****229` *(SV giữ ghi chú `VD:` trong `P2.md`)* | `13/11/2026 (Trực tiếp)` | *Completed* |
+| **P2** | Chính thức | `Nguyễn Lê Trung Hiếu` | `15 / Học sinh` | `Thỉnh thoảng` | `037****229` | `13/11/2026 (Trực tiếp)` | *Completed* |
 | **P3** | Chính thức | `Lê Anh Thư` | `19 / Sinh viên / Công nghệ thực phẩm` | `Thường xuyên` | `097****246` | `15/11/2026 (Video Call)` | *Completed* |
