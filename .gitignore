@@ -6,5 +6,6 @@ __pycache__/
 HW06/_tmp/
 HW06/newman/newman-results.json
 HW06/newman/newman-datadriven-results.json
+*.zip
 .DS_Store
 Thumbs.db

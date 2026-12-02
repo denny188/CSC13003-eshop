@@ -1,0 +1,299 @@
+commit c479e4a5c16c87477501cb35ffd78232ecb56927 (HEAD -> hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 18:02:18 2026 +0700
+
+    docs(evidence): add GitHub Actions CI/CD report, live screenshots, and GitHub Issues links
+
+ HW06/HW06_API_TestCases_23120233.xlsx              | Bin 27681 -> 27869 bytes
+ HW06/bugs/BUG_SUMMARY.md                           |  54 +++++++------
+ HW06/bugs/github_issues_map.json                   |  86 ++++++++++++++++++++
+ HW06/cicd/CI_CD_Report.md                          |  87 +++++++++++++++++++++
+ HW06/evidence/cicd/gh-actions-overview.png         | Bin 0 -> 174953 bytes
+ HW06/evidence/cicd/gh-actions-run1-all-pass.png    | Bin 0 -> 201686 bytes
+ HW06/evidence/cicd/gh-actions-run2-one-fail.png    | Bin 0 -> 208453 bytes
+ .../github-issues/gh-issue-41-bug-api-01.png       | Bin 0 -> 1078049 bytes
+ .../github-issues/gh-issue-49-bug-api-09.png       | Bin 0 -> 479543 bytes
+ .../evidence/github-issues/gh-issues-hw06-list.png | Bin 0 -> 909948 bytes
+ HW06/scripts/generate_excel.py                     |  11 ++-
+ 11 files changed, 213 insertions(+), 25 deletions(-)
+
+commit a0159c1826e632f5f43e80e34968a5642789f9db
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:58:14 2026 +0700
+
+    chore(sut): restore original unpatched backend/server.js
+
+ backend/server.js | 288 +++++++++++-------------------------------------------
+ 1 file changed, 56 insertions(+), 232 deletions(-)
+
+commit 2778cfa6a3fec1cfe8b4ca86c01f7f632c04a488 (origin/hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:57:50 2026 +0700
+
+    ci(demo-fail): reintroduce single name-length defect to verify 1-test failure in CI
+
+ backend/server.js | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+commit 505218c9769c888b287c30272b5b0915c69e710f
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:56:35 2026 +0700
+
+    ci(demo-pass): temporarily patch SUT defects to verify all-passing CI run
+
+ backend/server.js | 287 +++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 231 insertions(+), 56 deletions(-)
+
+commit e8ff51305f64ba75b8d79d1f8c79ee70ad1d3e2f
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:55:08 2026 +0700
+
+    ci(actions): add GitHub Actions workflow for Newman API testing
+
+ .github/workflows/api-tests.yml | 72 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+commit 2804e9463c7370b804bd7441290e41b30783e285
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:54:26 2026 +0700
+
+    feat(agent-skill): design pseudocode and implement reusable hw06-api-test-generator skill
+
+ .agent/skills/hw06-api-test-generator/SKILL.md     |   51 +
+ .../scripts/generate_api_tests.py                  |  615 ++++++++
+ HW06/agent-skill/architecture_diagram.mmd          |   38 +
+ HW06/agent-skill/architecture_diagram.png          |  Bin 0 -> 523268 bytes
+ HW06/agent-skill/architecture_diagram.svg          |  213 +++
+ HW06/agent-skill/demo_output/ai02_audit_stub.md    |   12 +
+ HW06/agent-skill/demo_output/postman_skeleton.json | 1612 ++++++++++++++++++++
+ HW06/agent-skill/demo_output/test_cases_draft.md   |   59 +
+ HW06/agent-skill/design.md                         |   67 +
+ HW06/agent-skill/pseudocode.py                     |  247 +++
+ 10 files changed, 2914 insertions(+)
+
+commit beebddd5cc8a1ea4119c24e0cc133f2b15302acd
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:49:47 2026 +0700
+
+    docs(bugs): document verified API bugs with proof screenshots and Excel test workbook
+
+ HW06/HW06_API_TestCases_23120233.xlsx              | Bin 0 -> 27681 bytes
+ HW06/bugs/BUG-API-01.md                            |  51 +++
+ HW06/bugs/BUG-API-02.md                            |  53 +++
+ HW06/bugs/BUG-API-03.md                            |  51 +++
+ HW06/bugs/BUG-API-04.md                            |  51 +++
+ HW06/bugs/BUG-API-05.md                            |  52 +++
+ HW06/bugs/BUG-API-06.md                            |  52 +++
+ HW06/bugs/BUG-API-07.md                            |  52 +++
+ HW06/bugs/BUG-API-08.md                            |  51 +++
+ HW06/bugs/BUG-API-09.md                            |  52 +++
+ HW06/bugs/BUG-API-10.md                            |  53 +++
+ HW06/bugs/BUG-API-11.md                            |  52 +++
+ HW06/bugs/BUG-API-12.md                            |  59 +++
+ HW06/bugs/BUG-API-13.md                            |  52 +++
+ HW06/bugs/BUG-API-14.md                            |  52 +++
+ HW06/bugs/BUG_SUMMARY.md                           |  39 ++
+ HW06/bugs/bugs_metadata.json                       | 394 +++++++++++++++++
+ HW06/evidence/bugs/BUG-API-01.png                  | Bin 0 -> 477765 bytes
+ HW06/evidence/bugs/BUG-API-02.png                  | Bin 0 -> 411122 bytes
+ HW06/evidence/bugs/BUG-API-03.png                  | Bin 0 -> 373317 bytes
+ HW06/evidence/bugs/BUG-API-04.png                  | Bin 0 -> 372226 bytes
+ HW06/evidence/bugs/BUG-API-05.png                  | Bin 0 -> 380574 bytes
+ HW06/evidence/bugs/BUG-API-06.png                  | Bin 0 -> 375160 bytes
+ HW06/evidence/bugs/BUG-API-07.png                  | Bin 0 -> 444200 bytes
+ HW06/evidence/bugs/BUG-API-08.png                  | Bin 0 -> 375533 bytes
+ HW06/evidence/bugs/BUG-API-09.png                  | Bin 0 -> 382136 bytes
+ HW06/evidence/bugs/BUG-API-10.png                  | Bin 0 -> 447823 bytes
+ HW06/evidence/bugs/BUG-API-11.png                  | Bin 0 -> 395203 bytes
+ HW06/evidence/bugs/BUG-API-12.png                  | Bin 0 -> 547833 bytes
+ HW06/evidence/bugs/BUG-API-13.png                  | Bin 0 -> 443779 bytes
+ HW06/evidence/bugs/BUG-API-14.png                  | Bin 0 -> 387529 bytes
+ HW06/evidence/newman/newman-datadriven-summary.png | Bin 0 -> 214773 bytes
+ HW06/evidence/newman/newman-full-summary.png       | Bin 0 -> 249115 bytes
+ HW06/scripts/generate_bugs_and_evidence.js         | 487 +++++++++++++++++++++
+ HW06/scripts/generate_excel.py                     | 295 +++++++++++++
+ 35 files changed, 1948 insertions(+)
+
+commit 3e21cd2427161b52b251b0f966740cac48230b55
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:45:38 2026 +0700
+
+    test(postman): build Postman collection, environments, data-driven CSV and execute Newman on SUT
+
+ .gitignore                                         |     2 +
+ HW06/api1-products-search/02-human-audit.md        |     2 +-
+ HW06/newman/newman-cli-output.txt                  |  1998 +
+ HW06/newman/newman-datadriven-cli-output.txt       |  1037 +
+ HW06/newman/newman-datadriven-compact.json         |  4005 ++
+ HW06/newman/newman-report-datadriven.html          | 16951 ++++++++
+ HW06/newman/newman-report-full.html                | 43309 +++++++++++++++++++
+ HW06/newman/newman-results-compact.json            | 11534 +++++
+ HW06/postman/EShop_CI.postman_environment.json     |    87 +
+ .../EShop_HW06_23120233.postman_collection.json    |  6246 +++
+ .../EShop_HW06_DataDriven.postman_collection.json  |   212 +
+ HW06/postman/EShop_Local.postman_environment.json  |    87 +
+ HW06/postman/data/api_data_driven.csv              |    31 +
+ HW06/postman/postman-features.md                   |    36 +
+ HW06/scripts/build_postman_collections.js          |  2046 +
+ 15 files changed, 87582 insertions(+), 1 deletion(-)
+
+commit 8b076e3aa7ff584d3d0a650b6f323084ae8d47fb
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:38:35 2026 +0700
+
+    docs(api3): audit AI test cases and add human-extended cases for POST /api/admin/import-products
+
+ HW06/api3-admin-import/02-human-audit.md    | 61 +++++++++++++++++++++++++++++
+ HW06/api3-admin-import/03-human-extended.md | 32 +++++++++++++++
+ 2 files changed, 93 insertions(+)
+
+commit 04674d7dc817dd0b61a64e67128d76aaf4a54e0c
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:37:38 2026 +0700
+
+    feat(api3): generate AI test cases for POST /api/admin/import-products (FR-16)
+
+ HW06/api3-admin-import/01-ai-generated.md | 86 +++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+
+commit fbcb14f8bc883fe3e3bc91e124d5c4d68495ea79
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:36:51 2026 +0700
+
+    docs(api2): audit AI test cases and add human-extended cases for POST /api/cart
+
+ HW06/api2-cart/02-human-audit.md    | 61 +++++++++++++++++++++++++++++++++++++
+ HW06/api2-cart/03-human-extended.md | 34 +++++++++++++++++++++
+ 2 files changed, 95 insertions(+)
+
+commit 00a407823a0f1771c3fb5f0eabcd4f2764606157
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:35:59 2026 +0700
+
+    feat(api2): generate AI test cases for POST /api/cart (FR-07)
+
+ HW06/api2-cart/01-ai-generated.md | 86 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+
+commit 06990c45ff36f2e93701f75b31c591c9a3553027
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:35:16 2026 +0700
+
+    docs(api1): audit AI test cases and add human-extended cases for GET /api/products
+
+ HW06/api1-products-search/02-human-audit.md    | 61 ++++++++++++++++++++++++++
+ HW06/api1-products-search/03-human-extended.md | 33 ++++++++++++++
+ 2 files changed, 94 insertions(+)
+
+commit c33e38b5d7fa67a71cb2bc3e31718b880e369339
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:34:17 2026 +0700
+
+    feat(api1): generate AI test cases for GET /api/products (FR-05)
+
+ HW06/api1-products-search/01-ai-generated.md | 86 ++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+
+commit 418cc2d45bd06a928a2029a50895b2b3429d4ca7
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:32:17 2026 +0700
+
+    feat(hw06): add OpenAPI 3.0 specification and human audit
+
+ HW06/openapi/eshop-openapi.yaml | 1238 +++++++++++++++++++++++++++++++++++++++
+ HW06/openapi/openapi-audit.md   |   40 ++
+ 2 files changed, 1278 insertions(+)
+
+commit a5477554306e244e26f87747abfcffe32e7b0ce5
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 17:30:49 2026 +0700
+
+    chore(hw06): initialize HW06 config and scope for 3 selected APIs
+
+ .agent/hw06-config.json | 93 +++++++++++++++++++++++++++++++++++++++++++++++++
+ .gitignore              |  8 +++++
+ HW06/00-scope.md        | 44 +++++++++++++++++++++++
+ 3 files changed, 145 insertions(+)
+
+commit 85af3ba875c88283615e22cb108f13e2fccaf0e9 (upstream/main, teacher/main, origin/main, origin/HEAD, main, general_greeting)
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   Fri May 15 08:30:35 2026 +0700
+
+    first upload
+
+ README.md                                 |  290 +-
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 66 files changed, 23232 insertions(+), 2 deletions(-)
+
+commit 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   Fri May 15 08:27:44 2026 +0700
+
+    Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
