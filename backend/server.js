@@ -11,33 +11,6 @@ const SECRET_KEY = "super_secret_key_that_should_not_be_here";
 app.use(cors());
 app.use(bodyParser.json());
 
-// HW06 CI-1 temporary JSON syntax error handler & helpers
-app.use((err, req, res, next) => {
-  if (err && (err.type === "entity.parse.failed" || err instanceof SyntaxError)) {
-    return res.status(400).json({ error: "Invalid JSON payload" });
-  }
-  return res.status(500).json({ error: "Internal server error" });
-});
-
-const hasXssPayload = (val) =>
-  typeof val === "string" &&
-  /<\s*\/?\s*[a-z][^>]*>|on\w+\s*=|javascript:/i.test(val);
-
-const isSafeImageUrl = (val) => {
-  if (val === undefined || val === null || val === "") return true;
-  if (typeof val !== "string") return false;
-  const trimmed = val.trim();
-  if (trimmed === "") return true;
-  return /^https?:\/\//i.test(trimmed) && !hasXssPayload(trimmed);
-};
-
-const requireAdmin = (req, res, next) => {
-  if (!req.user || req.user.role !== "admin") {
-    return res.status(403).json({ error: "Forbidden: Admin access required" });
-  }
-  next();
-};
-
 const userCarts = {};
 
 // ==========================================
@@ -166,29 +139,21 @@ app.put("/api/users/me", authenticateToken, (req, res) => {
 // ==========================================
 
 app.get("/api/products", (req, res) => {
-  if (Array.isArray(req.query.search)) {
-    return res
-      .status(400)
-      .json({ error: "Duplicate search parameter is not allowed" });
+  const searchQuery = req.query.search;
+  if (searchQuery) {
+    const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
+    db.all(query, [], (err, rows) => {
+      if (err)
+        return res
+          .status(500)
+          .send(`<h1>Database Error</h1><p>${err.message}</p>`);
+      res.json(rows);
+    });
+  } else {
+    db.all("SELECT * FROM products", [], (err, rows) => {
+      res.json(rows);
+    });
   }
-  const rawSearch =
-    typeof req.query.search === "string" ? req.query.search.trim() : "";
-
-  db.all("SELECT * FROM products", [], (err, rows) => {
-    if (err) {
-      return res.status(500).json({ error: "Internal server error" });
-    }
-    if (!rawSearch) {
-      return res.json(rows);
-    }
-    const needle = rawSearch.toLocaleLowerCase("vi-VN");
-    const filtered = rows.filter((r) =>
-      String(r.name || "")
-        .toLocaleLowerCase("vi-VN")
-        .includes(needle),
-    );
-    return res.json(filtered);
-  });
 });
 
 app.get("/api/products/:id", (req, res) => {
@@ -231,128 +196,49 @@ app.delete("/api/products/:id", (req, res) => {
 });
 
 // Import products from CSV (parsed on frontend, sent as JSON array)
-app.post(
-  "/api/admin/import-products",
-  authenticateToken,
-  requireAdmin,
-  (req, res) => {
-    if (!req.is("application/json")) {
-      return res
-        .status(415)
-        .json({ error: "Content-Type must be application/json" });
+app.post("/api/admin/import-products", authenticateToken, (req, res) => {
+  const { products: rows } = req.body;
+
+  if (!rows || !Array.isArray(rows) || rows.length === 0) {
+    return res.status(400).json({ error: "Không có dữ liệu để import" });
+  }
+
+  let inserted = 0;
+  let errors = [];
+
+  const stmt = db.prepare(
+    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
+  );
+
+  rows.forEach((row, index) => {
+    if (!row.name) {
+      errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
+      return;
     }
-    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
-      return res.status(400).json({ error: "Không có dữ liệu để import" });
-    }
-    const { products: rows } = req.body;
-
-    if (!rows || !Array.isArray(rows) || rows.length === 0) {
-      return res.status(400).json({ error: "Không có dữ liệu để import" });
-    }
-
-    db.all("SELECT id FROM categories", [], (catErr, catRows) => {
-      if (catErr) {
-        return res.status(500).json({ error: "Internal server error" });
-      }
-      const validCategories = new Set(catRows.map((c) => c.id));
-      const errors = [];
-      const sanitized = [];
-
-      rows.forEach((row, index) => {
-        const lineNo = index + 2;
-        if (!row || typeof row !== "object" || Array.isArray(row)) {
-          errors.push(`Hàng ${lineNo}: Dữ liệu sản phẩm không hợp lệ`);
-          return;
+    stmt.run(
+      row.name,
+      row.price,
+      row.description || "",
+      row.imageUrl || "",
+      row.category_id || 1,
+      function (err) {
+        if (err) {
+          errors.push(`Hàng ${index + 2}: ${err.message}`);
+        } else {
+          inserted++;
         }
-        if (typeof row.name !== "string" || row.name.trim().length === 0) {
-          errors.push(`Hàng ${lineNo}: Thiếu tên sản phẩm`);
-          return;
-        }
-        // [CI-2 DEMO REGRESSION] Intentionally disabled 255-char upper boundary check (triggers TC-IMP-13 FAIL only)
-        // if (row.name.trim().length > 255) {
-        //   errors.push(`Hàng ${lineNo}: Tên sản phẩm vượt quá 255 ký tự`);
-        //   return;
-        // }
-        if (
-          hasXssPayload(row.name) ||
-          hasXssPayload(row.description) ||
-          !isSafeImageUrl(row.imageUrl)
-        ) {
-          errors.push(`Hàng ${lineNo}: Phát hiện nội dung không an toàn (XSS)`);
-          return;
-        }
-        if (
-          typeof row.price !== "number" ||
-          !Number.isFinite(row.price) ||
-          row.price <= 0
-        ) {
-          errors.push(`Hàng ${lineNo}: Giá sản phẩm phải là số dương`);
-          return;
-        }
-        let catId = 1;
-        if (row.category_id !== undefined) {
-          if (
-            !Number.isInteger(row.category_id) ||
-            !validCategories.has(row.category_id)
-          ) {
-            errors.push(`Hàng ${lineNo}: Danh mục không tồn tại`);
-            return;
-          }
-          catId = row.category_id;
-        }
-        sanitized.push({
-          name: row.name.trim(),
-          price: row.price,
-          description: typeof row.description === "string" ? row.description : "",
-          imageUrl: typeof row.imageUrl === "string" ? row.imageUrl : "",
-          category_id: catId,
-        });
-      });
+      },
+    );
+  });
 
-      if (errors.length > 0) {
-        return res.status(400).json({
-          error: "Import thất bại — toàn bộ giao dịch đã rollback",
-          errors,
-        });
-      }
-
-      db.serialize(() => {
-        db.run("BEGIN TRANSACTION");
-        const stmt = db.prepare(
-          "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-        );
-        let sqlFailed = false;
-        sanitized.forEach((item) => {
-          stmt.run(
-            item.name,
-            item.price,
-            item.description,
-            item.imageUrl,
-            item.category_id,
-            (err) => {
-              if (err) sqlFailed = true;
-            },
-          );
-        });
-        stmt.finalize(() => {
-          if (sqlFailed) {
-            db.run("ROLLBACK", () =>
-              res.status(500).json({ error: "Database transaction rolled back" }),
-            );
-          } else {
-            db.run("COMMIT", () =>
-              res.json({
-                message: `Import hoàn tất: ${sanitized.length}/${rows.length} sản phẩm được thêm`,
-                inserted: sanitized.length,
-                errors: [],
-              }),
-            );
-          }
-        });
-      });
+  stmt.finalize(() => {
+    res.json({
+      message: `Import hoàn tất: ${inserted}/${rows.length} sản phẩm được thêm`,
+      inserted,
+      errors,
     });
-  },
-);
+  });
+});
 
 app.get("/api/categories", (req, res) => {
   db.all("SELECT * FROM categories", [], (err, rows) => {
@@ -402,71 +288,10 @@ app.get("/api/cart", authenticateToken, (req, res) => {
 });
 
 app.post("/api/cart", authenticateToken, (req, res) => {
-  if (!req.is("application/json")) {
-    return res
-      .status(415)
-      .json({ error: "Content-Type must be application/json" });
-  }
-  const body = req.body;
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return res.status(400).json({ error: "Invalid cart payload" });
-  }
-  const allowedKeys = new Set(["id", "name", "price", "quantity"]);
-  const keys = Object.keys(body);
-  if (keys.length === 0 || keys.some((k) => !allowedKeys.has(k))) {
-    return res
-      .status(400)
-      .json({ error: "Payload contains unexpected or missing fields" });
-  }
-
-  const { id, name, price, quantity } = body;
-  if (!Number.isInteger(id) || id < 1) {
-    return res.status(400).json({ error: "Invalid product id" });
-  }
-  if (
-    typeof name !== "string" ||
-    name.trim().length === 0 ||
-    name.trim().length > 255 ||
-    hasXssPayload(name)
-  ) {
-    return res.status(400).json({ error: "Invalid product name" });
-  }
-  if (typeof price !== "number" || !Number.isFinite(price) || price <= 0) {
-    return res.status(400).json({ error: "Price must be a positive number" });
-  }
-  if (!Number.isInteger(quantity) || quantity < 1) {
-    return res
-      .status(400)
-      .json({ error: "Quantity must be a positive integer >= 1" });
-  }
-
-  db.get(
-    "SELECT id, name, price FROM products WHERE id = ?",
-    [id],
-    (err, product) => {
-      if (err) return res.status(500).json({ error: "Internal server error" });
-      if (!product) return res.status(404).json({ error: "Product not found" });
-      if (price !== product.price) {
-        return res
-          .status(400)
-          .json({ error: "Price does not match catalog price" });
-      }
-      const userId = req.user.id;
-      if (!userCarts[userId]) userCarts[userId] = [];
-      const existing = userCarts[userId].find((i) => i.id === product.id);
-      if (existing) {
-        existing.quantity += quantity;
-      } else {
-        userCarts[userId].push({
-          id: product.id,
-          name: product.name,
-          price: product.price,
-          quantity,
-        });
-      }
-      return res.json({ message: "Added to cart" });
-    },
-  );
+  const userId = req.user.id;
+  if (!userCarts[userId]) userCarts[userId] = [];
+  userCarts[userId].push(req.body);
+  res.json({ message: "Added to cart" });
 });
 
 app.post("/api/checkout", authenticateToken, (req, res) => {
@@ -478,7 +303,6 @@ app.post("/api/checkout", authenticateToken, (req, res) => {
     [userId, total_amount, "pending", shipping_address],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
-      userCarts[userId] = [];
       res.json({ message: "Checkout successful", orderId: this.lastID });
     },
   );
