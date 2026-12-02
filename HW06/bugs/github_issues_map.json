@@ -1,0 +1,86 @@
+[
+  {
+    "bugId": "BUG-API-01",
+    "number": 41,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/41",
+    "title": "[BUG-API-01] SQL Injection nghiêm trọng trên GET /api/products?search= cho phép UNION SELECT rò rỉ toàn bộ bảng users và mật khẩu plaintext"
+  },
+  {
+    "bugId": "BUG-API-02",
+    "number": 42,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/42",
+    "title": "[BUG-API-02] GET /api/products trả lỗi HTTP 500 dạng text/html lộ SQLITE_ERROR và phản chiếu HTML/XSS thô (Reflected XSS)"
+  },
+  {
+    "bugId": "BUG-API-03",
+    "number": 43,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/43",
+    "title": "[BUG-API-03] Tìm kiếm GET /api/products bị lỗi LIKE wildcard (%, _), phân biệt hoa/thường tiếng Việt Unicode, không trim khoảng trắng và lỗi HPP"
+  },
+  {
+    "bugId": "BUG-API-04",
+    "number": 44,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/44",
+    "title": "[BUG-API-04] POST /api/cart không cộng dồn số lượng khi thêm trùng sản phẩm mà tạo dòng trùng lặp (vi phạm FR-07)"
+  },
+  {
+    "bugId": "BUG-API-05",
+    "number": 45,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/45",
+    "title": "[BUG-API-05] Price Tampering trên POST /api/cart — backend tin tưởng giá từ client (chấp nhận price = 1₫, 0₫, -100,000₫, 'free')"
+  },
+  {
+    "bugId": "BUG-API-06",
+    "number": 46,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/46",
+    "title": "[BUG-API-06] POST /api/cart thiếu kiểm tra hợp lệ cho id và quantity (chấp nhận id không tồn tại, âm, chuỗi SQLi, quantity <= 0 và số thập phân 1.5)"
+  },
+  {
+    "bugId": "BUG-API-07",
+    "number": 47,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/47",
+    "title": "[BUG-API-07] POST /api/cart đẩy trực tiếp req.body vào RAM gây Mass Assignment, Stored XSS, chấp nhận {} và text/plain, lỗi JSON trả HTML stack trace"
+  },
+  {
+    "bugId": "BUG-API-08",
+    "number": 48,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/48",
+    "title": "[BUG-API-08] Giỏ hàng không được xóa sau khi POST /api/checkout thành công (vi phạm FR-08 State Transition)"
+  },
+  {
+    "bugId": "BUG-API-09",
+    "number": 49,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/49",
+    "title": "[BUG-API-09] Lỗ hổng Leo thang Đặc quyền (Role Escalation — SEC-03): User thường gọi được POST /api/admin/import-products"
+  },
+  {
+    "bugId": "BUG-API-10",
+    "number": 50,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/50",
+    "title": "[BUG-API-10] POST /api/admin/import-products thiếu giao dịch nguyên tử (Atomic Rollback) — batch hỗn hợp vẫn ghi một phần vào CSDL (vi phạm FR-16)"
+  },
+  {
+    "bugId": "BUG-API-11",
+    "number": 51,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/51",
+    "title": "[BUG-API-11] POST /api/admin/import-products không validate price (> 0, kiểu số) và name (khoảng trắng, vượt 255 ký tự)"
+  },
+  {
+    "bugId": "BUG-API-12",
+    "number": 52,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/52",
+    "title": "[BUG-API-12] Unhandled TypeError gây crash HTTP 500 & lộ Stack Trace đường dẫn máy chủ khi gửi {products:[null]}, text/plain hoặc malformed JSON"
+  },
+  {
+    "bugId": "BUG-API-13",
+    "number": 53,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/53",
+    "title": "[BUG-API-13] POST /api/admin/import-products âm thầm ép category_id=0 thành 1, chấp nhận category_id=9999 không tồn tại và trả 200 OK khi inserted=0"
+  },
+  {
+    "bugId": "BUG-API-14",
+    "number": 54,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/54",
+    "title": "[BUG-API-14] Stored XSS trên POST /api/admin/import-products — lưu nguyên thẻ <script>, <img onerror> và URL javascript:alert(1) vào CSDL"
+  }
+]

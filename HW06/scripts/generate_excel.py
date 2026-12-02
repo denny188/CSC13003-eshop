@@ -15,10 +15,15 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parents[2]
 COMPACT_PATH = ROOT / "HW06" / "newman" / "newman-results-compact.json"
 BUGS_META_PATH = ROOT / "HW06" / "bugs" / "bugs_metadata.json"
+GH_ISSUES_PATH = ROOT / "HW06" / "bugs" / "github_issues_map.json"
 OUT_XLSX = ROOT / "HW06" / "HW06_API_TestCases_23120233.xlsx"
 
 compact = json.loads(COMPACT_PATH.read_text(encoding="utf-8"))
 bugs_meta = json.loads(BUGS_META_PATH.read_text(encoding="utf-8"))
+gh_issues = {}
+if GH_ISSUES_PATH.exists():
+    for it in json.loads(GH_ISSUES_PATH.read_text(encoding="utf-8")):
+        gh_issues[it["bugId"]] = it["url"]
 
 # Build TC -> Bug mapping
 tc_to_bug = {}
@@ -255,7 +260,7 @@ ws_bug = wb.create_sheet("Bug_Report")
 bug_headers = [
     "Bug ID", "API", "FR / SEC", "Severity", "Priority", "Discovered By",
     "Primary TC", "Linked Failed TCs", "Actual Status", "Bug Summary",
-    "Root Cause (backend/server.js)", "Evidence Screenshot"
+    "Root Cause (backend/server.js)", "Evidence Screenshot", "GitHub Issue URL"
 ]
 style_header(ws_bug, 1, bug_headers)
 
@@ -264,7 +269,7 @@ for row_idx, b in enumerate(bugs_meta, start=2):
         b["id"], b["api"], b["frSec"], b["severity"], b["priority"],
         b["discoveredBy"], b["primaryTc"], ", ".join(b["linkedTcs"]),
         b["actualStatus"], b["title"], b["rootCause"].replace("`", ""),
-        b["screenshotRelPath"]
+        b["screenshotRelPath"], gh_issues.get(b["id"], "https://github.com/denny188/CSC13003-eshop/issues")
     ]
     for col, v in enumerate(vals, 1):
         c = ws_bug.cell(row=row_idx, column=col, value=v)
@@ -285,7 +290,7 @@ for row_idx, b in enumerate(bugs_meta, start=2):
                 c.fill = MED_FILL
     ws_bug.row_dimensions[row_idx].height = 46
 
-auto_fit(ws_bug, [14, 28, 22, 12, 10, 32, 14, 28, 13, 46, 52, 32])
+auto_fit(ws_bug, [14, 28, 22, 12, 10, 32, 14, 28, 13, 46, 52, 32, 48])
 ws_bug.freeze_panes = "A2"
 
 wb.save(OUT_XLSX)
