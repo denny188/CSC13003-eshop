@@ -1,0 +1,394 @@
+[
+  {
+    "id": "BUG-API-01",
+    "title": "SQL Injection nghiêm trọng trên GET /api/products?search= cho phép UNION SELECT rò rỉ toàn bộ bảng users và mật khẩu plaintext",
+    "api": "API 1 — GET /api/products",
+    "frSec": "FR-05, SEC-05, SEC-01",
+    "severity": "Critical",
+    "priority": "P0",
+    "discoveredBy": "AI (classic OR) + Human-Extended (6-column UNION SELECT users dump)",
+    "primaryTc": "TC-PROD-39",
+    "linkedTcs": [
+      "TC-PROD-21",
+      "TC-PROD-22",
+      "TC-PROD-24",
+      "TC-PROD-25",
+      "TC-PROD-39"
+    ],
+    "rootCause": "`backend/server.js:144` nối chuỗi trực tiếp `req.query.search` vào câu truy vấn SQL: ``const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;`` thay vì dùng Parameterized Query (`?`). Đồng thời bảng `users` lưu mật khẩu plaintext (`SEC-01`).",
+    "curl": "curl -i -H \"X-Student-Id: 23120233\" \"http://localhost:3000/api/products?search=xyz%27%20UNION%20SELECT%20id%2C%20email%2C%20password%2C%20role%2C%20name%2C%201%20FROM%20users--\"",
+    "expected": "API phải dùng Parameterized Query (`WHERE name LIKE ? ESCAPE '\\\\'`), coi toàn bộ chuỗi đầu vào là từ khóa literal và trả về `200 OK` với mảng rỗng `[]`, tuyệt đối không lộ dữ liệu bảng `users` (`SEC-05`, `SEC-01`, OWASP API8/SQLi).",
+    "fix": "Chuyển sang truy vấn tham số hóa `db.all('SELECT * FROM products WHERE LOWER(name) LIKE ? ESCAPE \"\\\\\"', [escapedPattern], ...)`, và băm mật khẩu bằng bcrypt/argon2.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "[{\"id\":1,\"name\":\"admin@eshop.com\",\"price\":\"Admin123!\",\"description\":\"admin\",\"imageUrl\":\"Admin User\",\"category_id\":1},{\"id\":2,\"name\":\"test@eshop.com\",\"price\":\"Test1234!\",\"description\":\"user\",\"imageUrl\":\"Test User\",\"category_id\":1},{\"id\":3,\"name\":\"hw06_cartvalid_1796208248601_98265@eshop.com\",\"price\":\"User1234!\",\"description\":\"user\",\"imageUrl\":\"HW06 CartValid\",\"category_id\":1},{\"id\":4,\"name\":\"hw06_c",
+    "failedAssertions": [
+      "Response is safe empty JSON array [] with no SQL/HTML leakage: expected [ { id: 1, …(5) }, …(7) ] to have a length of +0 but got 8"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-01.png"
+  },
+  {
+    "id": "BUG-API-02",
+    "title": "GET /api/products trả lỗi HTTP 500 dạng text/html lộ SQLITE_ERROR và phản chiếu HTML/XSS thô (Reflected XSS)",
+    "api": "API 1 — GET /api/products",
+    "frSec": "FR-05, SEC-04, SEC-05",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "AI (single quote 500) + Human-Extended (Reflected <img onerror> HTML/XSS)",
+    "primaryTc": "TC-PROD-43",
+    "linkedTcs": [
+      "TC-PROD-23",
+      "TC-PROD-30",
+      "TC-PROD-38",
+      "TC-PROD-43"
+    ],
+    "rootCause": "`backend/server.js:146-149` trả lỗi SQL bằng ``res.status(500).send(`<h1>Database Error</h1><p>${err.message}</p>`)`` với `Content-Type: text/html` không escape HTML. Khi input chứa dấu nháy đơn kèm thẻ HTML (`' \"<img src=x onerror=alert(1)>\"`), SQLite phản chiếu nguyên thẻ HTML vào `err.message`.",
+    "curl": "curl -i -H \"X-Student-Id: 23120233\" \"http://localhost:3000/api/products?search=%27%20%22%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%22\"",
+    "expected": "Truy vấn tham số hóa không sinh lỗi cú pháp với ký tự `'` (`O'Reilly`, `'`, HTML); nếu xảy ra lỗi máy chủ thật, API bắt buộc trả JSON `Content-Type: application/json` với thông điệp lỗi chung `{\"error\": \"Internal server error\"}`, không trả `text/html` và không lộ `SQLITE_ERROR` (`SEC-04`, OWASP API8:2023).",
+    "fix": "Sử dụng Parameterized Query và thay nhánh lỗi thành `res.status(500).json({ error: 'Internal server error' })`.",
+    "actualStatus": 500,
+    "actualContentType": "text/html; charset=utf-8",
+    "actualBodyPreview": "<h1>Database Error</h1><p>SQLITE_ERROR: near \"\"<img src=x onerror=alert(1)>\"\": syntax error</p>",
+    "failedAssertions": [
+      "Status code is 200 OK: expected response to have status code 200 but got 500",
+      "Content-Type is application/json: expected 'text/html; charset=utf-8' to include 'application/json'",
+      "Response is safe empty JSON array [] with no SQL/HTML leakage: expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-02.png"
+  },
+  {
+    "id": "BUG-API-03",
+    "title": "Tìm kiếm GET /api/products bị lỗi LIKE wildcard (%, _), phân biệt hoa/thường tiếng Việt Unicode, không trim khoảng trắng và lỗi HPP",
+    "api": "API 1 — GET /api/products",
+    "frSec": "FR-05, SEC-05, RFC 9110",
+    "severity": "Medium",
+    "priority": "P2",
+    "discoveredBy": "Human-Extended (100% AI missed)",
+    "primaryTc": "TC-PROD-42",
+    "linkedTcs": [
+      "TC-PROD-03",
+      "TC-PROD-40",
+      "TC-PROD-41",
+      "TC-PROD-42",
+      "TC-PROD-44",
+      "TC-PROD-45"
+    ],
+    "rootCause": "`backend/server.js:142-144` không kiểm tra `Array.isArray(req.query.search)`, không `.trim()` từ khóa, không escape `%`/`_` trong `LIKE`, và phụ thuộc hoàn toàn vào toán tử `LIKE` mặc định của SQLite (chỉ case-insensitive cho ASCII `A-Z`, thất bại với chữ hoa tiếng Việt có dấu như `BÀN PHÍM`).",
+    "curl": "curl -i -H \"X-Student-Id: 23120233\" \"http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM\"",
+    "expected": "Từ khóa `%`/`_` được tìm theo nghĩa literal (`[]`); tìm kiếm tiếng Việt `BÀN PHÍM` khớp `Bàn phím cơ Keychron Q1`; từ khóa dính khoảng trắng (`\" iPhone \"`, `\"   \"`) được `.trim()` chuẩn hóa; tham số lặp `?search=iPhone&search=Samsung` bị từ chối `400 Bad Request`.",
+    "fix": "Từ chối `Array.isArray(req.query.search)` bằng `400`, chuẩn hóa `search.trim().toLocaleLowerCase('vi-VN')`, escape `%`/`_` hoặc lọc Unicode chuẩn trên kết quả an toàn.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "[]",
+    "failedAssertions": [
+      "Vietnamese uppercase 'BÀN PHÍM' matches 'Bàn phím cơ Keychron Q1': expected false to be true"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-03.png"
+  },
+  {
+    "id": "BUG-API-04",
+    "title": "POST /api/cart không cộng dồn số lượng khi thêm trùng sản phẩm mà tạo dòng trùng lặp (vi phạm FR-07)",
+    "api": "API 2 — POST /api/cart",
+    "frSec": "FR-07 (State Transition)",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "Human-Extended (AI missed duplicate-item merge state transition)",
+    "primaryTc": "TC-CART-39",
+    "linkedTcs": [
+      "TC-CART-39"
+    ],
+    "rootCause": "`backend/server.js:293` chỉ gọi `userCarts[userId].push(req.body)` mà không tìm kiểm tra xem `product.id` đã tồn tại trong `userCarts[userId]` hay chưa.",
+    "curl": "curl -X POST -H \"Authorization: Bearer <TOKEN>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}' http://localhost:3000/api/cart && curl -X POST ... -d '{\"id\":1,...,\"quantity\":2}' http://localhost:3000/api/cart && curl -H \"Authorization: Bearer <TOKEN>\" http://localhost:3000/api/cart",
+    "expected": "Theo **FR-07** (*\"Thêm cùng một sản phẩm vào giỏ sẽ tăng số lượng, không tạo dòng mới\"*), `GET /api/cart` phải trả về đúng **1 phần tử** với `id: 1, quantity: 3`.",
+    "fix": "Tìm `const existing = userCarts[userId].find(i => i.id === product.id);` — nếu đã có thì `existing.quantity += quantity;`, chỉ `.push(...)` khi chưa tồn tại.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":2}]",
+    "failedAssertions": [
+      "FR-07: Duplicate item merged into single entry with quantity === 3: expected [ { id: 1, …(3) }, { id: 1, …(3) } ] to have a length of 1 but got 2"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-04.png"
+  },
+  {
+    "id": "BUG-API-05",
+    "title": "Price Tampering trên POST /api/cart — backend tin tưởng giá từ client (chấp nhận price = 1₫, 0₫, -100,000₫, 'free')",
+    "api": "API 2 — POST /api/cart",
+    "frSec": "FR-07, FR-08, FR-15, OWASP API6",
+    "severity": "Critical",
+    "priority": "P0",
+    "discoveredBy": "Human-Extended (`TC-CART-41` price=1) + Human Audit Fix (`TC-CART-13` price=0)",
+    "primaryTc": "TC-CART-41",
+    "linkedTcs": [
+      "TC-CART-13",
+      "TC-CART-14",
+      "TC-CART-15",
+      "TC-CART-41"
+    ],
+    "rootCause": "`backend/server.js:290-295` không truy vấn bảng `products` để đối chiếu giá thật và không kiểm tra `typeof price === 'number' && price > 0`, cho phép kẻ tấn công tự đặt `price: 1` hoặc `price: -100000` cho iPhone 15 Pro Max (giá gốc `30,000,000₫`).",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <TOKEN>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":1,\"quantity\":1}' http://localhost:3000/api/cart",
+    "expected": "Backend phải kiểm tra `price` là số dương khớp với giá sản phẩm trong bảng `products` (hoặc từ chối `400 Bad Request` nếu client gửi sai giá / `price <= 0` / không phải số).",
+    "fix": "Truy vấn `SELECT id, name, price FROM products WHERE id = ?`, từ chối `400` khi `price` client gửi không hợp lệ hoặc lệch với `dbProduct.price`, và chỉ lưu giá chính thức từ DB.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Added to cart\"}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { message: 'Added to cart' } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-05.png"
+  },
+  {
+    "id": "BUG-API-06",
+    "title": "POST /api/cart thiếu kiểm tra hợp lệ cho id và quantity (chấp nhận id không tồn tại, âm, chuỗi SQLi, quantity <= 0 và số thập phân 1.5)",
+    "api": "API 2 — POST /api/cart",
+    "frSec": "FR-06, FR-07, SEC-05",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "AI (basic invalid id/qty) + Human-Extended (float 1.5, SQLi id '1 OR 1=1')",
+    "primaryTc": "TC-CART-42",
+    "linkedTcs": [
+      "TC-CART-04",
+      "TC-CART-05",
+      "TC-CART-06",
+      "TC-CART-07",
+      "TC-CART-08",
+      "TC-CART-09",
+      "TC-CART-10",
+      "TC-CART-11",
+      "TC-CART-12",
+      "TC-CART-31",
+      "TC-CART-42"
+    ],
+    "rootCause": "`backend/server.js:290-295` hoàn toàn không có bất kỳ bước validation nào trên `req.body.id` và `req.body.quantity`.",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <TOKEN>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1.5}' http://localhost:3000/api/cart",
+    "expected": "Theo **FR-06** (*\"Số lượng chỉ nhận số nguyên dương, tối thiểu là 1\"*), phải kiểm tra `Number.isInteger(id) && id >= 1` tồn tại trong bảng `products` (404 nếu không thấy) và `Number.isInteger(quantity) && quantity >= 1` (400 nếu sai).",
+    "fix": "Validate chặt `Number.isInteger(id) && id >= 1`, kiểm tra tồn tại trong bảng `products`, và validate `Number.isInteger(quantity) && quantity >= 1` trước khi ghi giỏ hàng.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Added to cart\"}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { message: 'Added to cart' } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-06.png"
+  },
+  {
+    "id": "BUG-API-07",
+    "title": "POST /api/cart đẩy trực tiếp req.body vào RAM gây Mass Assignment, Stored XSS, chấp nhận {} và text/plain, lỗi JSON trả HTML stack trace",
+    "api": "API 2 — POST /api/cart",
+    "frSec": "FR-07, SEC-04, SEC-06, OWASP API3/API8",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "Human-Extended (Mass Assignment, empty {}) + AI (XSS, malformed JSON/Content-Type)",
+    "primaryTc": "TC-CART-43",
+    "linkedTcs": [
+      "TC-CART-16",
+      "TC-CART-17",
+      "TC-CART-30",
+      "TC-CART-32",
+      "TC-CART-33",
+      "TC-CART-43",
+      "TC-CART-45"
+    ],
+    "rootCause": "`backend/server.js:293` thực hiện `userCarts[userId].push(req.body)` mà không whitelist thuộc tính, không kiểm tra `Content-Type: application/json`, không kiểm tra XSS/độ dài `name`, và không có JSON error-handling middleware cho `body-parser` (gây lộ HTML `<pre>SyntaxError...` stack trace).",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <TOKEN>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1,\"discount\":100,\"role\":\"admin\"}' http://localhost:3000/api/cart",
+    "expected": "Từ chối `400 Bad Request` (hoặc `415` với `text/plain`) dạng JSON `{error: string}` đối với trường lạ (`discount`, `role`), payload rỗng `{}`, `name` rỗng/quá 255 ký tự/chứa `<script>`, và JSON sai cú pháp không được trả HTML stack trace.",
+    "fix": "Whitelist chặt 4 trường `{id, name, price, quantity}`, kiểm tra `req.is('application/json')`, chặn HTML/script tags, và thêm Express error middleware trả JSON cho `SyntaxError`.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Added to cart\"}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { message: 'Added to cart' } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-07.png"
+  },
+  {
+    "id": "BUG-API-08",
+    "title": "Giỏ hàng không được xóa sau khi POST /api/checkout thành công (vi phạm FR-08 State Transition)",
+    "api": "API 2 — POST /api/cart (đối chiếu POST /api/checkout)",
+    "frSec": "FR-08, FR-07 (State Transition)",
+    "severity": "Medium",
+    "priority": "P2",
+    "discoveredBy": "Human-Extended (100% AI missed post-checkout GET /api/cart verification)",
+    "primaryTc": "TC-CART-40",
+    "linkedTcs": [
+      "TC-CART-40"
+    ],
+    "rootCause": "`backend/server.js:297-309` sau khi chèn đơn hàng vào bảng `orders` thành công chỉ gọi `res.json(...)` mà quên xóa `userCarts[userId] = []`. Ngoài ra giỏ lưu thuần trong RAM sẽ mất khi server khởi động lại.",
+    "curl": "curl -i -H \"Authorization: Bearer <TOKEN_AFTER_CHECKOUT>\" -H \"X-Student-Id: 23120233\" http://localhost:3000/api/cart",
+    "expected": "Theo **FR-08** (*\"Sau thanh toán thành công, giỏ hàng được xóa\"*), gọi `GET /api/cart` sau `POST /api/checkout` phải trả về `200 OK` với mảng rỗng `[]`.",
+    "fix": "Đặt `userCarts[userId] = [];` ngay trong callback thành công của `INSERT INTO orders` (và về dài hạn lưu giỏ hàng vào bảng SQLite thay vì biến RAM).",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"quantity\":2}]",
+    "failedAssertions": [
+      "FR-08: Cart is empty [] after checkout: expected [ { id: 1, …(3) }, { id: 2, …(3) } ] to have a length of +0 but got 2"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-08.png"
+  },
+  {
+    "id": "BUG-API-09",
+    "title": "Lỗ hổng Leo thang Đặc quyền (Role Escalation — SEC-03): User thường gọi được POST /api/admin/import-products",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-12, FR-16, SEC-03, OWASP API5:2023",
+    "severity": "Critical",
+    "priority": "P0",
+    "discoveredBy": "Human-Extended (100% AI missed — AI only tested missing/invalid JWT, never non-admin valid JWT)",
+    "primaryTc": "TC-IMP-39",
+    "linkedTcs": [
+      "TC-IMP-39"
+    ],
+    "rootCause": "`backend/server.js:199` chỉ gắn middleware `authenticateToken` (xác thực chữ ký JWT) mà KHÔNG có middleware kiểm tra phân quyền `req.user.role === 'admin'`.",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <NORMAL_USER_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"HW06_UserEscalation_Attempt\",\"price\":10000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Theo **FR-12** và **SEC-03** (*\"API Admin phải kiểm tra `role = 'admin'` trong Token, không chỉ kiểm tra sự tồn tại của Token\"*), hệ thống bắt buộc từ chối bằng `403 Forbidden` `{error: string}` và không chèn bất kỳ sản phẩm nào.",
+    "fix": "Tạo middleware `requireAdmin = (req, res, next) => req.user?.role === 'admin' ? next() : res.status(403).json({ error: 'Forbidden: Admin access required' });` và gắn vào toàn bộ `/api/admin/*`.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}",
+    "failedAssertions": [
+      "Status code is 403 Forbidden (Admin Only): expected [ 403 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { …(3) } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-09.png"
+  },
+  {
+    "id": "BUG-API-10",
+    "title": "POST /api/admin/import-products thiếu giao dịch nguyên tử (Atomic Rollback) — batch hỗn hợp vẫn ghi một phần vào CSDL (vi phạm FR-16)",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-16 (All-or-Nothing Atomicity)",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "Human-Extended (100% AI missed mixed-batch rollback + DB post-condition check)",
+    "primaryTc": "TC-IMP-40",
+    "linkedTcs": [
+      "TC-IMP-40",
+      "TC-IMP-41"
+    ],
+    "rootCause": "`backend/server.js:209-240` duyệt `rows.forEach` và gọi `stmt.run(...)` ngay lập tức mà không kiểm tra toàn bộ mảng trước và không bọc trong SQLite `BEGIN TRANSACTION` / `ROLLBACK` / `COMMIT`.",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"HW06_RollbackMarker_A\",\"price\":50000,\"category_id\":1},{\"price\":60000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Theo **FR-16** (*\"Nếu có lỗi ở bất kỳ dòng nào, toàn bộ import phải được rollback — giao dịch nguyên tử all-or-nothing\"*), API phải trả `400 Bad Request` và `HW06_RollbackMarker_A` tuyệt đối không tồn tại trong `GET /api/products`.",
+    "fix": "Validate toàn bộ `rows` trước khi mở giao dịch; nếu có bất kỳ lỗi nào trả `400` kèm mảng `errors` ngay lập tức; khi ghi DB dùng `BEGIN TRANSACTION ... COMMIT` và `ROLLBACK` nếu có lỗi SQL.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "[{\"id\":46,\"name\":\"HW06_RollbackMarker_A\",\"price\":50000,\"description\":\"\",\"imageUrl\":\"\",\"category_id\":1}]",
+    "failedAssertions": [
+      "Status code is 400 Bad Request (Rollback): expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { …(3) } to have property 'error'",
+      "FR-16 Atomic Rollback: HW06_RollbackMarker_A was NOT committed to DB: expected [ { id: 46, …(5) } ] to have a length of +0 but got 1"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-10.png"
+  },
+  {
+    "id": "BUG-API-11",
+    "title": "POST /api/admin/import-products không validate price (> 0, kiểu số) và name (khoảng trắng, vượt 255 ký tự)",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-15, FR-16",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "AI (negative/string/null price, >255 name) + Human Audit/Extended (price=0, whitespace name, exact 256 BVA)",
+    "primaryTc": "TC-IMP-13",
+    "linkedTcs": [
+      "TC-IMP-13",
+      "TC-IMP-14",
+      "TC-IMP-15",
+      "TC-IMP-16",
+      "TC-IMP-17",
+      "TC-IMP-45"
+    ],
+    "rootCause": "`backend/server.js:214` chỉ kiểm tra `if (!row.name)` — hoàn toàn bỏ qua `row.name.trim().length === 0`, `row.name.length > 255`, và bỏ qua hoàn toàn kiểm tra `row.price` (nên `0`, `-5000`, `\"abc\"`, `null` đều được chèn thẳng vào SQLite).",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"'$(python -c 'print(\"X\"*256)')'\",\"price\":10000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Theo **FR-15 & FR-16**: `name` bắt buộc là chuỗi không rỗng sau `.trim()`, dài tối đa `255` ký tự; `price` bắt buộc là số thực/nguyên dương (`typeof price === 'number' && Number.isFinite(price) && price > 0`). Mọi vi phạm phải bị từ chối `400 Bad Request`.",
+    "fix": "Thêm kiểm tra chặt `typeof row.name === 'string' && row.name.trim().length >= 1 && row.name.trim().length <= 255` và `typeof row.price === 'number' && Number.isFinite(row.price) && row.price > 0`.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { …(3) } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-11.png"
+  },
+  {
+    "id": "BUG-API-12",
+    "title": "Unhandled TypeError gây crash HTTP 500 & lộ Stack Trace đường dẫn máy chủ khi gửi {products:[null]}, text/plain hoặc malformed JSON",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-16, OWASP API8:2023",
+    "severity": "High",
+    "priority": "P1",
+    "discoveredBy": "Human-Extended (`TC-IMP-42` [null] crash) + AI/Human Audit (`TC-IMP-32`, `TC-IMP-33`)",
+    "primaryTc": "TC-IMP-42",
+    "linkedTcs": [
+      "TC-IMP-32",
+      "TC-IMP-33",
+      "TC-IMP-42"
+    ],
+    "rootCause": "`backend/server.js:200` destructure `req.body` không kiểm tra null/undefined (`Content-Type: text/plain` gây `TypeError: Cannot destructure property 'products'`) và dòng `214` đọc `row.name` không kiểm tra `row && typeof row === 'object'` (`[null]` gây `TypeError: Cannot read properties of null` trả HTTP 500 HTML chứa đường dẫn ổ đĩa tuyệt đối + rò rỉ `stmt` chưa finalize).",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[null]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Mọi phần tử không phải object (`null`, primitive), sai `Content-Type` hoặc JSON lỗi cú pháp phải được xử lý sạch sẽ bằng HTTP `400` / `415` dạng `application/json` `{error: string}`, không crash `500` và không lộ stack trace.",
+    "fix": "Kiểm tra `req.is('application/json')`, kiểm tra từng phần tử `if (!row || typeof row !== 'object' || Array.isArray(row))` trước khi `db.prepare`, và gắn Express JSON error handler.",
+    "actualStatus": 500,
+    "actualContentType": "text/html; charset=utf-8",
+    "actualBodyPreview": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: Cannot read properties of null (reading &#39;name&#39;)<br> &nbsp; &nbsp;at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\hw06_23120233\\backend\\server.js:214:14<br> &nbsp; &nbsp;at Array.forEach (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at C:\\Users\\MSI GF63\\.gemini\\antigra",
+    "failedAssertions": [
+      "Status code is 400 Bad Request JSON: expected [ 400 ] to include 500",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected 'text/html; charset=utf-8' to include 'application/json'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-12.png"
+  },
+  {
+    "id": "BUG-API-13",
+    "title": "POST /api/admin/import-products âm thầm ép category_id=0 thành 1, chấp nhận category_id=9999 không tồn tại và trả 200 OK khi inserted=0",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-15, FR-16, RFC 9110 §15.5.1",
+    "severity": "Medium",
+    "priority": "P2",
+    "discoveredBy": "Human-Extended (`TC-IMP-43`, `TC-IMP-44`) + Human Audit Fix (`TC-IMP-08`, `TC-IMP-09`)",
+    "primaryTc": "TC-IMP-44",
+    "linkedTcs": [
+      "TC-IMP-08",
+      "TC-IMP-09",
+      "TC-IMP-43",
+      "TC-IMP-44"
+    ],
+    "rootCause": "`backend/server.js:223` viết `row.category_id || 1` khiến `category_id: 0` (falsy trong JS) bị âm thầm đổi thành `1`; backend không đối chiếu `category_id` với bảng `categories` (nên `9999` vẫn lọt); và dòng `235` luôn trả HTTP `200 OK` kể cả khi `inserted === 0` và mọi dòng đều lỗi.",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"HW06_CatZero\",\"price\":10000,\"category_id\":0},{\"name\":\"HW06_Cat9999\",\"price\":10000,\"category_id\":9999}]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Từ chối `400 Bad Request` `{error}` nếu `category_id` không phải số nguyên dương tồn tại trong bảng `categories` (FR-15), và không bao giờ trả `200 OK` cho batch có lỗi / `inserted === 0`.",
+    "fix": "Truy vấn tập `SELECT id FROM categories` trước khi import để kiểm tra khóa ngoại chặt cho `category_id`, và trả `400 Bad Request` cho mọi batch có lỗi validation.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Import hoàn tất: 2/2 sản phẩm được thêm\",\"inserted\":2,\"errors\":[]}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { …(3) } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-13.png"
+  },
+  {
+    "id": "BUG-API-14",
+    "title": "Stored XSS trên POST /api/admin/import-products — lưu nguyên thẻ <script>, <img onerror> và URL javascript:alert(1) vào CSDL",
+    "api": "API 3 — POST /api/admin/import-products",
+    "frSec": "FR-16, SEC-04",
+    "severity": "Medium",
+    "priority": "P2",
+    "discoveredBy": "AI (Security Prompt — SEC-04) + Human Audit (chặn javascript: URI scheme)",
+    "primaryTc": "TC-IMP-28",
+    "linkedTcs": [
+      "TC-IMP-28",
+      "TC-IMP-29",
+      "TC-IMP-30"
+    ],
+    "rootCause": "`backend/server.js:218-224` lưu trực tiếp `row.name`, `row.description`, `row.imageUrl` vào bảng `products` mà không sanitize HTML tags hay kiểm tra giao thức URL (`http://`/`https://`).",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"<script>alert('xss')</script>\",\"price\":10000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
+    "expected": "Từ chối `400 Bad Request` `{error: string}` (hoặc sanitize nghiêm ngặt) khi `name`/`description` chứa payload HTML/XSS (`<script>`, `onerror=`) hoặc `imageUrl` dùng scheme nguy hiểm (`javascript:`, `data:`) theo **SEC-04**.",
+    "fix": "Kiểm tra regex chặn thẻ HTML/script trong `name` & `description`, và chỉ chấp nhận `imageUrl` rỗng hoặc bắt đầu bằng `http://`/`https://`.",
+    "actualStatus": 200,
+    "actualContentType": "application/json; charset=utf-8",
+    "actualBodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}",
+    "failedAssertions": [
+      "Status code is 400 Bad Request: expected [ 400 ] to include 200",
+      "Error response is JSON with {error: string} and no HTML stack trace: expected { …(3) } to have property 'error'"
+    ],
+    "screenshotRelPath": "HW06/evidence/bugs/BUG-API-14.png"
+  }
+]
