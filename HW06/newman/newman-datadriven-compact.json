@@ -1,0 +1,4005 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-02T10:45:17.701Z",
+    "collection": "EShop_HW06_DataDriven_23120233 (CSV 30 Rows)",
+    "stats": {
+      "iterations": {
+        "total": 30,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 120,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 270,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 120,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 60,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 60,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 70,
+        "pending": 0,
+        "failed": 20
+      },
+      "testScripts": {
+        "total": 60,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 210,
+        "pending": 0,
+        "failed": 0
+      }
+    }
+  },
+  "executions": [
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "412ec1a5-d537-487c-a106-4d3fe6b2aabf"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 35,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "105df6f4-adb6-4efe-9988-ef763d5b640a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 4,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-01 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-01 | Expected result semantics",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "bccae69a-08f4-4be3-a869-f2ca47128f40"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "fc838d12-d4bf-4894-9473-e9fe47b6550c"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-02 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-02 | Expected result semantics",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "0b39b77d-a783-40ee-a429-8cef3d4f0e50"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "44f2f3c1-b845-4d98-b725-895f420de87a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-03 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-03 | Expected result semantics",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "aa735db3-17d1-484d-9670-01f7da33172a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "04046353-45ad-43ed-83f2-0a46c0f11b00"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-04 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-04 | Expected result semantics",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "154c5327-0f9d-4302-9f0e-275d7e5cb144"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 4,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "ab5ef2bb-7f49-4c2a-891a-53587ac59872"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-05 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-05 | Expected result semantics",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "595ed8ed-e496-4edf-8dd0-16038c3505f1"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "4972158f-21bf-410f-ab6f-27761f9a03ab"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-06 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-06 | Expected result semantics",
+          "passed": false,
+          "error": "expected +0 to be at least 1"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "57e8db79-0294-4569-aea2-b7dcfe4fcf01"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "679cf136-09c4-4b56-9e6e-eaddfa51da55"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-07 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-07 | Expected result semantics",
+          "passed": false,
+          "error": "expected 5 to deeply equal +0"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "32d83915-a34f-4a54-acaf-51e88e5e9096"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5927408a-6fed-4b05-a1d6-ec72dd9a0938"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-08 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-08 | Expected result semantics",
+          "passed": false,
+          "error": "expected 5 to deeply equal +0"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5f2ae5f8-fbff-41df-9f87-34d60f2fba48"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "6c0975cf-6d8d-4046-8734-1219f6230ec9"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 500,
+        "status": "Internal Server Error",
+        "responseTime": 2,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPreview": "<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'\"</p>"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-09 | Status 200 JSON without SQL error",
+          "passed": false,
+          "error": "expected response to have status code 200 but got 500"
+        },
+        {
+          "assertion": "DD-09 | Expected result semantics",
+          "passed": false,
+          "error": "Unexpected token '<' at 1:1\n<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'\"</p>\n^"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "6daead4b-2f15-49bd-b60d-b51f43050ee6"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API1] Search Products from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products",
+        "headers": [
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "4f415e72-ca59-4ea5-81ca-40fccf5adf05"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 1,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-10 | Status 200 JSON without SQL error",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "DD-10 | Expected result semantics",
+          "passed": false,
+          "error": "expected 5 to deeply equal +0"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5d5d74f7-ccba-4a23-889b-56db9bb393c0"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "d8fd9fc5-2c3a-415f-8f26-3d57be47f6bc"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "65"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-11 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9fa5e032-e7d6-45e5-8971-1fef4860aeaa"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9af1c7cc-5909-497f-bf4a-ea50e6e0f60b"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "72"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-12 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "b59f866f-404f-4c80-9c49-3d0844a58afa"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "abd2dec4-842c-4ad8-bed8-831fb2e8ca91"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "63"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-13 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "3fef38c0-74f6-470e-ae8c-843a2a0200cc"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "1130c500-a323-44e9-bfa1-867e98db3164"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "65"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-14 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "18d00ade-1251-4ce4-94f4-0bd1804d2981"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "6ccb7a6d-0601-423b-bd34-77bf964e500b"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "66"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-15 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "996b9a5e-11fd-4b3f-afae-e9e8029fe818"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "3c62eb69-191a-4a79-908e-823d8c81b388"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "67"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-16 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "dec6e634-eb6b-486c-a3e6-509fe0ac13a6"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "f57997ad-d325-4654-b897-e2fe6ba42109"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "58"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 1,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-17 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "52b15991-c976-472e-a9ea-9dbecd6611b2"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "93163c97-7523-48dc-9a2b-576fb14a1b9f"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "61"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-18 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "51cfc5fa-3f8a-4bf6-8deb-99047e59113f"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "2423bed3-0b4f-4f38-8b49-64c1160e8427"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "56"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 1,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-19 | Matches expected HTTP status 404",
+          "passed": false,
+          "error": "expected [ 400, 404 ] to include 200"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5575e8e4-f623-4b01-be21-3fe27007cfdd"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "4a4c20cc-d875-4763-9f30-1bfb197ab43c"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "73"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Added to cart\"}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-20 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5e4ea767-3db8-4be7-abff-40ac34d6034f"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "ce866d58-98e4-411b-bcdd-8cee530440a7"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "125"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 7,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-21 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "929ced96-b76c-4bd9-9f76-9605a3fb3007"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9cc8f14a-f164-4eba-abe2-3544b0a1065c"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "126"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 8,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-22 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "c04ca187-292f-4bb3-a34e-2371c70199d4"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "a96b18a9-eccb-4662-99f5-1d25f7f3e621"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "127"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 8,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-23 | Matches expected HTTP status 200",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9d61d3ce-0426-4bd8-ba0e-422da1b48405"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "2f2619ba-e002-4393-9b54-2b50d54ce76a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "104"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 0/1 sản phẩm được thêm\",\"inserted\":0,\"errors\":[\"Hàng 2: Thiếu tên sản phẩm\"]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-24 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9afcf037-4246-4761-a8df-f8b9cc85aee4"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5f41089a-7f41-4718-a8b6-c1d41c49ee40"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "109"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 0/1 sản phẩm được thêm\",\"inserted\":0,\"errors\":[\"Hàng 2: Thiếu tên sản phẩm\"]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-25 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "bb5c564c-8c58-421c-9085-f7867e7e3370"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "2068e318-a011-4ae3-83dd-7702a9365907"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "113"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 7,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-26 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "ec3dbd81-6dbd-414b-bd11-53c053045fa6"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 3,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "a415e4ef-6514-4623-b05e-377b0c7fdec7"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "123"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 7,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-27 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "9b510030-0de5-420e-bb40-23fce106178e"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "e39d6d20-04af-41fe-b71a-d126003a7a3a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "118"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 7,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-28 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "175ec9f3-03ee-465d-8b2b-23729e437f46"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "88111f11-b9e2-4a1f-8009-6e41923e8b7f"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "140"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 8,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-29 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "5219c6f2-a5d1-4970-818d-32e9494c78fb"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "59"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 2,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+      },
+      "assertions": [
+        {
+          "assertion": "[DD-Auth] Admin JWT ready",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
+      },
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products",
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1N..."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120233"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "f575d6e5-105f-4050-b595-372503fe3a15"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "134"
+          }
+        ]
+      },
+      "response": {
+        "code": 200,
+        "status": "OK",
+        "responseTime": 7,
+        "contentType": "application/json; charset=utf-8",
+        "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+      },
+      "assertions": [
+        {
+          "assertion": "DD-30 | Matches expected HTTP status 400",
+          "passed": false,
+          "error": "expected 200 to deeply equal 400"
+        }
+      ]
+    }
+  ]
+}

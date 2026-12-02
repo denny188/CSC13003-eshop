@@ -1,0 +1,31 @@
+caseId,apiTarget,searchKeyword,cartId,cartName,cartPrice,cartQty,impName,impPrice,impCatId,expectedStatus,notes
+DD-01,API1,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Valid_1,100000,1,200,Exact keyword iPhone
+DD-02,API1,Pro,1,iPhone 15 Pro Max,30000000,1,DD_Valid_2,150000,2,200,Partial match Pro
+DD-03,API1,NonExist999,1,iPhone 15 Pro Max,30000000,1,DD_Valid_3,200000,3,200,No match empty array
+DD-04,API1,Bàn phím,1,iPhone 15 Pro Max,30000000,1,DD_Valid_4,250000,1,200,Vietnamese lowercase
+DD-05,API1,MACBOOK,1,iPhone 15 Pro Max,30000000,1,DD_Valid_5,300000,2,200,ASCII uppercase
+DD-06,API1,BÀN PHÍM,1,iPhone 15 Pro Max,30000000,1,DD_Valid_6,350000,3,200,Vietnamese UPPERCASE bug check
+DD-07,API1,%,1,iPhone 15 Pro Max,30000000,1,DD_Valid_7,400000,1,200,LIKE wildcard %
+DD-08,API1,_,1,iPhone 15 Pro Max,30000000,1,DD_Valid_8,450000,2,200,LIKE wildcard _
+DD-09,API1,',1,iPhone 15 Pro Max,30000000,1,DD_Valid_9,500000,3,200,Error-based SQLi single quote
+DD-10,API1,NoMatch' OR '1'='1'--,1,iPhone 15 Pro Max,30000000,1,DD_Valid_10,550000,1,200,Classic SQLi OR bypass
+DD-11,API2,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Valid_11,100000,1,200,Cart valid qty=1
+DD-12,API2,iPhone,2,Samsung Galaxy S24 Ultra,28000000,5,DD_Valid_12,100000,1,200,Cart valid qty=5
+DD-13,API2,iPhone,3,MacBook Pro M3,45000000,10,DD_Valid_13,100000,1,200,Cart valid qty=10
+DD-14,API2,iPhone,1,iPhone 15 Pro Max,30000000,0,DD_Valid_14,100000,1,400,Cart invalid qty=0
+DD-15,API2,iPhone,1,iPhone 15 Pro Max,30000000,-3,DD_Valid_15,100000,1,400,Cart invalid qty=-3
+DD-16,API2,iPhone,1,iPhone 15 Pro Max,30000000,1.5,DD_Valid_16,100000,1,400,Cart invalid float qty=1.5
+DD-17,API2,iPhone,1,iPhone 15 Pro Max,1,1,DD_Valid_17,100000,1,400,Cart price tampering price=1
+DD-18,API2,iPhone,1,iPhone 15 Pro Max,-100,1,DD_Valid_18,100000,1,400,Cart negative price
+DD-19,API2,iPhone,999999,Ghost,100000,1,DD_Valid_19,100000,1,404,Cart non-existent product id
+DD-20,API2,iPhone,1,<script>alert(1)</script>,30000000,1,DD_Valid_20,100000,1,400,Cart Stored XSS in name
+DD-21,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_Valid_A,120000,1,200,Import valid item cat 1
+DD-22,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_Valid_B,1,2,200,Import lower boundary price=1
+DD-23,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_Valid_C,99000000,3,200,Import high price cat 3
+DD-24,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,,50000,1,400,Import empty name
+DD-25,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,   ,50000,1,400,Import whitespace name
+DD-26,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_ZeroPrice,0,1,400,Import price=0
+DD-27,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_NegPrice,-5000,1,400,Import negative price
+DD-28,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_Cat0,50000,0,400,Import category_id=0
+DD-29,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,DD_Imp_Cat9999,50000,9999,400,Import non-existent category_id=9999
+DD-30,API3,iPhone,1,iPhone 15 Pro Max,30000000,1,<script>alert(1)</script>,50000,1,400,Import Stored XSS name

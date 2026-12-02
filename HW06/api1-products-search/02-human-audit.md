@@ -39,7 +39,7 @@
 | `TC-PROD-27` | **VALID** | Đúng đặc tả FR-05 (xem danh sách công khai không bắt buộc đăng nhập). | Chấp nhận nguyên bản. |
 | `TC-PROD-28` | **VALID** | Đúng kiểm tra tính bền vững khi gửi token rác vào public API. | Chấp nhận nguyên bản. |
 | `TC-PROD-29` | **VALID** | Đúng kiểm tra chống lộ dữ liệu nhạy cảm (`SEC-01`, OWASP API3:2023). | Chấp nhận nguyên bản. |
-| `TC-PROD-30` | **INCOMPLETE** | Thiếu assertion kiểm tra `Content-Type: application/json` và cấm chuỗi `<h1>Database Error</h1>` / `SQLITE_ERROR` trong phản hồi (OWASP API8:2023). | Bổ sung kiểm tra `Content-Type` là JSON và response text không chứa `SQLITE_ERROR` hoặc `<h1>`. |
+| `TC-PROD-30` | **INCOMPLETE** | Hai thiếu sót: (1) Trong SQLite, `''';` tạo `LIKE '%'''` — cặp `''` được SQLite hiểu là escape quote hợp lệ nên gây âm tính giả (`200 []`) thay vì kích hoạt lỗi cú pháp; (2) Thiếu assertion `Content-Type: application/json` và cấm `SQLITE_ERROR` / `<h1>Database Error</h1>` (OWASP API8:2023). | Đổi payload thành `' AND (` (chắc chắn kích hoạt lỗi cú pháp SQLite trên SUT chưa vá) và bổ sung kiểm tra `Content-Type: application/json`, không chứa `SQLITE_ERROR` hoặc `<h1>`. |
 | `TC-PROD-31` | **VALID** | Đúng kiểm thử truy cập kèm User JWT hợp lệ. | Chấp nhận nguyên bản. |
 | `TC-PROD-32` | **VALID** | Đúng kiểm thử truy cập kèm Admin JWT hợp lệ không thay đổi schema công khai. | Chấp nhận nguyên bản. |
 | `TC-PROD-33` | **VALID** | Đúng kiểm tra `Content-Type: application/json` và kiểu mảng gốc (RFC 8259). | Chấp nhận nguyên bản. |

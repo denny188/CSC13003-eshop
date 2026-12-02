@@ -4,5 +4,7 @@ __pycache__/
 *.pyc
 *.log
 HW06/_tmp/
+HW06/newman/newman-results.json
+HW06/newman/newman-datadriven-results.json
 .DS_Store
 Thumbs.db

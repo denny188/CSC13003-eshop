@@ -1,0 +1,1998 @@
+newman
+
+EShop_HW06_23120233 (135 API Test Cases)
+
+□ 00 - Setup & Auth
+└ [SETUP] Login Admin (admin@eshop.com)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 42ms]
+  √  [SETUP] Admin login succeeded
+
+└ [SETUP] Login Normal User (test@eshop.com)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 3ms]
+  √  [SETUP] Normal user login succeeded
+
+└ [SETUP] Register CartValid
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [SETUP] Registered CartValid
+
+└ [SETUP] Login CartValid
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 670B, 3ms]
+  √  [SETUP] Logged in CartValid
+
+└ [SETUP] Register CartNeg
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [SETUP] Registered CartNeg
+
+└ [SETUP] Login CartNeg
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 666B, 3ms]
+  √  [SETUP] Logged in CartNeg
+
+└ [SETUP] Register CartState
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [SETUP] Registered CartState
+
+└ [SETUP] Login CartState
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 670B, 3ms]
+  √  [SETUP] Logged in CartState
+
+└ [SETUP] Register CartMerge
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [SETUP] Registered CartMerge
+
+└ [SETUP] Login CartMerge
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 670B, 3ms]
+  √  [SETUP] Logged in CartMerge
+
+└ [SETUP] Register CartIsoA
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [SETUP] Registered CartIsoA
+
+└ [SETUP] Login CartIsoA
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 668B, 2ms]
+  √  [SETUP] Logged in CartIsoA
+
+└ [SETUP] Register CartIsoB
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/register | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 7ms]
+  √  [SETUP] Registered CartIsoB
+
+└ [SETUP] Login CartIsoB
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 668B, 3ms]
+  √  [SETUP] Logged in CartIsoB
+
+□ 01 - API 1: GET /api/products (FR-05)
+└ TC-PROD-01 | [Domain] GET all products without search param
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Returns JSON array with >= 5 seed products
+
+└ TC-PROD-02 | [Domain] Empty search query (?search=)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search= | X-S
+  │ tudent-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search= [200 OK, 1.24kB, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Empty search returns full catalog (>= 5)
+
+└ TC-PROD-03 | [Domain] Whitespace-only search (?search=%20%20%20)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=%20%20
+  │ %20 | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=%20%20%20 [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  1. Whitespace-only search treated as empty returns full catalog (>= 5)
+
+└ TC-PROD-04 | [Domain] Exact product name match (iPhone 15 Pro Max)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=iPhone
+  │ %2015%20Pro%20Max | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=iPhone%2015%20Pro%20Max [200 OK, 453B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Exact match returns iPhone 15 Pro Max
+
+└ TC-PROD-05 | [Domain] Partial substring match (?search=Pro)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=Pro | 
+  │ X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Substring 'Pro' matches 3 seed products
+
+└ TC-PROD-06 | [Domain] Non-existent keyword (?search=NonExistentXYZ999)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=NonExi
+  │ stentXYZ999 | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=NonExistentXYZ999 [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-07 | [Domain] Case-insensitive ASCII lowercase (?search=iphone)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=iphone
+  │  | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Lowercase 'iphone' finds iPhone 15 Pro Max
+
+└ TC-PROD-08 | [Domain] Case-insensitive ASCII uppercase (?search=MACBOOK)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=MACBOO
+  │ K | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=MACBOOK [200 OK, 450B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Uppercase 'MACBOOK' finds MacBook Pro M3
+
+└ TC-PROD-09 | [Domain] Vietnamese diacritics lowercase (?search=Bàn phím)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=B%C3%A
+  │ 0n%20ph%C3%ADm | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=B%C3%A0n%20ph%C3%ADm [200 OK, 469B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Vietnamese keyword finds Bàn phím cơ Keychron Q1
+
+└ TC-PROD-10 | [Domain] Pure numeric keyword (?search=15)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=15 | X
+  │ -Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=15 [200 OK, 453B, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Numeric '15' finds iPhone 15 Pro Max
+
+└ TC-PROD-11 | [Domain] URL-encoded safe special chars (!@$^&*())
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=!%40%2
+  │ 4%5E%26*() | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=!%40%24%5E%26*() [200 OK, 267B, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-12 | [Domain] URL-encoded multi-word space (MacBook%20Pro)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=MacBoo
+  │ k%20Pro | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=MacBook%20Pro [200 OK, 450B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Finds MacBook Pro M3
+
+└ TC-PROD-13 | [Domain] Long search query (500 chars)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=aaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaa | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-14 | [Domain] Unknown extra query parameters (?foo=bar&page=1)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?foo=bar&page=
+  │ 1 | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?foo=bar&page=1 [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Ignores unknown query params and returns full list
+
+└ TC-PROD-15 | [State] Baseline seed catalog contains all 5 expected products
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Contains all 5 seeded products
+
+└ TC-PROD-16 | [State] Create -> Search transition reflects new product
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=HW06_S
+  │ tateProd_Alpha | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/products [200 OK, 303B, 8ms]
+  GET http://localhost:3000/api/products?search=HW06_StateProd_Alpha [200 OK, 380B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Newly created product is immediately searchable
+
+└ TC-PROD-17 | [State] Update -> Search transition reflects renamed product
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=HW06_S
+  │ tateProd_Beta | X-Student-Id: 23120233'
+  └
+  PUT http://localhost:3000/api/products/6 [200 OK, 296B, 8ms]
+  GET http://localhost:3000/api/products?search=HW06_StateProd_Beta [200 OK, 376B, 4ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Updated product name is searchable
+
+└ TC-PROD-18 | [State] Update -> Old product name no longer appears
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=HW06_S
+  │ tateProd_Alpha | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=HW06_StateProd_Alpha [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-19 | [State] Delete -> Search transition removes product
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=HW06_S
+  │ tateProd_Beta | X-Student-Id: 23120233'
+  └
+  DELETE http://localhost:3000/api/products/6 [200 OK, 296B, 7ms]
+  GET http://localhost:3000/api/products?search=HW06_StateProd_Beta [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-20 | [State] Idempotency of repeated GET /api/products?search=Samsung
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=Samsun
+  │ g | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=Samsung [200 OK, 480B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  GET http://localhost:3000/api/products?search=Samsung [200 OK, 480B, 2ms]
+  √  Second identical GET returns identical payload
+
+└ TC-PROD-21 | [Security SEC-05] SQLi Classic OR bypass (NoMatch' OR '1'='1'--)
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=NoMatc
+  │ h'%20OR%20'1'%3D'1'-- | X-Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search=NoMatch'%20OR%20'1'%3D'1'-- [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  2. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-22 | [Security SEC-05] SQLi Boolean OR 1=1 (iPhone' OR 1=1--)
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=iPhone
+  │ '%20OR%201%3D1-- | X-Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search=iPhone'%20OR%201%3D1-- [200 OK, 1.24kB, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  3. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-23 | [Security SEC-05] SQLi Error-based single quote (')
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=' | X-
+  │ Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 2ms]
+  4. Status code is 200 OK
+  5. Content-Type is application/json
+  6. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-24 | [Security SEC-05] SQLi Comment truncation (Max'--)
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=Max'--
+  │  | X-Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search=Max'-- [200 OK, 453B, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  7. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-25 | [Security SEC-05] SQLi Stacked query ('; DROP TABLE products;--)
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search='%3B%2
+  │ 0DROP%20TABLE%20products%3B-- | X-Student-Id: 23120233
+  │ "
+  └
+  GET http://localhost:3000/api/products?search='%3B%20DROP%20TABLE%20products%3B-- [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  8. Response is safe empty JSON array [] with no SQL/HTML leakage
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 1ms]
+  √  Products table remains intact after stacked query attempt
+
+└ TC-PROD-26 | [Security SEC-04] Basic XSS payload without quote (<script>alert(1)</script>)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=%3Cscr
+  │ ipt%3Ealert(1)%3C%2Fscript%3E | X-Student-Id: 23120233
+  │ '
+  └
+  GET http://localhost:3000/api/products?search=%3Cscript%3Ealert(1)%3C%2Fscript%3E [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-27 | [Security SEC-02] Public read accessible without Authorization header
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Public catalog accessible without JWT
+
+└ TC-PROD-28 | [Security SEC-02] Garbage Authorization token does not crash public read
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Returns product array cleanly
+
+└ TC-PROD-29 | [Security SEC-01] No sensitive user fields leaked in normal response
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  No password/reset_token/login_attempts exposed
+
+└ TC-PROD-30 | [Security SEC-05] SQL syntax error disclosure check (' AND ()
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search='%20AN
+  │ D%20( | X-Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search='%20AND%20( [500 Internal Server Error, 345B, 2ms]
+  9. Status code is 200 OK
+ 10. Content-Type is application/json
+ 11. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-31 | [Security SEC-02] Valid User JWT works cleanly on GET /api/products
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  User token returns valid product array
+
+└ TC-PROD-32 | [Security SEC-03] Valid Admin JWT returns same public schema
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Admin token returns exact 6 public keys per item
+
+└ TC-PROD-33 | [Schema] Content-Type application/json and root JSON Array
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Root body is JSON Array
+
+└ TC-PROD-34 | [Schema] Strict Ajv JSON Schema validation (additionalProperties: false)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Every product strictly conforms to OpenAPI Product schema
+
+└ TC-PROD-35 | [Schema] Empty search response is exact JSON []
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=NoSuch
+  │ Item999 | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=NoSuchItem999 [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-36 | [Schema] Price field is number across both odd and even product IDs
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  All products (odd and even IDs) have numeric price > 0
+
+└ TC-PROD-37 | [Schema] X-Student-Id header attached & latency < 1000ms
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Request contains X-Student-Id: 23120233
+  √  Response time < 1000ms
+
+└ TC-PROD-38 | [Schema] Legitimate apostrophe keyword (O'Reilly) returns JSON, not HTML 500
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=O'Reil
+  │ ly | X-Student-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search=O'Reilly [500 Internal Server Error, 350B, 2ms]
+ 12. Status code is 200 OK
+ 13. Content-Type is application/json
+ 14. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-39 | [Human-Ext SEC-05/01] 6-Column UNION SELECT users table credential exfiltration
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search=xyz'%2
+  │ 0UNION%20SELECT%20id%2C%20email%2C%20password%2C%20rol
+  │ e%2C%20name%2C%201%20FROM%20users-- | X-Student-Id: 23
+  │ 120233"
+  └
+  GET http://localhost:3000/api/products?search=xyz'%20UNION%20SELECT%20id%2C%20email%2C%20password%2C%20role%2C%20name%2C%201%20FROM%20users-- [200 OK, 1.38kB, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 15. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-40 | [Human-Ext SEC-05] SQL LIKE wildcard '%' must be escaped literally
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=%25 | 
+  │ X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=%25 [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 16. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-41 | [Human-Ext SEC-05] SQL LIKE single-char wildcard '_' must be escaped literally
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=_ | X-
+  │ Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=_ [200 OK, 1.24kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 17. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-42 | [Human-Ext Unicode] Vietnamese uppercase diacritics (?search=BÀN PHÍM) case-insensitive match
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=B%C3%8
+  │ 0N%20PH%C3%8DM | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 18. Vietnamese uppercase 'BÀN PHÍM' matches 'Bàn phím cơ Keychron Q1'
+
+└ TC-PROD-43 | [Human-Ext SEC-04] Reflected HTML/XSS via SQL 500 error page
+  ┌
+  │ "[23120233] GET {{baseUrl}}/api/products?search='%20%2
+  │ 2%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%22 | X-Stude
+  │ nt-Id: 23120233"
+  └
+  GET http://localhost:3000/api/products?search='%20%22%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%22 [500 Internal Server Error, 374B, 2ms]
+ 19. Status code is 200 OK
+ 20. Content-Type is application/json
+ 21. Response is safe empty JSON array [] with no SQL/HTML leakage
+
+└ TC-PROD-44 | [Human-Ext Domain] Leading/trailing whitespace trimmed (?search=%20iPhone%20)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=%20iPh
+  │ one%20 | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=%20iPhone%20 [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 22. Trimmed ' iPhone ' finds iPhone 15 Pro Max
+
+└ TC-PROD-45 | [Human-Ext HPP] Duplicate search parameter rejected cleanly (?search=iPhone&search=Samsung)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search=iPhone
+  │ &search=Samsung | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=iPhone&search=Samsung [200 OK, 267B, 3ms]
+ 23. Status code is 400 Bad Request
+ 24. Error response is JSON with {error: string} and no HTML stack trace
+
+□ 02 - API 2: POST /api/cart (FR-07)
+└ TC-CART-01 | [Domain] Valid item lower boundary quantity = 1
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Added to cart message returned
+
+└ TC-CART-02 | [Domain] Valid item standard quantity = 2
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+
+└ TC-CART-03 | [Domain] Valid item high quantity = 99
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+
+└ TC-CART-04 | [Domain] Non-existent product id = 999999
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 25. Status code is 404 Not Found or 400
+ 26. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-05 | [Domain] Invalid id boundary = 0
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 27. Status code is 400 Bad Request
+ 28. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-06 | [Domain] Invalid negative id = -1
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 29. Status code is 400 Bad Request
+ 30. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-07 | [Domain] Invalid string id = 'abc'
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 31. Status code is 400 Bad Request
+ 32. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-08 | [Domain] Missing required field id
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 33. Status code is 400 Bad Request
+ 34. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-09 | [Domain] Invalid quantity boundary = 0
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 35. Status code is 400 Bad Request
+ 36. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-10 | [Domain] Invalid negative quantity = -5
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 37. Status code is 400 Bad Request
+ 38. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-11 | [Domain] Invalid string quantity = 'abc'
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 39. Status code is 400 Bad Request
+ 40. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-12 | [Domain] Missing required field quantity
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 41. Status code is 400 Bad Request
+ 42. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-13 | [Domain] Invalid zero price = 0
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 43. Status code is 400 Bad Request
+ 44. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-14 | [Domain] Invalid negative price = -100000
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 45. Status code is 400 Bad Request
+ 46. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-15 | [Domain] Invalid string price = 'free'
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 47. Status code is 400 Bad Request
+ 48. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-16 | [Domain] Invalid empty name = ''
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 49. Status code is 400 Bad Request
+ 50. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-17 | [Domain] Invalid oversized name (260 chars > 255)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 51. Status code is 400 Bad Request
+ 52. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-18 | [Domain] Valid accessory product id = 4, qty = 3
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+
+└ TC-CART-19 | [State] Initial empty cart on fresh user
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 267B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Fresh user cart starts empty []
+
+└ TC-CART-20 | [State] Transition Empty -> 1 Item (id: 1, qty: 1)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+
+└ TC-CART-21 | [State] Verify 1-Item state via GET /api/cart
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 334B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Cart has exactly 1 item (id=1, qty=1)
+
+└ TC-CART-22 | [State] Transition 1 Item -> 2 Distinct Items (add id: 2, qty: 2)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+
+└ TC-CART-23 | [State] Verify 2-Distinct-Items state via GET /api/cart
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 408B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Cart has 2 distinct products (id 1 and 2)
+
+└ TC-CART-24 | [State] Checkout populated cart via POST /api/checkout
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/checkout | X-Student-
+  │ Id: 23120233'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 8ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Checkout succeeds and returns orderId
+
+└ TC-CART-25 | [Security SEC-02] Missing Authorization header returns 401
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 2ms]
+  √  Status code is 401 Unauthorized
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-26 | [Security SEC-02] Empty Bearer header returns 401
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 2ms]
+  √  Status code is 401 Unauthorized
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-27 | [Security SEC-02] Garbage JWT returns 403
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 1ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-28 | [Security SEC-02] Tampered JWT signature returns 403
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 2ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-29 | [Security SEC-02] Wrong Basic auth scheme rejected (401/403)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 2ms]
+  √  Status code is 401 or 403
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-30 | [Security SEC-04] Stored XSS in name rejected (<script>alert(1)</script>)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 53. Status code is 400 Bad Request
+ 54. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-31 | [Security SEC-05] SQLi payload in id ('1 OR 1=1') rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 55. Status code is 400 Bad Request
+ 56. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-32 | [Security SEC-04] Malformed JSON returns 400 JSON without HTML stack trace
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [400 Bad Request, 1.62kB, 2ms]
+  √  Status code is 400 Bad Request JSON
+ 57. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-33 | [Security RFC 9110] Wrong Content-Type text/plain rejected (400/415 JSON)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 58. Status code is 400 or 415 JSON
+ 59. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-34 | [Schema] POST /api/cart 200 OK strict Ajv schema
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Matches {message: string} schema
+
+└ TC-CART-35 | [Schema] GET /api/cart strict Ajv item schema on clean user
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 617B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Every cart item strictly conforms to CartItem schema
+
+└ TC-CART-36 | [Schema] 401 error schema validation
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 1ms]
+  √  Status code is 401 Unauthorized
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-37 | [Schema] 403 error schema validation
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 1ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-38 | [Schema] X-Student-Id header & response time < 1000ms
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Request carries X-Student-Id: 23120233
+  √  Response time < 1000ms
+
+└ TC-CART-39 | [Human-Ext FR-07] Duplicate product id must merge quantity (1 + 2 = 3), not duplicate row
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  GET http://localhost:3000/api/cart [200 OK, 401B, 2ms]
+ 60. FR-07: Duplicate item merged into single entry with quantity === 3
+
+└ TC-CART-40 | [Human-Ext FR-08] Cart must be cleared after successful POST /api/checkout
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  GET http://localhost:3000/api/cart [200 OK, 408B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+ 61. FR-08: Cart is empty [] after checkout
+
+└ TC-CART-41 | [Human-Ext Business Logic] Price Tampering (price: 1 for 30,000,000₫ iPhone) rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 62. Status code is 400 Bad Request
+ 63. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-42 | [Human-Ext BVA] Float quantity (1.5) rejected as non-integer
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 64. Status code is 400 Bad Request
+ 65. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-43 | [Human-Ext SEC-06] Mass Assignment extra fields (discount: 100, role: 'admin') rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 66. Status code is 400 Bad Request
+ 67. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-CART-44 | [Human-Ext Isolation] Cross-user cart isolation (User B cannot see User A cart)
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/cart | X-Student-Id: 2
+  │ 3120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  GET http://localhost:3000/api/cart [200 OK, 267B, 1ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  User B cart remains isolated and empty []
+
+└ TC-CART-45 | [Human-Ext Domain] Empty JSON object {} rejected with 400
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 68. Status code is 400 Bad Request
+ 69. Error response is JSON with {error: string} and no HTML stack trace
+
+□ 03 - API 3: POST /api/admin/import-products (FR-16)
+└ TC-IMP-01 | [Domain] Valid single product import
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Inserted 1 product with 0 errors
+
+└ TC-IMP-02 | [Domain] Valid multi-product batch (3 items)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 15ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Inserted 3 products with 0 errors
+
+└ TC-IMP-03 | [Domain] Missing products key ({})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 2ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-04 | [Domain] products is null
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 1ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-05 | [Domain] products is string ('invalid')
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 2ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-06 | [Domain] products is object instead of array
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 3ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-07 | [Domain] products is empty array []
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 2ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-08 | [Domain] Item missing required field name
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 394B, 2ms]
+ 70. Status code is 400 Bad Request
+ 71. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-09 | [Domain] Item with empty name ''
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 394B, 2ms]
+ 72. Status code is 400 Bad Request
+ 73. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-10 | [Domain] Lower boundary valid: name length 1 ('A') and price = 1
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Lower boundary valid item inserted
+
+└ TC-IMP-11 | [Domain] Upper boundary valid: name exact 255 chars
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  255-char name accepted
+
+└ TC-IMP-12 | [Domain] RFC 4180 description with commas, quotes, Vietnamese diacritics
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 6ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  RFC 4180 description imported cleanly
+
+└ TC-IMP-13 | [Domain BVA] Exceeding upper boundary: name length 256 chars (> 255)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 6ms]
+ 74. Status code is 400 Bad Request
+ 75. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-14 | [Domain BVA] Invalid zero price = 0
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 76. Status code is 400 Bad Request
+ 77. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-15 | [Domain] Invalid negative price = -5000
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 78. Status code is 400 Bad Request
+ 79. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-16 | [Domain] Invalid non-numeric string price = 'abc'
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 80. Status code is 400 Bad Request
+ 81. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-17 | [Domain] Invalid null/missing price
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 82. Status code is 400 Bad Request
+ 83. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-18 | [Domain] Optional empty description & imageUrl defaults
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Optional empty fields accepted
+
+└ TC-IMP-19 | [Domain] Valid category_id = 2 (Laptop)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Valid category_id=2 inserted
+
+└ TC-IMP-20 | [State] Capture pre-import product count baseline
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 3.12kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Baseline product count recorded
+
+└ TC-IMP-21 | [State] Import 2 uniquely named products
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 12ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Inserted === 2, errors === []
+
+└ TC-IMP-22 | [State] Verify post-import DB count === preImportCount + 2
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products | X-Student-I
+  │ d: 23120233'
+  └
+  GET http://localhost:3000/api/products [200 OK, 3.33kB, 2ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  DB count incremented by exact 2 and both items exist
+
+└ TC-IMP-23 | [State] Import valid https imageUrl and verify retrieval
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  GET http://localhost:3000/api/products?search=HW06_ImpImg_Check [200 OK, 421B, 2ms]
+  √  Persisted item returned with exact imageUrl
+
+└ TC-IMP-24 | [State] Large valid batch (15 products) completes < 2000ms
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 360B, 67ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  All 15 items inserted with 0 errors and latency < 2000ms
+
+└ TC-IMP-25 | [Security SEC-02] Missing Authorization header returns 401
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [401 Unauthorized, 301B, 3ms]
+  √  Status code is 401 Unauthorized
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-26 | [Security SEC-02] Invalid garbage JWT returns 403
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [403 Forbidden, 295B, 1ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-27 | [Security SEC-02] Tampered JWT signature returns 403
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [403 Forbidden, 295B, 1ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-28 | [Security SEC-04] Stored XSS in name (<script>alert('xss')</script>) rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 9ms]
+ 84. Status code is 400 Bad Request
+ 85. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-29 | [Security SEC-04] Stored XSS in description (<img src=x onerror=alert(1)>) rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 86. Status code is 400 Bad Request
+ 87. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-30 | [Security SEC-04] javascript: URI in imageUrl rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 6ms]
+ 88. Status code is 400 Bad Request
+ 89. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-31 | [Security SEC-05] SQLi payload in name safely parameterized (table intact)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  Parameterized insert handles SQLi safely without 500
+  GET http://localhost:3000/api/products [200 OK, 6.19kB, 2ms]
+  √  Products table remains intact (no DROP executed)
+
+└ TC-IMP-32 | [Security SEC-04] Malformed JSON returns 400 JSON without HTML stack trace
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 1.69kB, 2ms]
+  √  Status code is 400 Bad Request JSON
+ 90. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-33 | [Security RFC 9110] Wrong Content-Type text/plain returns 400/415 JSON (not 500 crash)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [500 Internal Server Error, 2.05kB, 2ms]
+ 91. Status code is 400 or 415 JSON
+ 92. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-34 | [Schema] 200 OK strict Ajv schema (inserted >= 1, errors empty)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 6ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Response conforms strictly to ImportProductsResponse schema
+
+└ TC-IMP-35 | [Schema] 400 error schema on empty array
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [400 Bad Request, 323B, 2ms]
+  √  Status code is 400 Bad Request
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-36 | [Schema] 401 error schema on missing token
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [401 Unauthorized, 301B, 1ms]
+  √  Status code is 401 Unauthorized
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-37 | [Schema] 403 error schema on invalid token
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [403 Forbidden, 295B, 1ms]
+  √  Status code is 403 Forbidden
+  √  Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-38 | [Schema] X-Student-Id header & persisted product matches Product schema
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 9ms]
+  √  Status code is 200 OK
+  √  Content-Type is application/json
+  √  Request carries X-Student-Id: 23120233
+  GET http://localhost:3000/api/products?search=HW06_SchemaCheck_Item [200 OK, 381B, 2ms]
+  √  Persisted record matches strict Product schema
+
+└ TC-IMP-39 | [Human-Ext SEC-03 CRITICAL] Role Escalation: Normal user JWT rejected with 403
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+ 93. Status code is 403 Forbidden (Admin Only)
+ 94. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-40 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, missing name] inserts 0 rows
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 394B, 6ms]
+ 95. Status code is 400 Bad Request (Rollback)
+ 96. Error response is JSON with {error: string} and no HTML stack trace
+  GET http://localhost:3000/api/products?search=HW06_RollbackMarker_A [200 OK, 371B, 1ms]
+ 97. FR-16 Atomic Rollback: HW06_RollbackMarker_A was NOT committed to DB
+
+└ TC-IMP-41 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, negative price] inserts 0 rows
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 11ms]
+ 98. Status code is 400 Bad Request (Rollback)
+ 99. Error response is JSON with {error: string} and no HTML stack trace
+  GET http://localhost:3000/api/products?search=HW06_RollbackMarker_B [200 OK, 371B, 2ms]
+100. FR-16 Atomic Rollback: HW06_RollbackMarker_B was NOT committed to DB
+
+└ TC-IMP-42 | [Human-Ext Stability] Null element in array ({products:[null]}) returns 400 JSON (no 500 crash)
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [500 Internal Server Error, 1.87kB, 2ms]
+101. Status code is 400 Bad Request JSON
+102. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-43 | [Human-Ext Schema] All-invalid batch (2 bad rows) returns 400, NOT 200 with inserted:0
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 431B, 2ms]
+103. Status code is 400 Bad Request
+104. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-44 | [Human-Ext FK] category_id: 0 (silent coercion) & 9999 (non-existent FK) rejected
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 13ms]
+105. Status code is 400 Bad Request
+106. Error response is JSON with {error: string} and no HTML stack trace
+
+└ TC-IMP-45 | [Human-Ext Domain] Whitespace-only name ('   ') rejected with 400
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+107. Status code is 400 Bad Request
+108. Error response is JSON with {error: string} and no HTML stack trace
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             162 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             149 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             160 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             359 │             108 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 13.8s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 49.23kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 67ms, s.d.: 6ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m    # [39m[31m failure        [39m[31m detail                                                                                                                                                                     [39m
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 001.  AssertionError  Whitespace-only search treated as empty returns full catalog (>= 5)                                                                                                        
+                       expected +0 to be at least 5                                                                                                                                               
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-03 | [Domain] Whitespace-only search (?search=%20%20%20)"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 002.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(4) ] to have a length of +0 but got 5                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-21 | [Security SEC-05] SQLi Classic OR bypass (NoMatch' OR '1'='1'--)"                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 003.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(4) ] to have a length of +0 but got 5                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-22 | [Security SEC-05] SQLi Boolean OR 1=1 (iPhone' OR 1=1--)"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 004.  AssertionError  Status code is 200 OK                                                                                                                                                      
+                       expected response to have status code 200 but got 500                                                                                                                      
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-23 | [Security SEC-05] SQLi Error-based single quote (')"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 005.  AssertionError  Content-Type is application/json                                                                                                                                           
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-23 | [Security SEC-05] SQLi Error-based single quote (')"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 006.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'                                                                                            
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-23 | [Security SEC-05] SQLi Error-based single quote (')"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 007.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) } ] to have a length of +0 but got 1                                                                                                              
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-24 | [Security SEC-05] SQLi Comment truncation (Max'--)"                                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 008.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(4) ] to have a length of +0 but got 5                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-25 | [Security SEC-05] SQLi Stacked query ('; DROP TABLE products;--)"                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 009.  AssertionError  Status code is 200 OK                                                                                                                                                      
+                       expected response to have status code 200 but got 500                                                                                                                      
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-30 | [Security SEC-05] SQL syntax error disclosure check (' AND ()"                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 010.  AssertionError  Content-Type is application/json                                                                                                                                           
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-30 | [Security SEC-05] SQL syntax error disclosure check (' AND ()"                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 011.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'                                                                                            
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-30 | [Security SEC-05] SQL syntax error disclosure check (' AND ()"                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 012.  AssertionError  Status code is 200 OK                                                                                                                                                      
+                       expected response to have status code 200 but got 500                                                                                                                      
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-38 | [Schema] Legitimate apostrophe keyword (O'Reilly) returns JSON, not HTML 500"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 013.  AssertionError  Content-Type is application/json                                                                                                                                           
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-38 | [Schema] Legitimate apostrophe keyword (O'Reilly) returns JSON, not HTML 500"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 014.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'                                                                                            
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-38 | [Schema] Legitimate apostrophe keyword (O'Reilly) returns JSON, not HTML 500"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 015.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(7) ] to have a length of +0 but got 8                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-39 | [Human-Ext SEC-05/01] 6-Column UNION SELECT users table credential exfiltration"                              
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 016.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(4) ] to have a length of +0 but got 5                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-40 | [Human-Ext SEC-05] SQL LIKE wildcard '%' must be escaped literally"                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 017.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected [ { id: 1, …(5) }, …(4) ] to have a length of +0 but got 5                                                                                                        
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-41 | [Human-Ext SEC-05] SQL LIKE single-char wildcard '_' must be escaped literally"                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 018.  AssertionError  Vietnamese uppercase 'BÀN PHÍM' matches 'Bàn phím cơ Keychron Q1'                                                                                                          
+                       expected false to be true                                                                                                                                                  
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-42 | [Human-Ext Unicode] Vietnamese uppercase diacritics (?search=BÀN PHÍM) case-insensitive match"                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 019.  AssertionError  Status code is 200 OK                                                                                                                                                      
+                       expected response to have status code 200 but got 500                                                                                                                      
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-43 | [Human-Ext SEC-04] Reflected HTML/XSS via SQL 500 error page"                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 020.  AssertionError  Content-Type is application/json                                                                                                                                           
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-43 | [Human-Ext SEC-04] Reflected HTML/XSS via SQL 500 error page"                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 021.  AssertionError  Response is safe empty JSON array [] with no SQL/HTML leakage                                                                                                              
+                       expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include 'SQLITE_ERROR'                                                                                            
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-43 | [Human-Ext SEC-04] Reflected HTML/XSS via SQL 500 error page"                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 022.  AssertionError  Trimmed ' iPhone ' finds iPhone 15 Pro Max                                                                                                                                 
+                       expected false to be true                                                                                                                                                  
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-44 | [Human-Ext Domain] Leading/trailing whitespace trimmed (?search=%20iPhone%20)"                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 023.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-45 | [Human-Ext HPP] Duplicate search parameter rejected cleanly (?search=iPhone&search=Samsung)"                  
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 024.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected [] to be an object                                                                                                                                                
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "01 - API 1: GET /api/products (FR-05) / TC-PROD-45 | [Human-Ext HPP] Duplicate search parameter rejected cleanly (?search=iPhone&search=Samsung)"                  
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 025.  AssertionError  Status code is 404 Not Found or 400                                                                                                                                        
+                       expected [ 400, 404 ] to include 200                                                                                                                                       
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-04 | [Domain] Non-existent product id = 999999"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 026.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-04 | [Domain] Non-existent product id = 999999"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 027.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-05 | [Domain] Invalid id boundary = 0"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 028.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-05 | [Domain] Invalid id boundary = 0"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 029.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-06 | [Domain] Invalid negative id = -1"                                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 030.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-06 | [Domain] Invalid negative id = -1"                                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 031.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-07 | [Domain] Invalid string id = 'abc'"                                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 032.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-07 | [Domain] Invalid string id = 'abc'"                                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 033.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-08 | [Domain] Missing required field id"                                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 034.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-08 | [Domain] Missing required field id"                                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 035.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-09 | [Domain] Invalid quantity boundary = 0"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 036.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-09 | [Domain] Invalid quantity boundary = 0"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 037.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-10 | [Domain] Invalid negative quantity = -5"                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 038.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-10 | [Domain] Invalid negative quantity = -5"                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 039.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-11 | [Domain] Invalid string quantity = 'abc'"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 040.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-11 | [Domain] Invalid string quantity = 'abc'"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 041.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-12 | [Domain] Missing required field quantity"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 042.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-12 | [Domain] Missing required field quantity"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 043.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-13 | [Domain] Invalid zero price = 0"                                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 044.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-13 | [Domain] Invalid zero price = 0"                                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 045.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-14 | [Domain] Invalid negative price = -100000"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 046.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-14 | [Domain] Invalid negative price = -100000"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 047.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-15 | [Domain] Invalid string price = 'free'"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 048.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-15 | [Domain] Invalid string price = 'free'"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 049.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-16 | [Domain] Invalid empty name = ''"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 050.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-16 | [Domain] Invalid empty name = ''"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 051.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-17 | [Domain] Invalid oversized name (260 chars > 255)"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 052.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-17 | [Domain] Invalid oversized name (260 chars > 255)"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 053.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-30 | [Security SEC-04] Stored XSS in name rejected (<script>alert(1)</script>)"                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 054.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-30 | [Security SEC-04] Stored XSS in name rejected (<script>alert(1)</script>)"                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 055.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-31 | [Security SEC-05] SQLi payload in id ('1 OR 1=1') rejected"                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 056.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-31 | [Security SEC-05] SQLi payload in id ('1 OR 1=1') rejected"                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 057.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-32 | [Security SEC-04] Malformed JSON returns 400 JSON without HTML stack trace"                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 058.  AssertionError  Status code is 400 or 415 JSON                                                                                                                                             
+                       expected [ 400, 415 ] to include 200                                                                                                                                       
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-33 | [Security RFC 9110] Wrong Content-Type text/plain rejected (400/415 JSON)"                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 059.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-33 | [Security RFC 9110] Wrong Content-Type text/plain rejected (400/415 JSON)"                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 060.  AssertionError  FR-07: Duplicate item merged into single entry with quantity === 3                                                                                                         
+                       expected [ { id: 1, …(3) }, { id: 1, …(3) } ] to have a length of 1 but got 2                                                                                              
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-39 | [Human-Ext FR-07] Duplicate product id must merge quantity (1 + 2 = 3), not duplicate row"                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 061.  AssertionError  FR-08: Cart is empty [] after checkout                                                                                                                                     
+                       expected [ { id: 1, …(3) }, { id: 2, …(3) } ] to have a length of +0 but got 2                                                                                             
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-40 | [Human-Ext FR-08] Cart must be cleared after successful POST /api/checkout"                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 062.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-41 | [Human-Ext Business Logic] Price Tampering (price: 1 for 30,000,000₫ iPhone) rejected"                           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 063.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-41 | [Human-Ext Business Logic] Price Tampering (price: 1 for 30,000,000₫ iPhone) rejected"                           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 064.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-42 | [Human-Ext BVA] Float quantity (1.5) rejected as non-integer"                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 065.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-42 | [Human-Ext BVA] Float quantity (1.5) rejected as non-integer"                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 066.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-43 | [Human-Ext SEC-06] Mass Assignment extra fields (discount: 100, role: 'admin') rejected"                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 067.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-43 | [Human-Ext SEC-06] Mass Assignment extra fields (discount: 100, role: 'admin') rejected"                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 068.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-45 | [Human-Ext Domain] Empty JSON object {} rejected with 400"                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 069.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { message: 'Added to cart' } to have property 'error'                                                                                                             
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "02 - API 2: POST /api/cart (FR-07) / TC-CART-45 | [Human-Ext Domain] Empty JSON object {} rejected with 400"                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 070.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-08 | [Domain] Item missing required field name"                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 071.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-08 | [Domain] Item missing required field name"                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 072.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-09 | [Domain] Item with empty name ''"                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 073.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-09 | [Domain] Item with empty name ''"                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 074.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-13 | [Domain BVA] Exceeding upper boundary: name length 256 chars (> 255)"                            
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 075.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-13 | [Domain BVA] Exceeding upper boundary: name length 256 chars (> 255)"                            
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 076.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-14 | [Domain BVA] Invalid zero price = 0"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 077.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-14 | [Domain BVA] Invalid zero price = 0"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 078.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-15 | [Domain] Invalid negative price = -5000"                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 079.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-15 | [Domain] Invalid negative price = -5000"                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 080.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-16 | [Domain] Invalid non-numeric string price = 'abc'"                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 081.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-16 | [Domain] Invalid non-numeric string price = 'abc'"                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 082.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-17 | [Domain] Invalid null/missing price"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 083.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-17 | [Domain] Invalid null/missing price"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 084.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-28 | [Security SEC-04] Stored XSS in name (<script>alert('xss')</script>) rejected"                   
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 085.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-28 | [Security SEC-04] Stored XSS in name (<script>alert('xss')</script>) rejected"                   
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 086.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-29 | [Security SEC-04] Stored XSS in description (<img src=x onerror=alert(1)>) rejected"             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 087.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-29 | [Security SEC-04] Stored XSS in description (<img src=x onerror=alert(1)>) rejected"             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 088.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-30 | [Security SEC-04] javascript: URI in imageUrl rejected"                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 089.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-30 | [Security SEC-04] javascript: URI in imageUrl rejected"                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 090.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-32 | [Security SEC-04] Malformed JSON returns 400 JSON without HTML stack trace"                      
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 091.  AssertionError  Status code is 400 or 415 JSON                                                                                                                                             
+                       expected [ 400, 415 ] to include 500                                                                                                                                       
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-33 | [Security RFC 9110] Wrong Content-Type text/plain returns 400/415 JSON (not 500 crash)"          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 092.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-33 | [Security RFC 9110] Wrong Content-Type text/plain returns 400/415 JSON (not 500 crash)"          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 093.  AssertionError  Status code is 403 Forbidden (Admin Only)                                                                                                                                  
+                       expected [ 403 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-39 | [Human-Ext SEC-03 CRITICAL] Role Escalation: Normal user JWT rejected with 403"                  
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 094.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-39 | [Human-Ext SEC-03 CRITICAL] Role Escalation: Normal user JWT rejected with 403"                  
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 095.  AssertionError  Status code is 400 Bad Request (Rollback)                                                                                                                                  
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-40 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, missing name] inserts 0 rows"             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 096.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-40 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, missing name] inserts 0 rows"             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 097.  AssertionError  FR-16 Atomic Rollback: HW06_RollbackMarker_A was NOT committed to DB                                                                                                       
+                       expected [ { id: 46, …(5) } ] to have a length of +0 but got 1                                                                                                             
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-40 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, missing name] inserts 0 rows"             
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 098.  AssertionError  Status code is 400 Bad Request (Rollback)                                                                                                                                  
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-41 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, negative price] inserts 0 rows"           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 099.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-41 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, negative price] inserts 0 rows"           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 100.  AssertionError  FR-16 Atomic Rollback: HW06_RollbackMarker_B was NOT committed to DB                                                                                                       
+                       expected [ { id: 47, …(5) } ] to have a length of +0 but got 1                                                                                                             
+                       at assertion:2 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-41 | [Human-Ext FR-16] Atomic Rollback: mixed batch [valid, negative price] inserts 0 rows"           
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 101.  AssertionError  Status code is 400 Bad Request JSON                                                                                                                                        
+                       expected [ 400 ] to include 500                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-42 | [Human-Ext Stability] Null element in array ({products:[null]}) returns 400 JSON (no 500 crash)" 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 102.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                          
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-42 | [Human-Ext Stability] Null element in array ({products:[null]}) returns 400 JSON (no 500 crash)" 
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 103.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-43 | [Human-Ext Schema] All-invalid batch (2 bad rows) returns 400, NOT 200 with inserted:0"          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 104.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-43 | [Human-Ext Schema] All-invalid batch (2 bad rows) returns 400, NOT 200 with inserted:0"          
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 105.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-44 | [Human-Ext FK] category_id: 0 (silent coercion) & 9999 (non-existent FK) rejected"               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 106.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-44 | [Human-Ext FK] category_id: 0 (silent coercion) & 9999 (non-existent FK) rejected"               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 107.  AssertionError  Status code is 400 Bad Request                                                                                                                                             
+                       expected [ 400 ] to include 200                                                                                                                                            
+                       at assertion:0 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-45 | [Human-Ext Domain] Whitespace-only name ('   ') rejected with 400"                               
+[90m      [39m[90m                [39m[90m                                                                                                                                                                            [39m
+ 108.  AssertionError  Error response is JSON with {error: string} and no HTML stack trace                                                                                                        
+                       expected { …(3) } to have property 'error'                                                                                                                                 
+                       at assertion:1 in test-script                                                                                                                                              
+                       inside "03 - API 3: POST /api/admin/import-products (FR-16) / TC-IMP-45 | [Human-Ext Domain] Whitespace-only name ('   ') rejected with 400"                               

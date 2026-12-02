@@ -1,0 +1,1037 @@
+newman
+
+EShop_HW06_DataDriven_23120233 (CSV 30 Rows)
+
+Iteration 1/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 35ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=iPhone [200 OK, 453B, 4ms]
+  √  DD-01 | Status 200 JSON without SQL error
+  √  DD-01 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 2/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 3ms]
+  √  DD-02 | Status 200 JSON without SQL error
+  √  DD-02 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 3/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=NonExist999 [200 OK, 267B, 2ms]
+  √  DD-03 | Status 200 JSON without SQL error
+  √  DD-03 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 4/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=B%C3%A0n%20ph%C3%ADm [200 OK, 469B, 2ms]
+  √  DD-04 | Status 200 JSON without SQL error
+  √  DD-04 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 5/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=MACBOOK [200 OK, 450B, 2ms]
+  √  DD-05 | Status 200 JSON without SQL error
+  √  DD-05 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 6/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM [200 OK, 267B, 2ms]
+  √  DD-06 | Status 200 JSON without SQL error
+  1. DD-06 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 7/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=%25 [200 OK, 1.24kB, 2ms]
+  √  DD-07 | Status 200 JSON without SQL error
+  2. DD-07 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 8/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=_ [200 OK, 1.24kB, 3ms]
+  √  DD-08 | Status 200 JSON without SQL error
+  3. DD-08 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 9/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 2ms]
+  4. DD-09 | Status 200 JSON without SQL error
+  5. DD-09 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 10/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+  GET http://localhost:3000/api/products?search=NoMatch'%20OR%20'1'%3D'1'-- [200 OK, 1.24kB, 1ms]
+  √  DD-10 | Status 200 JSON without SQL error
+  6. DD-10 | Expected result semantics
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 11/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  DD-11 | Matches expected HTTP status 200
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 12/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  DD-12 | Matches expected HTTP status 200
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 13/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  DD-13 | Matches expected HTTP status 200
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 14/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  7. DD-14 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 15/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  8. DD-15 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 16/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  9. DD-16 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 17/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 10. DD-17 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 18/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 11. DD-18 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 19/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 1ms]
+ 12. DD-19 | Matches expected HTTP status 404
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 20/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 13. DD-20 | Matches expected HTTP status 400
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+
+Iteration 21/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+  √  DD-21 | Matches expected HTTP status 200
+
+Iteration 22/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+  √  DD-22 | Matches expected HTTP status 200
+
+Iteration 23/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+  √  DD-23 | Matches expected HTTP status 200
+
+Iteration 24/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 394B, 2ms]
+ 14. DD-24 | Matches expected HTTP status 400
+
+Iteration 25/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 394B, 2ms]
+ 15. DD-25 | Matches expected HTTP status 400
+
+Iteration 26/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 16. DD-26 | Matches expected HTTP status 400
+
+Iteration 27/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 17. DD-27 | Matches expected HTTP status 400
+
+Iteration 28/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 18. DD-28 | Matches expected HTTP status 400
+
+Iteration 29/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 8ms]
+ 19. DD-29 | Matches expected HTTP status 400
+
+Iteration 30/30
+
+→ [DD-Auth] Ensure Admin & User JWT
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/login | X-Student-Id:
+  │  23120233'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  √  [DD-Auth] Admin JWT ready
+
+→ [DD-API1] Search Products from CSV ({{caseId}})
+  ┌
+  │ '[23120233] GET {{baseUrl}}/api/products?search={{enco
+  │ dedSearch}} | X-Student-Id: 23120233'
+  └
+
+→ [DD-API2] Add to Cart from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/cart | X-Student-Id: 
+  │ 23120233'
+  └
+
+→ [DD-API3] Admin Import from CSV ({{caseId}})
+  ┌
+  │ '[23120233] POST {{baseUrl}}/api/admin/import-products
+  │  | X-Student-Id: 23120233'
+  └
+  POST http://localhost:3000/api/admin/import-products [200 OK, 357B, 7ms]
+ 20. DD-30 | Matches expected HTTP status 400
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              30 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              60 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              60 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             210 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              70 │              20 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 7.6s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 16.48kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 35ms, s.d.: 4ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                              [39m
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 01.  AssertionError  DD-06 | Expected result semantics                                   
+      iteration: 6    expected +0 to be at least 1                                        
+                      at assertion:1 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 02.  AssertionError  DD-07 | Expected result semantics                                   
+      iteration: 7    expected 5 to deeply equal +0                                       
+                      at assertion:1 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 03.  AssertionError  DD-08 | Expected result semantics                                   
+      iteration: 8    expected 5 to deeply equal +0                                       
+                      at assertion:1 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 04.  AssertionError  DD-09 | Status 200 JSON without SQL error                           
+      iteration: 9    expected response to have status code 200 but got 500               
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 05.  JSONError       DD-09 | Expected result semantics                                   
+      iteration: 9    Unexpected token '<' at 1:1                                         
+                      <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p> 
+                      ^                                                                   
+                      at assertion:1 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 06.  AssertionError  DD-10 | Expected result semantics                                   
+      iteration: 10   expected 5 to deeply equal +0                                       
+                      at assertion:1 in test-script                                       
+                      inside "[DD-API1] Search Products from CSV ({{caseId}})"            
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 07.  AssertionError  DD-14 | Matches expected HTTP status 400                            
+      iteration: 14   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 08.  AssertionError  DD-15 | Matches expected HTTP status 400                            
+      iteration: 15   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 09.  AssertionError  DD-16 | Matches expected HTTP status 400                            
+      iteration: 16   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 10.  AssertionError  DD-17 | Matches expected HTTP status 400                            
+      iteration: 17   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 11.  AssertionError  DD-18 | Matches expected HTTP status 400                            
+      iteration: 18   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 12.  AssertionError  DD-19 | Matches expected HTTP status 404                            
+      iteration: 19   expected [ 400, 404 ] to include 200                                
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 13.  AssertionError  DD-20 | Matches expected HTTP status 400                            
+      iteration: 20   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API2] Add to Cart from CSV ({{caseId}})"                
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 14.  AssertionError  DD-24 | Matches expected HTTP status 400                            
+      iteration: 24   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 15.  AssertionError  DD-25 | Matches expected HTTP status 400                            
+      iteration: 25   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 16.  AssertionError  DD-26 | Matches expected HTTP status 400                            
+      iteration: 26   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 17.  AssertionError  DD-27 | Matches expected HTTP status 400                            
+      iteration: 27   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 18.  AssertionError  DD-28 | Matches expected HTTP status 400                            
+      iteration: 28   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 19.  AssertionError  DD-29 | Matches expected HTTP status 400                            
+      iteration: 29   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
+[90m     [39m[90m                [39m[90m                                                                     [39m
+ 20.  AssertionError  DD-30 | Matches expected HTTP status 400                            
+      iteration: 30   expected 200 to deeply equal 400                                    
+                      at assertion:0 in test-script                                       
+                      inside "[DD-API3] Admin Import from CSV ({{caseId}})"               
