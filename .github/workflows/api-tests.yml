@@ -1,0 +1,72 @@
+name: HW06 API Tests (Newman — 23120233)
+
+on:
+  push:
+    branches:
+      - hw06-23120233
+  pull_request:
+    branches:
+      - hw06-23120233
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    name: Run 135 API Test Cases (Newman)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install --no-audit --no-fund
+
+      - name: Install Newman and htmlextra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop Backend SUT
+        run: |
+          node backend/server.js > backend-ci.log 2>&1 &
+          echo $! > server.pid
+          for i in $(seq 1 30); do
+            if curl -sf -H "X-Student-Id: 23120233" http://localhost:3000/api/products > /dev/null; then
+              echo "EShop Backend is ready on http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "EShop Backend failed to start"
+          cat backend-ci.log
+          exit 1
+
+      - name: Run Newman API Test Suite (135 Test Cases)
+        run: |
+          newman run HW06/postman/EShop_HW06_23120233.postman_collection.json \
+            -e HW06/postman/EShop_CI.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman-ci-report.html \
+            --reporter-htmlextra-title "HW06 CI/CD Newman Report - 23120233" \
+            --color off
+
+      - name: Stop EShop Backend SUT
+        if: always()
+        run: |
+          if [ -f server.pid ]; then
+            kill $(cat server.pid) || true
+          fi
+
+      - name: Upload Newman HTML Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-report-23120233
+          path: |
+            newman-ci-report.html
+            backend-ci.log
+          if-no-files-found: warn
