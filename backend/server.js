@@ -268,10 +268,11 @@ app.post(
           errors.push(`Hàng ${lineNo}: Thiếu tên sản phẩm`);
           return;
         }
-        if (row.name.trim().length > 255) {
-          errors.push(`Hàng ${lineNo}: Tên sản phẩm vượt quá 255 ký tự`);
-          return;
-        }
+        // [CI-2 DEMO REGRESSION] Intentionally disabled 255-char upper boundary check (triggers TC-IMP-13 FAIL only)
+        // if (row.name.trim().length > 255) {
+        //   errors.push(`Hàng ${lineNo}: Tên sản phẩm vượt quá 255 ký tự`);
+        //   return;
+        // }
         if (
           hasXssPayload(row.name) ||
           hasXssPayload(row.description) ||
