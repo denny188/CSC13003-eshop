@@ -1,0 +1,93 @@
+{
+  "exerciseId": "HW06-AI",
+  "course": "CSC13003 / CS423 – Software Testing (AI-augmented · 2026)",
+  "institution": "Faculty of Information Technology (FIT) – HCMUS",
+  "student": {
+    "name": "Nguyễn Lê Hữu Điền",
+    "studentId": "23120233",
+    "email": "23120233@student.hcmus.edu.vn",
+    "githubUsername": "denny188"
+  },
+  "repository": {
+    "url": "https://github.com/denny188/CSC13003-eshop",
+    "branch": "hw06-23120233",
+    "upstreamSut": "https://github.com/ttbhanh/eshop-sut",
+    "baseCommit": "85af3ba"
+  },
+  "sut": {
+    "name": "EShop Backend API",
+    "baseUrl": "http://localhost:3000",
+    "requiredHeader": {
+      "name": "X-Student-Id",
+      "value": "23120233"
+    },
+    "seedAccounts": {
+      "admin": "admin@eshop.com",
+      "user": "test@eshop.com"
+    }
+  },
+  "selectedApis": [
+    {
+      "id": "API-1",
+      "pool": "Pool A",
+      "fr": "FR-05",
+      "method": "GET",
+      "endpoint": "/api/products",
+      "title": "Product Listing & Search",
+      "folder": "HW06/api1-products-search",
+      "prefix": "TC-PROD"
+    },
+    {
+      "id": "API-2",
+      "pool": "Pool B",
+      "fr": "FR-07",
+      "method": "POST",
+      "endpoint": "/api/cart",
+      "title": "Shopping Cart",
+      "folder": "HW06/api2-cart",
+      "prefix": "TC-CART"
+    },
+    {
+      "id": "API-3",
+      "pool": "Pool C",
+      "fr": "FR-16",
+      "method": "POST",
+      "endpoint": "/api/admin/import-products",
+      "title": "Import Products from CSV/JSON",
+      "folder": "HW06/api3-admin-import",
+      "prefix": "TC-IMP"
+    }
+  ],
+  "securityRequirements": [
+    "SEC-01",
+    "SEC-02",
+    "SEC-03",
+    "SEC-04",
+    "SEC-05",
+    "SEC-06",
+    "SEC-07"
+  ],
+  "artifacts": {
+    "openapi": "HW06/openapi/eshop-openapi.yaml",
+    "openapiAudit": "HW06/openapi/openapi-audit.md",
+    "postmanCollection": "HW06/postman/EShop_HW06_23120233.postman_collection.json",
+    "postmanDataDrivenCollection": "HW06/postman/EShop_HW06_DataDriven.postman_collection.json",
+    "postmanEnvLocal": "HW06/postman/EShop_Local.postman_environment.json",
+    "postmanEnvCi": "HW06/postman/EShop_CI.postman_environment.json",
+    "postmanDataCsv": "HW06/postman/data/api_data_driven.csv",
+    "newmanReportFull": "HW06/newman/newman-report-full.html",
+    "newmanReportDataDriven": "HW06/newman/newman-report-datadriven.html",
+    "newmanResultsJson": "HW06/newman/newman-results.json",
+    "excelWorkbook": "HW06/HW06_API_TestCases_23120233.xlsx",
+    "agentSkillDir": ".agent/skills/hw06-api-test-generator",
+    "agentSkillDesign": "HW06/agent-skill/design.md",
+    "cicdWorkflow": ".github/workflows/api-tests.yml",
+    "cicdReport": "HW06/cicd/CI_CD_Report.md",
+    "aiAuditReport": "HW06/ai-audit/AI_Audit_Report.md",
+    "aiCritique": "HW06/AI_Critique.md",
+    "mainReport": "HW06/HW06_Main_Report.md",
+    "readme": "HW06/README.md",
+    "gitLog": "HW06/git_commit_log.txt"
+  },
+  "language": "vi"
+}
