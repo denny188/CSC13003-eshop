@@ -1,0 +1,38 @@
+flowchart TB
+    subgraph INPUTS["1. Knowledge & Specification Inputs"]
+        SPEC["OpenAPI 3.0.3 Spec\n(eshop-openapi.yaml)"]
+        SRS["EShop SRS & Security Rules\n(README.md: FR-01..19, SEC-01..07)"]
+        CFG["Student Config\n(X-Student-Id: 23120233)"]
+    end
+
+    subgraph ENGINE["2. AI-Driven API Test Generator Core (hw06-api-test-generator)"]
+        S1["Stage 1: Spec Ingestion & Normalization\nParse Endpoint AST (params, constraints, auth, x-required-role)"]
+        S2["Stage 2: 4-Dimension Test Planner\n1. Domain EP/BVA  |  2. State Transitions\n3. Security (SEC-01..07)  |  4. Strict JSON Schema"]
+        S3["Stage 3: Controlled Step-by-Step LLM Generator\n4 isolated prompts + anti-hallucination guardrails + verbatim log"]
+        S4{"Stage 4: Static Validator &\nSelf-Critique Quality Gate\n(>=35 TCs, Dedup, BVA, SEC-03 BFLA,\nJSON Error Contract)"}
+    end
+
+    subgraph HUMAN["3. Human-in-the-Loop Governance (Bloom-AI G9.3–G9.4)"]
+        HA["Human Audit Review\nTag VALID / INVALID / INCOMPLETE\nFix oracles & extend >=5 edge cases"]
+    end
+
+    subgraph OUTPUTS["4. Synchronized Artifact Emitter & Execution Loop"]
+        S5A["Markdown Test Plan\n(test_cases_draft.md)"]
+        S5B["Postman Collection v2.1\n(Pre-request X-Student-Id + Ajv)"]
+        S5C["FIT@HCMUS AI-02 Audit Stub\n(Verbatim Prompt & Verdict Log)"]
+        S6["Stage 6: Newman CLI / GitHub Actions CI\nExecute -> HTML/JSON -> Excel & Bug Reports"]
+    end
+
+    SPEC --> S1
+    SRS --> S1
+    CFG --> S3
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 -- "Warnings / Gaps flagged\n(NEEDS_HUMAN_REVIEW)" --> HA
+    S4 -- "Validated Draft" --> S5A
+    S4 --> S5B
+    S4 --> S5C
+    HA -- "Approved & Extended Suite" --> S5B
+    S5B --> S6
+    S6 -- "Failed Assertions -> Bug Drafts &\nRegression Feedback" --> HA

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 920" width="1320" height="920">
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; }
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .pkg-title { font-size: 13px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.4px; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-size: 11.5px; fill: #334155; }
+      .tag { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .arrow-label { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .gate-title { font-size: 13px; font-weight: 700; fill: #7c2d12; }
+      .gate-sub { font-size: 11px; fill: #9a3412; }
+      .human-title { font-size: 14px; font-weight: 700; fill: #065f46; }
+      .human-sub { font-size: 11.5px; fill: #047857; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1320" height="920" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="24" y="18" width="1272" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="24" y="18" width="8" height="68" rx="4" fill="#1e3a8a"/>
+  <text x="48" y="47" class="title">UML Component &amp; Activity Architecture — AI-Driven API Test Generator (HW06 · Bloom-AI G9.5)</text>
+  <text x="48" y="70" class="subtitle">Designer: Nguyễn Lê Hữu Điền (23120233)  |  Skill: hw06-api-test-generator  |  Target SUT: EShop Backend API (Express + SQLite)</text>
+
+  <!-- PACKAGE 1: INPUTS -->
+  <rect x="24" y="106" width="1272" height="122" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="42" y="128" class="pkg-title">&lt;&lt;package&gt;&gt; 1. SPECIFICATION &amp; CONFIGURATION INPUTS</text>
+
+  <rect x="48" y="142" width="370" height="70" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="48" y="142" width="110" height="20" rx="4" fill="#2563eb"/>
+  <text x="60" y="156" class="tag">&lt;&lt;artifact&gt;&gt;</text>
+  <text x="62" y="181" class="box-title">OpenAPI 3.0.3 Spec (eshop-openapi.yaml)</text>
+  <text x="62" y="199" class="box-sub">Paths, schemas, min/max, x-required-role, error contracts</text>
+
+  <rect x="475" y="142" width="370" height="70" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="475" y="142" width="110" height="20" rx="4" fill="#2563eb"/>
+  <text x="487" y="156" class="tag">&lt;&lt;artifact&gt;&gt;</text>
+  <text x="489" y="181" class="box-title">EShop SRS &amp; Security Policy (README.md)</text>
+  <text x="489" y="199" class="box-sub">FR-01..FR-19 business rules &amp; SEC-01..SEC-07 criteria</text>
+
+  <rect x="902" y="142" width="370" height="70" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="902" y="142" width="110" height="20" rx="4" fill="#2563eb"/>
+  <text x="914" y="156" class="tag">&lt;&lt;config&gt;&gt;</text>
+  <text x="916" y="181" class="box-title">HW06 Config (.agent/hw06-config.json)</text>
+  <text x="916" y="199" class="box-sub">Student ID (X-Student-Id: 23120233), baseUrl, seed creds</text>
+
+  <!-- Arrows Inputs -> Engine -->
+  <line x1="233" y1="212" x2="233" y2="284" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 660 212 L 660 236 L 290 236 L 290 284" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1087 212 L 1087 236 L 914 236 L 914 486 L 902 486" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+  <!-- PACKAGE 2: CORE GENERATOR ENGINE -->
+  <rect x="24" y="250" width="900" height="390" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="42" y="272" class="pkg-title">&lt;&lt;subsystem&gt;&gt; 2. AI-DRIVEN API TEST GENERATOR CORE (Stages 1 – 4)</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="286" width="390" height="106" rx="8" fill="#f8fafc" stroke="#1e40af" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="48" y="286" width="84" height="22" rx="4" fill="#1e3a8a"/>
+  <text x="58" y="301" class="tag">STAGE 1</text>
+  <text x="142" y="302" class="box-title">SpecParser — Ingestion &amp; AST</text>
+  <text x="62" y="328" class="box-sub">• Parse OpenAPI YAML + resolve $ref schemas</text>
+  <text x="62" y="346" class="box-sub">• Extract query/path/body constraints &amp; required fields</text>
+  <text x="62" y="364" class="box-sub">• Detect auth_required, x-required-role (admin) &amp; side-effects</text>
+  <text x="62" y="382" class="box-sub">• Output: Canonical EndpointAST</text>
+
+  <!-- Arrow S1 -> S2 -->
+  <line x1="438" y1="339" x2="496" y2="339" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="444" y="330" class="arrow-label">AST</text>
+
+  <!-- Stage 2 -->
+  <rect x="498" y="286" width="402" height="106" rx="8" fill="#f8fafc" stroke="#1e40af" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="498" y="286" width="84" height="22" rx="4" fill="#1e3a8a"/>
+  <text x="508" y="301" class="tag">STAGE 2</text>
+  <text x="592" y="302" class="box-title">DimensionPlanner — 4-Dim Matrix</text>
+  <text x="512" y="328" class="box-sub">• Dim 1: Domain EP &amp; BVA (min, max+1, null, float, Unicode)</text>
+  <text x="512" y="346" class="box-sub">• Dim 2: State Transitions (CRUD, merge, rollback, isolation)</text>
+  <text x="512" y="364" class="box-sub">• Dim 3: Security (SEC-01..07, OWASP API, mandatory SEC-03)</text>
+  <text x="512" y="382" class="box-sub">• Dim 4: Strict Ajv JSON Schema &amp; Error Contract</text>
+
+  <!-- Arrow S2 -> S3 -->
+  <line x1="700" y1="392" x2="700" y2="444" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="710" y="422" class="arrow-label">Coverage Plan</text>
+
+  <!-- Stage 3 -->
+  <rect x="498" y="446" width="402" height="114" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="498" y="446" width="84" height="22" rx="4" fill="#4338ca"/>
+  <text x="508" y="461" class="tag">STAGE 3</text>
+  <text x="592" y="462" class="box-title">Controlled Step-by-Step LLM Gen</text>
+  <text x="512" y="488" class="box-sub">• 4 isolated dimension prompts (NO generic single prompt)</text>
+  <text x="512" y="506" class="box-sub">• Anti-hallucination guardrails pinned to AST + seed data</text>
+  <text x="512" y="524" class="box-sub">• Enforce explicit HTTP oracles + isolated test users</text>
+  <text x="512" y="542" class="box-sub">• Capture verbatim prompts &amp; timestamps for AI-02 log</text>
+
+  <!-- Arrow S3 -> S4 -->
+  <line x1="498" y1="503" x2="440" y2="503" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="444" y="494" class="arrow-label">Draft TCs</text>
+
+  <!-- Stage 4 Quality Gate -->
+  <rect x="48" y="446" width="390" height="172" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="48" y="446" width="84" height="22" rx="4" fill="#c2410c"/>
+  <text x="58" y="461" class="tag">STAGE 4</text>
+  <text x="142" y="462" class="gate-title">Static Validator &amp; Self-Critique Gate</text>
+  <text x="62" y="488" class="gate-sub">✓ Gate 1: Total test cases &gt;= 35 per API &amp; zero duplicates</text>
+  <text x="62" y="506" class="gate-sub">✓ Gate 2: BVA max_len+1 &amp; exclusiveMin boundary check</text>
+  <text x="62" y="524" class="gate-sub">✓ Gate 3: Admin endpoint MUST include SEC-03 non-admin JWT</text>
+  <text x="62" y="542" class="gate-sub">✓ Gate 4: Batch/stateful ops MUST include DB read-back check</text>
+  <text x="62" y="560" class="gate-sub">✓ Gate 5: Negative tests MUST assert application/json error</text>
+  <text x="62" y="578" class="gate-sub">✓ Gate 6: Tag NEEDS_HUMAN_REVIEW &amp; PENDING_HUMAN_AUDIT</text>
+  <text x="62" y="600" class="gate-title">Deterministic Guardrail — Runs WITHOUT LLM</text>
+
+  <!-- PACKAGE 3: HUMAN-IN-THE-LOOP -->
+  <rect x="944" y="250" width="352" height="390" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="960" y="272" class="human-title">&lt;&lt;actor&gt;&gt; 3. HUMAN GOVERNANCE</text>
+
+  <rect x="964" y="294" width="312" height="142" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="964" y="294" width="128" height="22" rx="4" fill="#059669"/>
+  <text x="974" y="309" class="tag">HUMAN AUDIT</text>
+  <text x="978" y="338" class="human-title">Review Every AI Test Case</text>
+  <text x="978" y="358" class="human-sub">• Tag VALID / INVALID / INCOMPLETE</text>
+  <text x="978" y="376" class="human-sub">• Cite ISTQB FL, OWASP API, RFC 9110</text>
+  <text x="978" y="394" class="human-sub">• Fix false negatives &amp; weak oracles</text>
+  <text x="978" y="412" class="human-sub">• Resolve Quality Gate warnings</text>
+
+  <rect x="964" y="458" width="312" height="156" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="964" y="458" width="140" height="22" rx="4" fill="#047857"/>
+  <text x="974" y="473" class="tag">HUMAN EXTEND</text>
+  <text x="978" y="502" class="human-title">Add &gt;= 5 Deep Edge Cases</text>
+  <text x="978" y="522" class="human-sub">• 6-col UNION SELECT users dump</text>
+  <text x="978" y="540" class="human-sub">• Vietnamese Unicode LIKE &amp; HPP</text>
+  <text x="978" y="558" class="human-sub">• Price Tampering &amp; Duplicate Merge</text>
+  <text x="978" y="576" class="human-sub">• SEC-03 BFLA, Rollback &amp; [null] crash</text>
+  <text x="978" y="594" class="human-sub">• Document root cause why AI missed</text>
+
+  <!-- Arrow Stage 4 <-> Human -->
+  <path d="M 438 594 L 930 594 L 930 365 L 962 365" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="550" y="612" class="arrow-label" fill="#b91c1c">Gate Flags &amp; Draft Suite (NEEDS_HUMAN_REVIEW)</text>
+
+  <line x1="1120" y1="436" x2="1120" y2="456" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- PACKAGE 4: STAGE 5 EMITTER & STAGE 6 EXECUTION -->
+  <rect x="24" y="662" width="1272" height="238" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="42" y="684" class="pkg-title">&lt;&lt;subsystem&gt;&gt; 4. ARTIFACT EMITTER (Stage 5) &amp; CONTINUOUS EXECUTION / AUDIT LOOP (Stage 6)</text>
+
+  <!-- Stage 5A -->
+  <rect x="48" y="700" width="275" height="84" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="48" y="700" width="84" height="20" rx="4" fill="#0369a1"/>
+  <text x="58" y="714" class="tag">STAGE 5A</text>
+  <text x="62" y="740" class="box-title">Markdown Test Plan</text>
+  <text x="62" y="758" class="box-sub">01-ai / 02-audit / 03-extended</text>
+  <text x="62" y="774" class="box-sub">+ Quality Gate warnings summary</text>
+
+  <!-- Stage 5B -->
+  <rect x="352" y="700" width="320" height="84" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="352" y="700" width="84" height="20" rx="4" fill="#0369a1"/>
+  <text x="362" y="714" class="tag">STAGE 5B</text>
+  <text x="366" y="740" class="box-title">Postman Collection v2.1 + Env + CSV</text>
+  <text x="366" y="758" class="box-sub">Auto X-Student-Id: 23120233 Pre-request</text>
+  <text x="366" y="774" class="box-sub">Ajv JSON Schema + Saved Mock Examples</text>
+
+  <!-- Stage 5C -->
+  <rect x="702" y="700" width="275" height="84" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)"/>
+  <rect x="702" y="700" width="84" height="20" rx="4" fill="#0369a1"/>
+  <text x="712" y="714" class="tag">STAGE 5C</text>
+  <text x="716" y="740" class="box-title">FIT@HCMUS AI-02 / AI-03 Stub</text>
+  <text x="716" y="758" class="box-sub">Verbatim prompt log + timestamps</text>
+  <text x="716" y="774" class="box-sub">Accuracy table + Mandatory disclosure</text>
+
+  <!-- Stage 6 -->
+  <rect x="1008" y="700" width="266" height="178" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="1008" y="700" width="84" height="22" rx="4" fill="#16a34a"/>
+  <text x="1018" y="715" class="tag">STAGE 6</text>
+  <text x="1022" y="744" font-size="14" font-weight="700" fill="#f8fafc">Execution &amp; Audit Sync</text>
+  <text x="1022" y="768" font-size="11.5" fill="#cbd5e1">• Newman CLI &amp; htmlextra</text>
+  <text x="1022" y="788" font-size="11.5" fill="#cbd5e1">• GitHub Actions CI/CD</text>
+  <text x="1022" y="808" font-size="11.5" fill="#cbd5e1">• Single-source Excel sync</text>
+  <text x="1022" y="828" font-size="11.5" fill="#cbd5e1">• Bug Drafts + Proof PNGs</text>
+  <text x="1022" y="848" font-size="11.5" fill="#86efac">• Verify 100% X-Student-Id</text>
+
+  <!-- Bottom summary bar inside Stage 5 -->
+  <rect x="48" y="802" width="929" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="66" y="826" class="box-title">Single-Source Traceability Guarantee (Anti-Discrepancy Design)</text>
+  <text x="66" y="846" class="box-sub">newman-results-compact.json  ──►  Excel Workbook (5 sheets)  +  14 Bug Reports (BUG-API-01..14)  +  HW06_Main_Report.md  +  README.md</text>
+  <text x="66" y="865" class="box-sub">Reusable Skill: .agent/skills/hw06-api-test-generator/scripts/generate_api_tests.py (verified live on POST /api/reset-password)</text>
+
+  <!-- Arrows Stage 4 -> Stage 5 & Human -> Stage 5B & Stage 5B -> Stage 6 -->
+  <line x1="185" y1="618" x2="185" y2="698" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="250" y1="618" x2="250" y2="646" stroke="#334155" stroke-width="2"/>
+  <line x1="250" y1="646" x2="840" y2="646" stroke="#334155" stroke-width="2"/>
+  <line x1="512" y1="646" x2="512" y2="698" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="840" y1="646" x2="840" y2="698" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Human Approved -> Stage 5B -->
+  <path d="M 1120 614 L 1120 656 L 620 656 L 620 698" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <text x="952" y="676" class="arrow-label" fill="#047857">Approved &amp; Extended TCs</text>
+
+  <!-- Stage 5B -> Stage 6 -->
+  <path d="M 672 742 L 690 742 L 690 792 L 994 792 L 994 750 L 1006 750" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
