@@ -1,0 +1,1238 @@
+openapi: 3.0.3
+info:
+  title: EShop Backend API Specification
+  version: 2.0.0
+  description: |
+    Đặc tả OpenAPI 3.0.3 chuyển đổi từ `api_specification.md` và đối chiếu với SRS (`README.md`)
+    của hệ thống EShop SUT (CSC13003 – Software Testing, HW06-AI, SV: Nguyễn Lê Hữu Điền - 23120233).
+    Bao gồm các ràng buộc nghiệp vụ đã qua bước Human Audit (FR-01..FR-19, SEC-01..SEC-07).
+  contact:
+    name: Nguyễn Lê Hữu Điền (23120233)
+    email: 23120233@student.hcmus.edu.vn
+
+servers:
+  - url: http://localhost:3000
+    description: Local EShop SUT Backend (Express + SQLite)
+
+tags:
+  - name: Authentication
+    description: Đăng ký, đăng nhập, quên & đặt lại mật khẩu (FR-01..FR-03)
+  - name: Users
+    description: Quản lý hồ sơ cá nhân (FR-04, SEC-06)
+  - name: Products
+    description: Danh sách, tìm kiếm và CRUD sản phẩm (FR-05, FR-06, FR-15)
+  - name: Categories
+    description: Quản lý danh mục sản phẩm (FR-14)
+  - name: Cart & Orders
+    description: Giỏ hàng, thanh toán và đơn hàng người dùng (FR-07..FR-11)
+  - name: Coupons
+    description: Áp dụng và xem mã giảm giá (FR-09)
+  - name: Admin
+    description: Các API quản trị yêu cầu JWT và role = 'admin' (FR-12..FR-19, SEC-03)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT Token nhận từ POST /api/login, truyền qua header Authorization Bearer <token>.
+
+  parameters:
+    StudentIdHeader:
+      name: X-Student-Id
+      in: header
+      required: true
+      description: Header định danh sinh viên bắt buộc cho HW06 (23120233).
+      schema:
+        type: string
+        example: "23120233"
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          example: "Invalid request payload"
+      additionalProperties: false
+
+    MessageResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: "Operation successful"
+
+    Product:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - description
+        - imageUrl
+        - category_id
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          example: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "iPhone 15 Pro Max"
+        price:
+          type: number
+          exclusiveMinimum: 0
+          example: 30000000
+        description:
+          type: string
+          example: "Điện thoại cao cấp của Apple"
+        imageUrl:
+          type: string
+          example: "https://placehold.co/300x300/png?text=iPhone+15"
+        category_id:
+          type: integer
+          minimum: 1
+          example: 1
+      additionalProperties: false
+
+    ProductInput:
+      type: object
+      required:
+        - name
+        - price
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Bắt buộc, không chỉ khoảng trắng, tối đa 255 ký tự (FR-15, FR-16).
+          example: "Chuột Logitech MX Master 3S"
+        price:
+          type: number
+          exclusiveMinimum: 0
+          description: Bắt buộc, phải là số dương > 0 (FR-15, FR-16).
+          example: 2490000
+        description:
+          type: string
+          default: ""
+          example: "Chuột không dây công thái học"
+        imageUrl:
+          type: string
+          default: ""
+          description: URL ảnh hợp lệ (không chấp nhận scheme javascript:).
+          example: "https://placehold.co/300x300/png?text=MX3S"
+        category_id:
+          type: integer
+          minimum: 1
+          description: Mã danh mục phải tồn tại trong bảng categories (FR-15).
+          example: 3
+      additionalProperties: false
+
+    CartItemInput:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - quantity
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          description: ID sản phẩm phải tồn tại trong bảng products.
+          example: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          example: "iPhone 15 Pro Max"
+        price:
+          type: number
+          exclusiveMinimum: 0
+          description: Giá phải khớp với giá lưu trong CSDL (chống Price Tampering).
+          example: 30000000
+        quantity:
+          type: integer
+          minimum: 1
+          description: Số nguyên dương >= 1 (FR-06, FR-07).
+          example: 2
+      additionalProperties: false
+
+    ImportProductsRequest:
+      type: object
+      required:
+        - products
+      properties:
+        products:
+          type: array
+          minItems: 1
+          description: Danh sách sản phẩm import theo cơ chế giao dịch nguyên tử all-or-nothing (FR-16).
+          items:
+            $ref: "#/components/schemas/ProductInput"
+      additionalProperties: false
+
+    ImportProductsResponse:
+      type: object
+      required:
+        - message
+        - inserted
+        - errors
+      properties:
+        message:
+          type: string
+          example: "Import hoàn tất: 2/2 sản phẩm được thêm"
+        inserted:
+          type: integer
+          minimum: 0
+          example: 2
+        errors:
+          type: array
+          items:
+            type: string
+          example: []
+      additionalProperties: false
+
+    User:
+      type: object
+      required:
+        - id
+        - name
+        - email
+        - role
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [user, admin]
+        shipping_address:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+
+    Order:
+      type: object
+      required:
+        - id
+        - user_id
+        - total_amount
+        - status
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        total_amount:
+          type: number
+          minimum: 0
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+        shipping_address:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    Coupon:
+      type: object
+      required:
+        - code
+        - type
+        - discount_value
+        - min_order_amount
+        - expired_at
+        - max_uses_per_user
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        type:
+          type: string
+          enum: [percent, fixed]
+        discount_value:
+          type: number
+          exclusiveMinimum: 0
+        min_order_amount:
+          type: number
+          minimum: 0
+        expired_at:
+          type: string
+          format: date
+        is_active:
+          type: integer
+          enum: [0, 1]
+        max_uses_per_user:
+          type: integer
+          minimum: 1
+
+paths:
+  /api/register:
+    post:
+      tags: [Authentication]
+      summary: Đăng ký tài khoản mới (FR-01)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+      responses:
+        "200":
+          description: Đăng ký thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, id]
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+        "400":
+          description: Dữ liệu đầu vào không hợp lệ hoặc email đã tồn tại
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/login:
+    post:
+      tags: [Authentication]
+      summary: Đăng nhập và nhận JWT Token (FR-02)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, token, user]
+                properties:
+                  message:
+                    type: string
+                  token:
+                    type: string
+                  user:
+                    $ref: "#/components/schemas/User"
+        "401":
+          description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Tài khoản đang bị khóa tạm thời
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/forgot-password:
+    post:
+      tags: [Authentication]
+      summary: Yêu cầu mã OTP đặt lại mật khẩu (FR-03 Bước 1)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        "200":
+          description: Tạo OTP 6 chữ số thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, resetToken]
+                properties:
+                  message:
+                    type: string
+                  resetToken:
+                    type: string
+                    pattern: "^[0-9]{6}$"
+        "404":
+          description: Không tìm thấy tài khoản
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/reset-password:
+    post:
+      tags: [Authentication]
+      summary: Đặt lại mật khẩu bằng mã OTP (FR-03 Bước 2)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, resetToken, newPassword]
+              properties:
+                email:
+                  type: string
+                  format: email
+                resetToken:
+                  type: string
+                  pattern: "^[0-9]{6}$"
+                newPassword:
+                  type: string
+                  minLength: 8
+      responses:
+        "200":
+          description: Đặt lại mật khẩu thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Mã OTP, email hoặc mật khẩu mới không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/users/me:
+    get:
+      tags: [Users]
+      summary: Lấy thông tin cá nhân (FR-04)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Thông tin người dùng hiện tại
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Thiếu JWT Token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags: [Users]
+      summary: Cập nhật hồ sơ cá nhân (FR-04, SEC-06)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                shipping_address:
+                  type: string
+                phone:
+                  type: string
+                  pattern: "^0[0-9]{9,10}$"
+              additionalProperties: false
+      responses:
+        "200":
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/products:
+    get:
+      tags: [Products]
+      summary: "[API 1 - FR-05] Lấy danh sách và tìm kiếm sản phẩm theo tên"
+      description: |
+        Trả về toàn bộ danh sách sản phẩm hoặc lọc theo từ khóa `search` (tìm theo tên sản phẩm,
+        không phân biệt hoa/thường cả tiếng Việt Unicode, escape ký tự wildcard `%`/`_` và dùng
+        Parameterized Query theo SEC-05; lỗi nếu có phải trả về JSON hợp lệ, không trả HTML).
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: search
+          in: query
+          required: false
+          description: Từ khóa tìm kiếm theo tên sản phẩm (tùy chọn).
+          schema:
+            type: string
+            maxLength: 255
+          example: "iPhone"
+      responses:
+        "200":
+          description: Danh sách sản phẩm khớp điều kiện (mảng rỗng [] nếu không tìm thấy).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+        "400":
+          description: Tham số truy vấn không hợp lệ (ví dụ duplicate parameter pollution hoặc vượt giới hạn).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Lỗi máy chủ nội bộ (bắt buộc trả JSON, không lộ SQLITE_ERROR hay HTML).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags: [Products]
+      summary: Thêm sản phẩm mới (Admin - FR-15, FR-12)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "200":
+          description: Thêm sản phẩm thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, id]
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+        "400":
+          description: Dữ liệu sản phẩm không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Thiếu JWT Token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Không đủ quyền Admin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/products/{id}:
+    get:
+      tags: [Products]
+      summary: Xem chi tiết một sản phẩm (FR-06)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chi tiết sản phẩm
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Không tìm thấy sản phẩm
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags: [Products]
+      summary: Cập nhật sản phẩm (Admin - FR-15)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "200":
+          description: Cập nhật sản phẩm thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+    delete:
+      tags: [Products]
+      summary: Xóa sản phẩm (Admin - FR-15)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Xóa sản phẩm thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/categories:
+    get:
+      tags: [Categories]
+      summary: Lấy danh sách danh mục (FR-14)
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách danh mục
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, name]
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+    post:
+      tags: [Categories]
+      summary: Thêm danh mục mới (Admin - FR-14)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+      responses:
+        "200":
+          description: Tạo danh mục thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/categories/{id}:
+    put:
+      tags: [Categories]
+      summary: Cập nhật danh mục (Admin - FR-14)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+      responses:
+        "200":
+          description: Cập nhật danh mục thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+    delete:
+      tags: [Categories]
+      summary: Xóa danh mục (Admin - FR-14)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Xóa danh mục thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/cart:
+    get:
+      tags: [Cart & Orders]
+      summary: Lấy danh sách sản phẩm trong giỏ hàng hiện tại (FR-07)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách item trong giỏ hàng của người dùng đang đăng nhập
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CartItemInput"
+        "401":
+          description: Thiếu JWT Token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: JWT Token không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags: [Cart & Orders]
+      summary: "[API 2 - FR-07] Thêm sản phẩm vào giỏ hàng"
+      description: |
+        Thêm sản phẩm vào giỏ hàng của người dùng đã xác thực JWT.
+        Theo FR-06, FR-07 và FR-08:
+        - `id` phải là sản phẩm tồn tại trong CSDL.
+        - `quantity` phải là số nguyên dương >= 1.
+        - `price` phải dương và khớp với giá thật trong CSDL (chống Price Tampering).
+        - Nếu sản phẩm cùng `id` đã có trong giỏ, hệ thống phải cộng dồn `quantity`, không tạo dòng trùng.
+        - Không lưu các thuộc tính dư thừa ngoài schema (`additionalProperties: false`) và chống Stored XSS.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartItemInput"
+      responses:
+        "200":
+          description: Thêm vào giỏ hàng thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Payload sai định dạng, thiếu trường, quantity <= 0/thập phân, sai giá hoặc chứa XSS/trường lạ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Thiếu JWT Token (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: JWT Token không hợp lệ hoặc bị giả mạo (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Sản phẩm với `id` yêu cầu không tồn tại trong CSDL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/checkout:
+    post:
+      tags: [Cart & Orders]
+      summary: Đặt hàng từ giỏ hàng và xóa giỏ sau khi thành công (FR-08)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [total_amount, shipping_address]
+              properties:
+                total_amount:
+                  type: number
+                shipping_address:
+                  type: string
+                  minLength: 1
+      responses:
+        "200":
+          description: Đặt hàng thành công và làm trống giỏ hàng
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, orderId]
+                properties:
+                  message:
+                    type: string
+                  orderId:
+                    type: integer
+
+  /api/orders/my-orders:
+    get:
+      tags: [Cart & Orders]
+      summary: Lấy lịch sử đơn hàng cá nhân (FR-11)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách đơn hàng của user hiện tại
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+
+  /api/orders/{id}:
+    get:
+      tags: [Cart & Orders]
+      summary: Xem chi tiết đơn hàng (FR-11)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chi tiết đơn hàng
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Không tìm thấy đơn hàng
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/orders/{id}/cancel:
+    put:
+      tags: [Cart & Orders]
+      summary: Hủy đơn hàng (chỉ pending/confirmed - FR-10)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Hủy đơn thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Trạng thái không cho phép hủy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/apply-coupon:
+    post:
+      tags: [Coupons]
+      summary: Áp dụng mã giảm giá (FR-09)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, total_amount]
+              properties:
+                code:
+                  type: string
+                total_amount:
+                  type: number
+                  minimum: 0
+                user_id:
+                  type: integer
+      responses:
+        "200":
+          description: Áp dụng thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success, coupon_id, discount_amount, final_amount, message]
+                properties:
+                  success:
+                    type: boolean
+                  coupon_id:
+                    type: integer
+                  discount_amount:
+                    type: number
+                  final_amount:
+                    type: number
+                  message:
+                    type: string
+
+  /api/coupons:
+    get:
+      tags: [Coupons]
+      summary: Lấy danh sách mã giảm giá (Admin - FR-17)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách mã giảm giá
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Coupon"
+
+  /api/coupon-usage:
+    post:
+      tags: [Coupons]
+      summary: "[Undocumented in api_specification.md] Ghi nhận lượt dùng coupon sau checkout"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [coupon_id]
+              properties:
+                coupon_id:
+                  type: integer
+      responses:
+        "200":
+          description: Ghi nhận thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/admin/import-products:
+    post:
+      tags: [Admin]
+      summary: "[API 3 - FR-16] Import danh sách sản phẩm hàng loạt từ CSV/JSON (Admin only)"
+      description: |
+        Yêu cầu bắt buộc JWT hợp lệ VÀ `role = 'admin'` (FR-12, SEC-03).
+        Thực hiện import nguyên tử (All-or-Nothing Rollback theo FR-16): nếu bất kỳ dòng nào
+        không hợp lệ (`null`, thiếu `name`, `name` chỉ khoảng trắng hoặc > 255 ký tự, `price <= 0`
+        hoặc không phải số, `category_id` không tồn tại, payload chứa Stored XSS / `javascript:` URL),
+        toàn bộ batch phải bị từ chối với HTTP 400 và KHÔNG ghi bất kỳ bản ghi nào vào CSDL.
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportProductsRequest"
+      responses:
+        "200":
+          description: Toàn bộ batch hợp lệ và đã được import thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportProductsResponse"
+        "400":
+          description: Mảng products rỗng/sai kiểu hoặc có ít nhất 1 dòng lỗi (toàn bộ batch bị rollback)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error:
+                    type: string
+                  errors:
+                    type: array
+                    items:
+                      type: string
+        "401":
+          description: Thiếu JWT Token (SEC-02)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Token không hợp lệ hoặc tài khoản không có quyền Admin (`role !== 'admin'`, SEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/admin/users:
+    get:
+      tags: [Admin]
+      summary: Lấy danh sách người dùng (Admin - FR-19)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách người dùng (không lộ mật khẩu)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /api/admin/users/{id}:
+    delete:
+      tags: [Admin]
+      summary: Xóa người dùng (Admin - FR-19)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Xóa thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /api/admin/orders:
+    get:
+      tags: [Admin]
+      summary: Lấy toàn bộ đơn hàng hệ thống (Admin - FR-18)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      responses:
+        "200":
+          description: Danh sách đơn hàng
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [Admin]
+      summary: Cập nhật trạng thái đơn hàng theo State Machine (Admin - FR-10, FR-18)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [pending, confirmed, shipping, delivered, canceled]
+      responses:
+        "200":
+          description: Cập nhật trạng thái thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Chuyển đổi trạng thái không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/admin/coupons:
+    post:
+      tags: [Admin]
+      summary: Tạo mã giảm giá mới (Admin - FR-17)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Coupon"
+      responses:
+        "200":
+          description: Tạo mã thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message, id]
+                properties:
+                  message:
+                    type: string
+                  id:
+                    type: integer
+
+  /api/admin/coupons/{id}:
+    delete:
+      tags: [Admin]
+      summary: Xóa mã giảm giá (Admin - FR-17)
+      security:
+        - bearerAuth: []
+      x-required-role: admin
+      parameters:
+        - $ref: "#/components/parameters/StudentIdHeader"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Xóa mã thành công
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
