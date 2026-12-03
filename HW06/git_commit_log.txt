@@ -1,4 +1,26 @@
-commit 3b01bb59aa38d34c4f252a3635c90b6525179ba7 (HEAD -> hw06-23120233, origin/hw06-23120233)
+commit 379d4b60128ebff74ab0e33897e7d8880257da1c (HEAD -> hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 19:48:33 2026 +0700
+
+    docs(evidence): add Postman Desktop Workspace/Console/Mock/Monitor screenshots and final PDFs [skip ci]
+
+ HW06/AI_Critique.pdf                               | Bin 65589 -> 65589 bytes
+ HW06/HW06_Main_Report.md                           |  20 +++++++++++++++++---
+ HW06/HW06_Main_Report.pdf                          | Bin 2996200 -> 4462654 bytes
+ HW06/README.pdf                                    | Bin 233911 -> 233911 bytes
+ HW06/ai-audit/AI_Audit_Report.pdf                  | Bin 502901 -> 502901 bytes
+ HW06/bugs/BUG_SUMMARY.pdf                          | Bin 1349726 -> 1349726 bytes
+ HW06/cicd/CI_CD_Report.pdf                         | Bin 782476 -> 782476 bytes
+ .../postman/postman-console-x-student-id.png       | Bin 0 -> 389399 bytes
+ HW06/evidence/postman/postman-mock-server.png      | Bin 0 -> 370358 bytes
+ HW06/evidence/postman/postman-monitor.png          | Bin 0 -> 331757 bytes
+ HW06/evidence/postman/postman-workspace.png        | Bin 0 -> 269377 bytes
+ HW06/git_commit_log.txt                            |  19 +++++++++++++++++--
+ HW06/postman/postman-features.md                   |   4 ++--
+ HW06/scripts/build_pdfs_and_verify.js              |   8 ++++----
+ 14 files changed, 40 insertions(+), 11 deletions(-)
+
+commit 3b01bb59aa38d34c4f252a3635c90b6525179ba7 (origin/hw06-23120233)
 Author: denny188 <gaolua217@gmail.com>
 Date:   Thu Dec 3 18:14:02 2026 +0700
 
