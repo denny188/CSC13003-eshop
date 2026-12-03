@@ -57,9 +57,11 @@ function inlineMd(text, baseDir) {
   let s = text;
   // Extract inline code first so markdown chars inside backticks aren't mangled
   const codes = [];
+  const rawCodes = [];
   s = s.replace(/`([^`]+)`/g, (_, c) => {
     const idx = codes.length;
     codes.push(`<code>${esc(c)}</code>`);
+    rawCodes.push(c);
     return `\u0000CODE${idx}\u0000`;
   });
   // Preserve explicit <br> / <br/> tags, then HTML-escape everything else so literals like <script> or <img onerror> never parse as HTML!
@@ -67,18 +69,25 @@ function inlineMd(text, baseDir) {
   // Extract images & links before escaping so URLs stay clean
   const embeds = [];
   s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
-    let resolved = src;
-    if (!/^https?:\/\//i.test(src) && !/^file:\/\//i.test(src)) {
-      const abs = path.resolve(baseDir, src);
+    let resolved = src.replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => rawCodes[Number(ci)]);
+    if (!/^https?:\/\//i.test(resolved) && !/^file:\/\//i.test(resolved)) {
+      const abs = path.resolve(baseDir, resolved);
       resolved = "file:///" + abs.replace(/\\/g, "/");
     }
+    const altPlain = alt.replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => rawCodes[Number(ci)]);
+    const captionHtml = esc(alt).replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => codes[Number(ci)]);
     const idx = embeds.length;
-    embeds.push(`<figure><img src="${resolved}" alt="${esc(alt)}"/><figcaption>${esc(alt)}</figcaption></figure>`);
+    embeds.push(
+      `<figure><img src="${resolved}" alt="${esc(altPlain).replace(/"/g, "&quot;")}"/><figcaption>${captionHtml}</figcaption></figure>`
+    );
     return `\u0000EMB${idx}\u0000`;
   });
   s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    const cleanUrl = url.replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => rawCodes[Number(ci)]);
     const idx = embeds.length;
-    embeds.push(`<a href="${esc(url)}">${esc(label).replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => codes[Number(ci)])}</a>`);
+    embeds.push(
+      `<a href="${esc(cleanUrl).replace(/"/g, "&quot;")}">${esc(label).replace(/\u0000CODE(\d+)\u0000/g, (__, ci) => codes[Number(ci)])}</a>`
+    );
     return `\u0000EMB${idx}\u0000`;
   });
   s = esc(s);
@@ -91,6 +100,36 @@ function inlineMd(text, baseDir) {
   s = s.replace(/\u0000EMB(\d+)\u0000/g, (_, i) => embeds[Number(i)]);
   s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codes[Number(i)]);
   return s;
+}
+
+function parseGfmTableRow(row) {
+  let s = row.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|") && !s.endsWith("\\|")) s = s.slice(0, -1);
+  const cells = [];
+  let cur = "";
+  let inCode = false;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === "\\" && i + 1 < s.length && s[i + 1] === "|") {
+      cur += "|";
+      i++;
+      continue;
+    }
+    if (ch === "`") {
+      inCode = !inCode;
+      cur += ch;
+      continue;
+    }
+    if (ch === "|" && !inCode) {
+      cells.push(cur.trim());
+      cur = "";
+      continue;
+    }
+    cur += ch;
+  }
+  cells.push(cur.trim());
+  return cells;
 }
 
 function markdownToHtml(mdText, baseDir, docTitle) {
@@ -156,24 +195,18 @@ function markdownToHtml(mdText, baseDir, docTitle) {
 
     // GFM Table
     if (line.trim().startsWith("|") && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
-      const parseRow = (r) =>
-        r
-          .trim()
-          .replace(/^\|/, "")
-          .replace(/\|$/, "")
-          .split("|")
-          .map((c) => c.trim());
-      const headers = parseRow(line);
-      const aligns = parseRow(lines[i + 1]).map((a) =>
+      const headers = parseGfmTableRow(line);
+      const aligns = parseGfmTableRow(lines[i + 1]).map((a) =>
         a.startsWith(":") && a.endsWith(":") ? "center" : a.endsWith(":") ? "right" : "left"
       );
       i += 2;
       const bodyRows = [];
       while (i < lines.length && lines[i].trim().startsWith("|")) {
-        bodyRows.push(parseRow(lines[i]));
+        bodyRows.push(parseGfmTableRow(lines[i]));
         i++;
       }
-      let tbl = "<table><thead><tr>";
+      const wideCls = headers.length >= 9 ? ' class="wide-table"' : "";
+      let tbl = `<table${wideCls}><thead><tr>`;
       headers.forEach((hd, idx) => {
         tbl += `<th style="text-align:${aligns[idx] || "left"}">${inlineMd(hd, baseDir)}</th>`;
       });
@@ -181,7 +214,13 @@ function markdownToHtml(mdText, baseDir, docTitle) {
       for (const r of bodyRows) {
         tbl += "<tr>";
         r.forEach((cell, idx) => {
-          tbl += `<td style="text-align:${aligns[idx] || "left"}">${inlineMd(cell, baseDir)}</td>`;
+          const trimmed = cell.trim();
+          const isShortBadge =
+            /^(VALID|INCOMPLETE|INVALID|Critical|High|Medium|PASS|FAIL|\*\*?(VALID|INCOMPLETE|INVALID|Critical|High|Medium|BUG-API-\d+)\*\*?|`BUG-API-\d+`|\[#\d+\]\([^)]+\)|\[BUG-API-\d+\.md\]\([^)]+\)|\[Run #\d+\]\([^)]+\)|\[Commit [a-f0-9]+\]\([^)]+\)|`[a-f0-9]{7}`)$/.test(
+              trimmed
+            );
+          const nowrap = isShortBadge ? "white-space:nowrap;" : "";
+          tbl += `<td style="text-align:${aligns[idx] || "left"};${nowrap}">${inlineMd(cell, baseDir)}</td>`;
         });
         tbl += "</tr>";
       }
@@ -201,14 +240,16 @@ function markdownToHtml(mdText, baseDir, docTitle) {
       continue;
     }
 
-    // Ordered list
+    // Ordered list (preserving start number across interrupted nested bullets)
     if (/^\s*\d+\.\s+/.test(line)) {
+      const startNum = Number(line.match(/^\s*(\d+)\.\s+/)[1]);
       const items = [];
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
         items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
         i++;
       }
-      out.push("<ol>" + items.map((it) => `<li>${inlineMd(it, baseDir)}</li>`).join("") + "</ol>");
+      const startAttr = startNum > 1 ? ` start="${startNum}"` : "";
+      out.push(`<ol${startAttr}>` + items.map((it) => `<li>${inlineMd(it, baseDir)}</li>`).join("") + "</ol>");
       continue;
     }
 
@@ -249,17 +290,19 @@ function markdownToHtml(mdText, baseDir, docTitle) {
   ul, ol { margin: 6px 0 10px; padding-left: 22px; }
   li { margin: 3px 0; }
   blockquote { margin: 10px 0; padding: 10px 14px; background: #eff6ff; border-left: 4px solid #2563eb; color: #1e293b; border-radius: 0 6px 6px 0; }
-  code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #0f172a; word-break: break-word; }
-  pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 8.2pt; line-height: 1.4; page-break-inside: avoid; }
-  pre code { background: transparent; color: inherit; padding: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 8.4pt; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 8.6pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #0f172a; word-break: normal; overflow-wrap: break-word; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; font-size: 7.7pt; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; page-break-inside: auto; }
+  pre code { background: transparent; color: inherit; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 8.2pt; table-layout: auto; }
+  table.wide-table { font-size: 7.4pt; }
+  table.wide-table th, table.wide-table td { padding: 4px 4.5px; }
   thead { display: table-header-group; }
   tr { page-break-inside: avoid; }
-  th { background: #1e3a8a; color: #ffffff; padding: 6px 7px; border: 1px solid #1e3a8a; font-weight: 600; }
+  th { background: #1e3a8a; color: #ffffff; padding: 5.5px 6px; border: 1px solid #1e3a8a; font-weight: 600; word-break: normal; overflow-wrap: break-word; }
   th code { background: rgba(255,255,255,0.18); color: #ffffff; }
-  td { padding: 5px 7px; border: 1px solid #cbd5e1; vertical-align: top; word-break: break-word; }
+  td { padding: 5px 6px; border: 1px solid #cbd5e1; vertical-align: top; word-break: normal; overflow-wrap: break-word; }
   tbody tr:nth-child(even) { background: #f8fafc; }
-  a { color: #1d4ed8; text-decoration: none; word-break: break-all; }
+  a { color: #1d4ed8; text-decoration: none; word-break: normal; overflow-wrap: anywhere; }
   hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
   figure { margin: 12px 0; text-align: center; page-break-inside: avoid; }
   figure img { max-width: 100%; max-height: 215mm; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 2px 8px rgba(15,23,42,0.1); }
@@ -362,9 +405,23 @@ function verifyAll() {
     check(ok, `${label} contains all synchronized figures & CI commit SHAs`);
   }
 
-  // E. Original SUT untouched
+  // E. Original SUT untouched & BUG_SUMMARY integrity
   const sutDiff = execSync("git diff 85af3ba -- backend/server.js", { cwd: ROOT, encoding: "utf8" }).trim();
   check(sutDiff === "", "backend/server.js is 100% identical to original unpatched SUT (85af3ba)");
+
+  const bugSummaryMd = fs.readFileSync(path.join(HW06_DIR, "bugs", "BUG_SUMMARY.md"), "utf8");
+  check(!bugSummaryMd.includes("undefined"), "BUG_SUMMARY.md has zero 'undefined' GitHub issue placeholders");
+  check(["#41", "#42", "#43", "#44", "#45", "#46", "#47", "#48", "#49", "#50", "#51", "#52", "#53", "#54"].every((n) => bugSummaryMd.includes(`[${n}]`)), "BUG_SUMMARY.md links all 14 GitHub Issues [#41]..[#54]");
+
+  // F. Exact AI_Critique sync with Main Report
+  check(mainMd.includes(critBody), "HW06_Main_Report.md embeds the exact verbatim AI_Critique body");
+
+  // G. Check generated HTMLs have zero raw placeholder leaks
+  for (const hf of fs.readdirSync(TMP_PDF_DIR)) {
+    if (!hf.endsWith(".html")) continue;
+    const htxt = fs.readFileSync(path.join(TMP_PDF_DIR, hf), "utf8");
+    check(!htxt.includes("\u0000CODE") && !htxt.includes("\u0000EMB") && !htxt.includes("\u0000BR"), `Rendered HTML ${hf} has zero leaked placeholder tokens`);
+  }
 
   if (failures.length > 0) {
     console.error("\nVERIFICATION FAILED:\n - " + failures.join("\n - "));
@@ -424,6 +481,7 @@ function buildMoodleZip(gradeArg) {
   );
   const szBytes = fs.statSync(zipPath).size;
   const szMb = (szBytes / (1024 * 1024)).toFixed(2);
+  fs.rmSync(stageDir, { recursive: true, force: true });
   console.log(`Built Moodle ZIP: ${zipName} (${szMb} MB / 20.00 MB limit)`);
   if (szBytes >= 20 * 1024 * 1024) {
     throw new Error(`ZIP exceeds 20 MB Moodle limit: ${szMb} MB`);
