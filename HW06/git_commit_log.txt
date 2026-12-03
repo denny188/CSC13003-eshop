@@ -1,4 +1,56 @@
-commit 8a7b49c66ab98ef0e761dd36810733aa8eaf5bed (HEAD -> hw06-23120233)
+commit d3c63cfe88156915153c811e9471b78d2f4d770b (HEAD -> hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 18:13:52 2026 +0700
+
+    fix(audit,evidence): align BUG-API-05/13 attribution, update live Issue #41 screenshot, harden verifier & PDFs [skip ci]
+
+ HW06/AI_Critique.pdf                               | Bin 65589 -> 65589 bytes
+ HW06/HW06_API_TestCases_23120233.xlsx              | Bin 28282 -> 28301 bytes
+ HW06/HW06_Main_Report.md                           |   6 +++---
+ HW06/HW06_Main_Report.pdf                          | Bin 3514586 -> 2996200 bytes
+ HW06/README.md                                     |   2 +-
+ HW06/README.pdf                                    | Bin 234185 -> 233911 bytes
+ HW06/ai-audit/AI_Audit_Report.md                   |   6 +++---
+ HW06/ai-audit/AI_Audit_Report.pdf                  | Bin 496096 -> 502901 bytes
+ HW06/ai-audit/prompt_log.md                        |   2 +-
+ HW06/bugs/BUG-API-05.md                            |   2 +-
+ HW06/bugs/BUG-API-14.md                            |   2 +-
+ HW06/bugs/BUG_SUMMARY.md                           |   4 ++--
+ HW06/bugs/BUG_SUMMARY.pdf                          | Bin 1870382 -> 1349726 bytes
+ HW06/bugs/bugs_metadata.json                       |   4 ++--
+ HW06/cicd/CI_CD_Report.pdf                         | Bin 782476 -> 782476 bytes
+ HW06/evidence/bugs/BUG-API-05.png                  | Bin 382737 -> 390240 bytes
+ .../github-issues/gh-issue-41-bug-api-01.png       | Bin 1078049 -> 430642 bytes
+ HW06/evidence/newman/newman-datadriven-summary.png | Bin 214639 -> 214554 bytes
+ HW06/evidence/newman/newman-full-summary.png       | Bin 249341 -> 249115 bytes
+ HW06/scripts/build_pdfs_and_verify.js              |  21 ++++++++++++++++++---
+ HW06/scripts/generate_bugs_and_evidence.js         |   6 +++---
+ 21 files changed, 35 insertions(+), 20 deletions(-)
+
+commit 26db7464293ea33923d04357f40b86324454a2ef
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 18:13:51 2026 +0700
+
+    fix(openapi,agent-skill): enforce OpenAPI 3.0.3 boolean exclusiveMinimum and fix 31/31 endpoint test generation [skip ci]
+
+ .../scripts/generate_api_tests.py                  | 65 +++++++++++++++++-----
+ HW06/agent-skill/demo_output/ai02_audit_stub.md    |  4 +-
+ HW06/agent-skill/demo_output/postman_skeleton.json | 24 +++++++-
+ HW06/agent-skill/demo_output/test_cases_draft.md   |  4 +-
+ HW06/openapi/eshop-openapi.yaml                    | 12 ++--
+ HW06/openapi/openapi-audit.md                      |  2 +-
+ 6 files changed, 87 insertions(+), 24 deletions(-)
+
+commit 0d374ee5e063244ae065fddce74e98bd4af4cd96 (origin/hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 17:55:53 2026 +0700
+
+    docs(gitlog): refresh UTF-8 git_commit_log.txt after verification polish [skip ci]
+
+ HW06/git_commit_log.txt | 92 +++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 90 insertions(+), 2 deletions(-)
+
+commit 8a7b49c66ab98ef0e761dd36810733aa8eaf5bed
 Author: denny188 <gaolua217@gmail.com>
 Date:   Thu Dec 3 17:55:09 2026 +0700
 
@@ -77,7 +129,7 @@ Date:   Thu Dec 3 17:55:08 2026 +0700
  HW06/scripts/generate_excel.py                     |   57 +-
  39 files changed, 1935 insertions(+), 616 deletions(-)
 
-commit b25e6ae28bc1340357fe94473ff0dbfd6c5feba7 (origin/hw06-23120233)
+commit b25e6ae28bc1340357fe94473ff0dbfd6c5feba7
 Author: denny188 <gaolua217@gmail.com>
 Date:   Wed Dec 2 18:10:23 2026 +0700
 
