@@ -33,6 +33,7 @@ Theo **FR-15 & FR-16**: `name` bắt buộc là chuỗi không rỗng sau `.trim
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `POST http://localhost:3000/api/admin/import-products`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02T10:45:17.701Z",
+    "generatedAt": "2026-12-02T11:25:44.845Z",
     "collection": "EShop_HW06_DataDriven_23120233 (CSV 30 Rows)",
     "stats": {
       "iterations": {
@@ -55,6 +55,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -81,7 +85,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "412ec1a5-d537-487c-a106-4d3fe6b2aabf"
+            "value": "2db65c16-2a61-42e2-ab95-885d7b5edc07"
           },
           {
             "key": "Host",
@@ -101,12 +105,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 35,
+        "responseTime": 23,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM1fQ.zTR6XjfzsNBT7iw3NkDhHy1YxDLElBp6uwu5dTpgWK8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -120,9 +125,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=iPhone",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -142,7 +151,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "105df6f4-adb6-4efe-9988-ef763d5b640a"
+            "value": "e7e77e7d-5706-4976-ba4e-0ad269e581b9"
           },
           {
             "key": "Host",
@@ -158,6 +167,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
@@ -182,6 +192,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -208,7 +222,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "bccae69a-08f4-4be3-a869-f2ca47128f40"
+            "value": "7689e44e-dcb6-4c5f-8958-ee8e5aaf1867"
           },
           {
             "key": "Host",
@@ -228,12 +242,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM1fQ.zTR6XjfzsNBT7iw3NkDhHy1YxDLElBp6uwu5dTpgWK8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -247,9 +262,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=Pro",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -269,7 +288,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "fc838d12-d4bf-4894-9473-e9fe47b6550c"
+            "value": "79cd65c8-775f-493f-b89f-a7452ea29ea4"
           },
           {
             "key": "Host",
@@ -285,12 +304,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3}]"
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":42,\"name\":\"HW06_SQLi', 1, '', '', 1); DROP TABLE products;--\",\"price\":10000,\"description\":\"\",\"imageUrl\":\"\",\"category_id\":1}]"
       },
       "assertions": [
         {
@@ -309,6 +329,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -335,7 +359,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "0b39b77d-a783-40ee-a429-8cef3d4f0e50"
+            "value": "365c1ff7-9b64-4124-a66a-9ad3d3de6ee7"
           },
           {
             "key": "Host",
@@ -355,12 +379,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM1fQ.zTR6XjfzsNBT7iw3NkDhHy1YxDLElBp6uwu5dTpgWK8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -374,9 +399,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=NonExist999",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -396,7 +425,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "44f2f3c1-b845-4d98-b725-895f420de87a"
+            "value": "4a27caa4-5ad7-406a-911f-1faf723fe968"
           },
           {
             "key": "Host",
@@ -412,10 +441,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "[]"
       },
@@ -436,6 +466,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -462,7 +496,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "aa735db3-17d1-484d-9670-01f7da33172a"
+            "value": "7d56c145-3fa9-433c-aa38-2ecadc1d62b5"
           },
           {
             "key": "Host",
@@ -482,12 +516,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY1fQ.uvDsOJf8c8_TUUaroZp1h8vHNo-GgowksTfpkaVpQM8\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM2fQ.RrK0ru-Yp-jnzAn0TekkBxgG5UbDW6h_wlLeZydcANw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -501,9 +536,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=B%C3%A0n%20ph%C3%ADm",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -523,7 +562,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "04046353-45ad-43ed-83f2-0a46c0f11b00"
+            "value": "a54fa9f1-7dfb-4ca0-b344-9a6f6eaf1fc9"
           },
           {
             "key": "Host",
@@ -539,10 +578,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "[{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
       },
@@ -563,6 +603,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -589,7 +633,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "154c5327-0f9d-4302-9f0e-275d7e5cb144"
+            "value": "a8cd5f2e-3b73-4b75-85a5-ddedc817a515"
           },
           {
             "key": "Host",
@@ -609,12 +653,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 4,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM2fQ.RrK0ru-Yp-jnzAn0TekkBxgG5UbDW6h_wlLeZydcANw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -628,9 +673,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=MACBOOK",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -650,7 +699,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "ab5ef2bb-7f49-4c2a-891a-53587ac59872"
+            "value": "1e27fbc1-2c64-495a-8370-5b3bffad87f8"
           },
           {
             "key": "Host",
@@ -666,6 +715,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
@@ -690,6 +740,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -716,7 +770,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "595ed8ed-e496-4edf-8dd0-16038c3505f1"
+            "value": "c0da033f-a6d0-4354-ae05-379c1c55b222"
           },
           {
             "key": "Host",
@@ -736,12 +790,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM2fQ.RrK0ru-Yp-jnzAn0TekkBxgG5UbDW6h_wlLeZydcANw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -755,9 +810,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -777,7 +836,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "4972158f-21bf-410f-ab6f-27761f9a03ab"
+            "value": "31937647-6644-4bfa-8b30-9ba3d7066e69"
           },
           {
             "key": "Host",
@@ -793,6 +852,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
@@ -817,6 +877,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -843,7 +907,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "57e8db79-0294-4569-aea2-b7dcfe4fcf01"
+            "value": "7a0673a4-976b-42a1-8f31-032023ca34b8"
           },
           {
             "key": "Host",
@@ -863,12 +927,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY2fQ.WUlzvE6s-J59LlpNhwph_R7Pr60FgkhIqpKLJphFcrA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM2fQ.RrK0ru-Yp-jnzAn0TekkBxgG5UbDW6h_wlLeZydcANw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -882,9 +947,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=%25",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -904,7 +973,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "679cf136-09c4-4b56-9e6e-eaddfa51da55"
+            "value": "e11506d3-2a3e-4ddd-872f-806efc818abf"
           },
           {
             "key": "Host",
@@ -920,12 +989,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3},{\"id\":7,\"name\":\"HW06 Single SP\",\"price\":150000,\"description\":\"Mô tả 1\",\"imageUrl\":\"https://placehold.co/300x300\",\"category_id\":1},{\"id\":8,\"name\":\"HW06 Multi 1\",\"price\":100000,\"description\":\"D1\",\"imageUrl\":\"\",\"category_id\":1},{\"id\":9,\"name\":\"HW06 Multi 2\",\"price\":200000,\"description\":\"D"
       },
       "assertions": [
         {
@@ -936,13 +1006,17 @@
         {
           "assertion": "DD-07 | Expected result semantics",
           "passed": false,
-          "error": "expected 5 to deeply equal +0"
+          "error": "expected 50 to deeply equal +0"
         }
       ]
     },
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -970,7 +1044,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "32d83915-a34f-4a54-acaf-51e88e5e9096"
+            "value": "ea466fba-fb21-4ab4-86e3-0fab85fbbe0f"
           },
           {
             "key": "Host",
@@ -990,12 +1064,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM3fQ.GYOik_3sTCetLb4HMgswUHTfN2jC8RcXBKIgWgFQj4A\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1009,9 +1084,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=_",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -1031,7 +1110,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5927408a-6fed-4b05-a1d6-ec72dd9a0938"
+            "value": "4d245a58-bde4-4502-b146-5373b960baeb"
           },
           {
             "key": "Host",
@@ -1047,12 +1126,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3},{\"id\":7,\"name\":\"HW06 Single SP\",\"price\":150000,\"description\":\"Mô tả 1\",\"imageUrl\":\"https://placehold.co/300x300\",\"category_id\":1},{\"id\":8,\"name\":\"HW06 Multi 1\",\"price\":100000,\"description\":\"D1\",\"imageUrl\":\"\",\"category_id\":1},{\"id\":9,\"name\":\"HW06 Multi 2\",\"price\":200000,\"description\":\"D"
       },
       "assertions": [
         {
@@ -1063,13 +1143,17 @@
         {
           "assertion": "DD-08 | Expected result semantics",
           "passed": false,
-          "error": "expected 5 to deeply equal +0"
+          "error": "expected 50 to deeply equal +0"
         }
       ]
     },
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -1097,7 +1181,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5f2ae5f8-fbff-41df-9f87-34d60f2fba48"
+            "value": "4a2e949f-5ca2-491b-bda0-fd0ec886bc72"
           },
           {
             "key": "Host",
@@ -1117,12 +1201,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM3fQ.GYOik_3sTCetLb4HMgswUHTfN2jC8RcXBKIgWgFQj4A\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1136,9 +1221,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=%27",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -1158,7 +1247,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "6c0975cf-6d8d-4046-8734-1219f6230ec9"
+            "value": "da0d0b73-e110-4e56-974e-0138684044e5"
           },
           {
             "key": "Host",
@@ -1174,10 +1263,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 500,
         "status": "Internal Server Error",
-        "responseTime": 2,
+        "responseTime": 1,
         "contentType": "text/html; charset=utf-8",
         "bodyPreview": "<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'\"</p>"
       },
@@ -1198,6 +1288,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -1224,7 +1318,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "6daead4b-2f15-49bd-b60d-b51f43050ee6"
+            "value": "099e9d70-b1a2-4ba2-8409-d6fc8beca214"
           },
           {
             "key": "Host",
@@ -1244,12 +1338,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM3fQ.GYOik_3sTCetLb4HMgswUHTfN2jC8RcXBKIgWgFQj4A\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1263,9 +1358,13 @@
       "item": {
         "name": "[DD-API1] Search Products from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/products?search={{encodedSearch}}"
+      },
       "request": {
         "method": "GET",
-        "url": "http://localhost:3000/api/products",
+        "url": "http://localhost:3000/api/products?search=NoMatch%27%20OR%20%271%27%3D%271%27--",
         "headers": [
           {
             "key": "X-Student-Id",
@@ -1285,7 +1384,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "4f415e72-ca59-4ea5-81ca-40fccf5adf05"
+            "value": "f5523c2f-c5b2-4203-b8eb-6a5229cea42b"
           },
           {
             "key": "Host",
@@ -1301,12 +1400,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": true,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 1,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3}]"
+        "bodyPreview": "[{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"description\":\"Điện thoại cao cấp của Apple\",\"imageUrl\":\"https://placehold.co/300x300/png?text=iPhone+15\",\"category_id\":1},{\"id\":2,\"name\":\"Samsung Galaxy S24 Ultra\",\"price\":28000000,\"description\":\"Màn hình hiển thị xuất sắc, camera siêu zoom\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Samsung+S24\",\"category_id\":1},{\"id\":3,\"name\":\"MacBook Pro M3\",\"price\":45000000,\"description\":\"Laptop chuyên nghiệp mạnh mẽ\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Macbook+Pro\",\"category_id\":2},{\"id\":4,\"name\":\"Tai nghe AirPods Pro 2\",\"price\":6000000,\"description\":\"Chống ồn chủ động xuất sắc\",\"imageUrl\":\"https://placehold.co/300x300/png?text=AirPods+Pro\",\"category_id\":3},{\"id\":5,\"name\":\"Bàn phím cơ Keychron Q1\",\"price\":4000000,\"description\":\"Gõ cực sướng, thiết kế kim loại\",\"imageUrl\":\"https://placehold.co/300x300/png?text=Keychron+Q1\",\"category_id\":3},{\"id\":7,\"name\":\"HW06 Single SP\",\"price\":150000,\"description\":\"Mô tả 1\",\"imageUrl\":\"https://placehold.co/300x300\",\"category_id\":1},{\"id\":8,\"name\":\"HW06 Multi 1\",\"price\":100000,\"description\":\"D1\",\"imageUrl\":\"\",\"category_id\":1},{\"id\":9,\"name\":\"HW06 Multi 2\",\"price\":200000,\"description\":\"D"
       },
       "assertions": [
         {
@@ -1317,13 +1417,17 @@
         {
           "assertion": "DD-10 | Expected result semantics",
           "passed": false,
-          "error": "expected 5 to deeply equal +0"
+          "error": "expected 50 to deeply equal +0"
         }
       ]
     },
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -1351,7 +1455,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5d5d74f7-ccba-4a23-889b-56db9bb393c0"
+            "value": "aab49d9d-6ed5-4c3e-956c-67d1a715556d"
           },
           {
             "key": "Host",
@@ -1371,12 +1475,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY3fQ.9qj3e2FE9YgdrZX2DpWiSPcU3n_Tq5_5uP_Dz-36tSw\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM3fQ.GYOik_3sTCetLb4HMgswUHTfN2jC8RcXBKIgWgFQj4A\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1390,13 +1495,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -1420,7 +1529,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "d8fd9fc5-2c3a-415f-8f26-3d57be47f6bc"
+            "value": "59ddb8bf-72d4-439d-9d5e-c87a9e8bdc15"
           },
           {
             "key": "Host",
@@ -1440,10 +1549,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 1,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Added to cart\"}"
       },
@@ -1458,6 +1568,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -1485,7 +1599,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9fa5e032-e7d6-45e5-8971-1fef4860aeaa"
+            "value": "1174e6e4-e9a7-410d-b5db-001f709c7045"
           },
           {
             "key": "Host",
@@ -1505,12 +1619,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM4fQ.StBLdXp0GdK84vCymtfOWHk8rr2oD5r3V_H10CBrKjM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1524,13 +1639,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -1554,7 +1673,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9af1c7cc-5909-497f-bf4a-ea50e6e0f60b"
+            "value": "c34358e4-661a-4325-a517-70c4c8d2a5e9"
           },
           {
             "key": "Host",
@@ -1574,10 +1693,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 1,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Added to cart\"}"
       },
@@ -1592,6 +1712,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -1619,7 +1743,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "b59f866f-404f-4c80-9c49-3d0844a58afa"
+            "value": "c7975c1a-8fb7-4e84-bb14-e330f8c5c5ce"
           },
           {
             "key": "Host",
@@ -1639,12 +1763,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM4fQ.StBLdXp0GdK84vCymtfOWHk8rr2oD5r3V_H10CBrKjM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1658,13 +1783,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -1688,7 +1817,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "abd2dec4-842c-4ad8-bed8-831fb2e8ca91"
+            "value": "1dfdcf6a-6d6c-48b4-bbc7-100dc8402c01"
           },
           {
             "key": "Host",
@@ -1708,6 +1837,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -1727,6 +1857,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -1753,7 +1887,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "3fef38c0-74f6-470e-ae8c-843a2a0200cc"
+            "value": "0896d9e4-6c97-46f5-820c-a58d14a84648"
           },
           {
             "key": "Host",
@@ -1773,12 +1907,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM4fQ.StBLdXp0GdK84vCymtfOWHk8rr2oD5r3V_H10CBrKjM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1792,13 +1927,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -1822,7 +1961,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "1130c500-a323-44e9-bfa1-867e98db3164"
+            "value": "f530bfbe-b9c3-41c2-830e-061c00dd5465"
           },
           {
             "key": "Host",
@@ -1842,10 +1981,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 1,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Added to cart\"}"
       },
@@ -1860,6 +2000,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -1887,7 +2031,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "18d00ade-1251-4ce4-94f4-0bd1804d2981"
+            "value": "470b3504-93f0-4cb1-ba20-80efdf26d885"
           },
           {
             "key": "Host",
@@ -1907,12 +2051,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY4fQ.gHh584MGUeO_0dsmdpwuGG0J9KqtO3-pUU62uwfcZyA\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM4fQ.StBLdXp0GdK84vCymtfOWHk8rr2oD5r3V_H10CBrKjM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -1926,13 +2071,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -1956,7 +2105,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "6ccb7a6d-0601-423b-bd34-77bf964e500b"
+            "value": "44209336-30ed-442c-9996-5771cf9cb965"
           },
           {
             "key": "Host",
@@ -1976,6 +2125,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -1995,6 +2145,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -2021,7 +2175,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "996b9a5e-11fd-4b3f-afae-e9e8029fe818"
+            "value": "f21754c7-3ea2-4e6f-bae2-cd2d6ba3704b"
           },
           {
             "key": "Host",
@@ -2041,12 +2195,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM5fQ.0BvZZnOL2X50MaXd0KQ8P4mQZrHNhI7FdOZvQLlC8AE\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2060,13 +2215,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2090,7 +2249,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "3c62eb69-191a-4a79-908e-823d8c81b388"
+            "value": "7153807b-0abb-4079-acf7-b913646f6d2c"
           },
           {
             "key": "Host",
@@ -2110,10 +2269,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 1,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Added to cart\"}"
       },
@@ -2128,6 +2288,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -2155,7 +2319,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "dec6e634-eb6b-486c-a3e6-509fe0ac13a6"
+            "value": "6b0ca345-350c-47a1-8dc4-2b584f866c1b"
           },
           {
             "key": "Host",
@@ -2175,12 +2339,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM5fQ.0BvZZnOL2X50MaXd0KQ8P4mQZrHNhI7FdOZvQLlC8AE\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2194,13 +2359,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2224,7 +2393,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "f57997ad-d325-4654-b897-e2fe6ba42109"
+            "value": "8b95b941-052c-40f0-b038-eca9cca5adc3"
           },
           {
             "key": "Host",
@@ -2244,10 +2413,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 1,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Added to cart\"}"
       },
@@ -2262,6 +2432,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -2289,7 +2463,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "52b15991-c976-472e-a9ea-9dbecd6611b2"
+            "value": "bc1f0f40-c554-4e77-a177-73672de41e53"
           },
           {
             "key": "Host",
@@ -2309,12 +2483,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM5fQ.0BvZZnOL2X50MaXd0KQ8P4mQZrHNhI7FdOZvQLlC8AE\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2328,13 +2503,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2358,7 +2537,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "93163c97-7523-48dc-9a2b-576fb14a1b9f"
+            "value": "abd9e554-4f7c-4bbe-b8d5-fbfc370c4aa3"
           },
           {
             "key": "Host",
@@ -2378,6 +2557,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -2397,6 +2577,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -2423,7 +2607,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "51cfc5fa-3f8a-4bf6-8deb-99047e59113f"
+            "value": "21d85436-28bd-48f7-a10f-ab5d275c4c42"
           },
           {
             "key": "Host",
@@ -2443,12 +2627,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjY5fQ.ey4LQsHXumq7qmr4vss2N2hZeJKlyx3gsPT0x74vFRg\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDM5fQ.0BvZZnOL2X50MaXd0KQ8P4mQZrHNhI7FdOZvQLlC8AE\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2462,13 +2647,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2492,7 +2681,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "2423bed3-0b4f-4f38-8b49-64c1160e8427"
+            "value": "75e140db-f16a-4d4d-adf6-100de8afc6e4"
           },
           {
             "key": "Host",
@@ -2512,6 +2701,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -2531,6 +2721,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -2557,7 +2751,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5575e8e4-f623-4b01-be21-3fe27007cfdd"
+            "value": "5da8dde2-5733-4af2-b10b-d7bd38b486ec"
           },
           {
             "key": "Host",
@@ -2577,12 +2771,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 3,
+        "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQwfQ.gdPz634T_h8ECkEtCUoBe2xZ_m_uIKuCMHU1MKOs9OI\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2596,13 +2791,17 @@
       "item": {
         "name": "[DD-API2] Add to Cart from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/cart"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/cart",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2626,7 +2825,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "4a4c20cc-d875-4763-9f30-1bfb197ab43c"
+            "value": "b76a4b24-0d94-4a63-9c29-8a457f386306"
           },
           {
             "key": "Host",
@@ -2646,6 +2845,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -2665,6 +2865,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -2691,7 +2895,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5e4ea767-3db8-4be7-abff-40ac34d6034f"
+            "value": "6dedc042-ac30-4494-afaf-8db03f12c9d5"
           },
           {
             "key": "Host",
@@ -2711,12 +2915,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQwfQ.gdPz634T_h8ECkEtCUoBe2xZ_m_uIKuCMHU1MKOs9OI\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2730,13 +2935,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2760,7 +2969,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "ce866d58-98e4-411b-bcdd-8cee530440a7"
+            "value": "e9ea0d17-fd78-4c1f-b490-ebcd98a1e189"
           },
           {
             "key": "Host",
@@ -2780,6 +2989,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -2799,6 +3009,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -2825,7 +3039,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "929ced96-b76c-4bd9-9f76-9605a3fb3007"
+            "value": "38da943c-8eba-4f81-aa6a-5c9560fb0665"
           },
           {
             "key": "Host",
@@ -2845,12 +3059,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQwfQ.gdPz634T_h8ECkEtCUoBe2xZ_m_uIKuCMHU1MKOs9OI\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2864,13 +3079,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -2894,7 +3113,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9cc8f14a-f164-4eba-abe2-3544b0a1065c"
+            "value": "76d24d49-78d4-4c6d-85eb-063a7f7d8ad5"
           },
           {
             "key": "Host",
@@ -2914,10 +3133,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 8,
+        "responseTime": 6,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
       },
@@ -2932,6 +3152,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -2959,7 +3183,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "c04ca187-292f-4bb3-a34e-2371c70199d4"
+            "value": "e077d8a6-9db0-41f3-96ed-1234030451c2"
           },
           {
             "key": "Host",
@@ -2979,12 +3203,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcwfQ.HDmgM2ELTso-4tfyTRjE7iBTefdiM_nd0F20FZVQVT0\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQwfQ.gdPz634T_h8ECkEtCUoBe2xZ_m_uIKuCMHU1MKOs9OI\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -2998,13 +3223,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3028,7 +3257,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "a96b18a9-eccb-4662-99f5-1d25f7f3e621"
+            "value": "520e50aa-35df-4ee2-b561-83890c980966"
           },
           {
             "key": "Host",
@@ -3048,10 +3277,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 8,
+        "responseTime": 7,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
       },
@@ -3066,6 +3296,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -3093,7 +3327,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9d61d3ce-0426-4bd8-ba0e-422da1b48405"
+            "value": "984c9052-46ca-4bc7-8fd3-c2d316dbca3e"
           },
           {
             "key": "Host",
@@ -3113,12 +3347,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQxfQ.npYpnPb2C8WWNFYj618oc9lDOdIixl7XnQFpgDB7AWM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3132,13 +3367,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3162,7 +3401,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "2f2619ba-e002-4393-9b54-2b50d54ce76a"
+            "value": "5dccd853-875e-4364-b309-7ef54b0c4c7f"
           },
           {
             "key": "Host",
@@ -3182,6 +3421,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -3201,6 +3441,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -3227,7 +3471,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9afcf037-4246-4761-a8df-f8b9cc85aee4"
+            "value": "9d549520-bdf9-4860-9298-4463997a9a4c"
           },
           {
             "key": "Host",
@@ -3247,12 +3491,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQxfQ.npYpnPb2C8WWNFYj618oc9lDOdIixl7XnQFpgDB7AWM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3266,13 +3511,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3296,7 +3545,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5f41089a-7f41-4718-a8b6-c1d41c49ee40"
+            "value": "e41738f0-d6d1-4152-b96b-8d4ac10208ef"
           },
           {
             "key": "Host",
@@ -3316,6 +3565,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -3335,6 +3585,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -3361,7 +3615,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "bb5c564c-8c58-421c-9085-f7867e7e3370"
+            "value": "fe856339-6981-4209-ae7b-d6ec23093781"
           },
           {
             "key": "Host",
@@ -3381,12 +3635,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQxfQ.npYpnPb2C8WWNFYj618oc9lDOdIixl7XnQFpgDB7AWM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3400,13 +3655,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3430,7 +3689,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "2068e318-a011-4ae3-83dd-7702a9365907"
+            "value": "34c556e0-8517-45dc-9a47-26ca1ea08555"
           },
           {
             "key": "Host",
@@ -3450,6 +3709,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -3469,6 +3729,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -3495,7 +3759,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "ec3dbd81-6dbd-414b-bd11-53c053045fa6"
+            "value": "2e2e791f-67e6-4229-85e8-794a64fe8078"
           },
           {
             "key": "Host",
@@ -3515,12 +3779,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcxfQ.30ROZ6V8MirF7puP5dlrrMf0WxneYH8pXOvpOK3MRho\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQxfQ.npYpnPb2C8WWNFYj618oc9lDOdIixl7XnQFpgDB7AWM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3534,13 +3799,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3564,7 +3833,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "a415e4ef-6514-4623-b05e-377b0c7fdec7"
+            "value": "359bf683-243a-4e9a-9aac-6f07098ac453"
           },
           {
             "key": "Host",
@@ -3584,10 +3853,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 7,
+        "responseTime": 6,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
       },
@@ -3602,6 +3872,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -3629,7 +3903,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "9b510030-0de5-420e-bb40-23fce106178e"
+            "value": "54fa10df-aaf5-48cc-b63b-83717e807cd1"
           },
           {
             "key": "Host",
@@ -3649,12 +3923,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQyfQ.L9GfaciyQq1JAYYD25iH0yrwg1S6PQGvLMRDSdeHG3k\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3668,13 +3943,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3698,7 +3977,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "e39d6d20-04af-41fe-b71a-d126003a7a3a"
+            "value": "f58ad7e1-5311-4a7e-8991-8d6282c4fc64"
           },
           {
             "key": "Host",
@@ -3718,6 +3997,7 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
@@ -3737,6 +4017,10 @@
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/login",
@@ -3763,7 +4047,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "175ec9f3-03ee-465d-8b2b-23729e437f46"
+            "value": "18aa5d56-f81b-442d-9dd8-fb8f650785d1"
           },
           {
             "key": "Host",
@@ -3783,12 +4067,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
         "responseTime": 2,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQyfQ.L9GfaciyQq1JAYYD25iH0yrwg1S6PQGvLMRDSdeHG3k\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3802,13 +4087,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3832,7 +4121,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "88111f11-b9e2-4a1f-8009-6e41923e8b7f"
+            "value": "ffca74db-4c81-4885-bffc-4f1daeea7af3"
           },
           {
             "key": "Host",
@@ -3852,10 +4141,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 8,
+        "responseTime": 7,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
       },
@@ -3870,6 +4160,10 @@
     {
       "item": {
         "name": "[DD-Auth] Ensure Admin & User JWT"
+      },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/login"
       },
       "request": {
         "method": "POST",
@@ -3897,7 +4191,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "5219c6f2-a5d1-4970-818d-32e9494c78fb"
+            "value": "7cb2d145-fdbc-4247-b3d5-5b7d06639f09"
           },
           {
             "key": "Host",
@@ -3917,12 +4211,13 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 2,
+        "responseTime": 3,
         "contentType": "application/json; charset=utf-8",
-        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjA4MjcyfQ.bhEzQxnNCXrtiYBM3UUp7t_GUGyUjCz2m_N-JaaxWcM\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
+        "bodyPreview": "{\"message\":\"Login successful\",\"token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2MjEwNDQyfQ.L9GfaciyQq1JAYYD25iH0yrwg1S6PQGvLMRDSdeHG3k\",\"user\":{\"id\":1,\"name\":\"Admin User\",\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\",\"role\":\"admin\",\"login_attempts\":0,\"locked_until\":null,\"reset_token\":null,\"shipping_address\":null,\"phone\":null}}"
       },
       "assertions": [
         {
@@ -3936,13 +4231,17 @@
       "item": {
         "name": "[DD-API3] Admin Import from CSV ({{caseId}})"
       },
+      "primaryRequest": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/admin/import-products"
+      },
       "request": {
         "method": "POST",
         "url": "http://localhost:3000/api/admin/import-products",
         "headers": [
           {
             "key": "Authorization",
-            "value": "Bearer eyJhbGciOiJIUzI1N..."
+            "value": "Bearer eyJhbGciOiJIUzI1NiI..."
           },
           {
             "key": "Content-Type",
@@ -3966,7 +4265,7 @@
           },
           {
             "key": "Postman-Token",
-            "value": "f575d6e5-105f-4050-b595-372503fe3a15"
+            "value": "ecc4efc0-b2ad-434b-883c-51d89bffabe9"
           },
           {
             "key": "Host",
@@ -3986,10 +4285,11 @@
           }
         ]
       },
+      "hasPostConditionSubRequest": false,
       "response": {
         "code": 200,
         "status": "OK",
-        "responseTime": 7,
+        "responseTime": 6,
         "contentType": "application/json; charset=utf-8",
         "bodyPreview": "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
       },

@@ -33,6 +33,7 @@ Backend phải kiểm tra `price` là số dương khớp với giá sản phẩ
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `POST http://localhost:3000/api/cart`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**

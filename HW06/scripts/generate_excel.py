@@ -50,12 +50,13 @@ for ex in compact["executions"]:
     if name.startswith("[SETUP]"):
         continue
     tc_id = name.split(" | ")[0].strip()
+    primary = ex.get("primaryRequest") or ex["request"]
     if tc_id not in seen:
         seen[tc_id] = {
             "tcId": tc_id,
             "fullName": name,
-            "method": ex["request"]["method"],
-            "url": ex["request"]["url"],
+            "method": primary["method"],
+            "url": primary["url"],
             "hasStudentId": any(
                 h["key"].lower() == "x-student-id" and h["value"] == "23120233"
                 for h in ex["request"].get("headers", [])
@@ -145,14 +146,15 @@ sum_headers = [
 style_header(ws_sum, 4, sum_headers)
 
 api_groups = [
-    ("API 1", "Pool A / FR-05", "GET /api/products", "TC-PROD-", 3),
-    ("API 2", "Pool B / FR-07", "POST /api/cart", "TC-CART-", 5),
-    ("API 3", "Pool C / FR-16", "POST /api/admin/import-products", "TC-IMP-", 6),
+    ("API 1", "Pool A / FR-05", "GET /api/products", "TC-PROD-"),
+    ("API 2", "Pool B / FR-07", "POST /api/cart", "TC-CART-"),
+    ("API 3", "Pool C / FR-16", "POST /api/admin/import-products", "TC-IMP-"),
 ]
 
 totals = [0] * 10  # ai, valid, inc, inv, ext, exec, pass, fail, _, bugs
-for idx, (api_name, pool_fr, endpoint, prefix, bug_cnt) in enumerate(api_groups, start=5):
+for idx, (api_name, pool_fr, endpoint, prefix) in enumerate(api_groups, start=5):
     recs = [r for r in tc_records if r["tcId"].startswith(prefix)]
+    bug_cnt = sum(1 for b in bugs_meta if b["api"].startswith(api_name))
     ai_cnt = sum(1 for r in recs if int(r["tcId"].split("-")[-1]) <= 38)
     ext_cnt = sum(1 for r in recs if int(r["tcId"].split("-")[-1]) >= 39)
     val_cnt = sum(1 for r in recs if audit_verdicts.get(r["tcId"]) == "VALID")
@@ -186,14 +188,30 @@ for col, v in enumerate(tot_row, 1):
     c.border = BORDER
     c.alignment = Alignment(horizontal="center" if col >= 4 or col == 1 else "left", vertical="center")
 
-# Extra metadata block
+# Extra metadata block (derived dynamically from Newman compact JSON files)
+total_execs = len(compact["executions"])
+stu_ok = sum(
+    1 for e in compact["executions"]
+    if any(h["key"].lower() == "x-student-id" and h["value"] == "23120233" for h in e["request"].get("headers", []))
+)
+dd_path = ROOT / "HW06" / "newman" / "newman-datadriven-compact.json"
+dd_summary = "30 iterations / 60 requests / 70 assertions (50 PASS, 20 FAIL, 0 script errors)"
+if dd_path.exists():
+    dd = json.loads(dd_path.read_text(encoding="utf-8"))
+    ds = dd.get("meta", {}).get("stats", {})
+    dd_iters = ds.get("iterations", {}).get("total", 30)
+    dd_reqs = ds.get("requests", {}).get("total", 60)
+    dd_ass = ds.get("assertions", {}).get("total", 70)
+    dd_fail = ds.get("assertions", {}).get("failed", 20)
+    dd_summary = f"{dd_iters} iterations / {dd_reqs} requests / {dd_ass} assertions ({dd_ass - dd_fail} PASS, {dd_fail} FAIL, 0 script errors)"
+
 ws_sum["A10"] = "Xác thực Anti-AI-Cheat & Bổ sung"
 ws_sum["A10"].font = BOLD_FONT
 extra_rows = [
-    ("Header X-Student-Id: 23120233", "162 / 162 HTTP requests (100.0%)"),
+    ("Header X-Student-Id: 23120233", f"{stu_ok} / {total_execs} HTTP requests ({stu_ok * 100.0 / total_execs:.1f}%)"),
     ("Newman Execution Hostname", "http://localhost:3000 (Original SUT commit 85af3ba)"),
-    ("Data-Driven CSV Run", "30 iterations / 60 requests / 70 assertions (50 PASS, 20 FAIL, 0 script errors)"),
-    ("CI/CD GitHub Actions Demo", "Sample Commit 1: ALL PASS (135/135) | Sample Commit 2: 1 FAIL (TC-IMP-13) | Commit 3: Restored SUT"),
+    ("Data-Driven CSV Run", dd_summary),
+    ("CI/CD GitHub Actions Demo", "Sample Commit 1 (505218c): ALL PASS (135/135) | Sample Commit 2 (2778cfa): 1 FAIL (TC-IMP-13) | Restore (a0159c1): Original SUT"),
 ]
 for i, (k, v) in enumerate(extra_rows, start=11):
     c1 = ws_sum.cell(row=i, column=1, value=k)
@@ -249,8 +267,14 @@ for sheet_name, prefix in sheet_defs:
             if col == 11:
                 c.fill = PASS_FILL if res_str == "PASS" else FAIL_FILL
                 c.font = PASS_FONT if res_str == "PASS" else FAIL_FONT
-        ws.row_dimensions[row_idx].height = 24
-    auto_fit(ws, [14, 16, 15, 22, 46, 12, 38, 13, 14, 15, 14, 14, 52])
+        est_lines = max(
+            1,
+            (len(title) // 42) + 1,
+            (len(str(r["url"])) // 42) + 1,
+            (len(err_detail) // 48) + 1,
+        )
+        ws.row_dimensions[row_idx].height = max(24, min(110, est_lines * 15 + 6))
+    auto_fit(ws, [14, 16, 15, 22, 46, 12, 46, 13, 14, 15, 14, 14, 54])
     ws.freeze_panes = "A2"
 
 # ============================================================
@@ -267,7 +291,7 @@ style_header(ws_bug, 1, bug_headers)
 for row_idx, b in enumerate(bugs_meta, start=2):
     vals = [
         b["id"], b["api"], b["frSec"], b["severity"], b["priority"],
-        b["discoveredBy"], b["primaryTc"], ", ".join(b["linkedTcs"]),
+        b["discoveredBy"].replace("`", ""), b["primaryTc"], ", ".join(b["linkedTcs"]),
         b["actualStatus"], b["title"], b["rootCause"].replace("`", ""),
         b["screenshotRelPath"], gh_issues.get(b["id"], "https://github.com/denny188/CSC13003-eshop/issues")
     ]
@@ -288,9 +312,12 @@ for row_idx, b in enumerate(bugs_meta, start=2):
                 c.fill = HIGH_FILL
             else:
                 c.fill = MED_FILL
-    ws_bug.row_dimensions[row_idx].height = 46
+    rc_len = len(b["rootCause"].replace("`", ""))
+    title_len = len(b["title"])
+    bug_lines = max(3, (rc_len // 46) + 1, (title_len // 42) + 1)
+    ws_bug.row_dimensions[row_idx].height = max(46, min(130, bug_lines * 15 + 8))
 
-auto_fit(ws_bug, [14, 28, 22, 12, 10, 32, 14, 28, 13, 46, 52, 32, 48])
+auto_fit(ws_bug, [14, 28, 22, 12, 10, 32, 14, 28, 13, 46, 54, 32, 48])
 ws_bug.freeze_panes = "A2"
 
 wb.save(OUT_XLSX)

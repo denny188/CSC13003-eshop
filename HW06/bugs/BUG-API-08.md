@@ -33,6 +33,7 @@ Theo **FR-08** (*"Sau thanh toán thành công, giỏ hàng được xóa"*), g�
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `GET http://localhost:3000/api/cart`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**

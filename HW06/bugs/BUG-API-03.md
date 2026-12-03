@@ -33,6 +33,7 @@ Từ khóa `%`/`_` được tìm theo nghĩa literal (`[]`); tìm kiếm tiếng
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `GET http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**

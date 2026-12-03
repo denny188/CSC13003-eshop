@@ -21,7 +21,7 @@
     "fix": "Chuyển sang truy vấn tham số hóa `db.all('SELECT * FROM products WHERE LOWER(name) LIKE ? ESCAPE \"\\\\\"', [escapedPattern], ...)`, và băm mật khẩu bằng bcrypt/argon2.",
     "actualStatus": 200,
     "actualContentType": "application/json; charset=utf-8",
-    "actualBodyPreview": "[{\"id\":1,\"name\":\"admin@eshop.com\",\"price\":\"Admin123!\",\"description\":\"admin\",\"imageUrl\":\"Admin User\",\"category_id\":1},{\"id\":2,\"name\":\"test@eshop.com\",\"price\":\"Test1234!\",\"description\":\"user\",\"imageUrl\":\"Test User\",\"category_id\":1},{\"id\":3,\"name\":\"hw06_cartvalid_1796208248601_98265@eshop.com\",\"price\":\"User1234!\",\"description\":\"user\",\"imageUrl\":\"HW06 CartValid\",\"category_id\":1},{\"id\":4,\"name\":\"hw06_c",
+    "actualBodyPreview": "[{\"id\":1,\"name\":\"admin@eshop.com\",\"price\":\"Admin123!\",\"description\":\"admin\",\"imageUrl\":\"Admin User\",\"category_id\":1},{\"id\":2,\"name\":\"test@eshop.com\",\"price\":\"Test1234!\",\"description\":\"user\",\"imageUrl\":\"Test User\",\"category_id\":1},{\"id\":3,\"name\":\"hw06_cartvalid_1796210420205_96729@eshop.com\",\"price\":\"User1234!\",\"description\":\"user\",\"imageUrl\":\"HW06 CartValid\",\"category_id\":1},{\"id\":4,\"name\":\"hw06_c",
     "failedAssertions": [
       "Response is safe empty JSON array [] with no SQL/HTML leakage: expected [ { id: 1, …(5) }, …(7) ] to have a length of +0 but got 8"
     ],

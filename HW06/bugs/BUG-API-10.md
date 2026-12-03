@@ -33,6 +33,8 @@ Theo **FR-16** (*"Nếu có lỗi ở bất kỳ dòng nào, toàn bộ import p
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `POST http://localhost:3000/api/admin/import-products`
+- **Post-Condition Verification Request:** `GET http://localhost:3000/api/products?search=HW06_RollbackMarker_A`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**

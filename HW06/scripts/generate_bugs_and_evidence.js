@@ -263,10 +263,13 @@ function sevColor(sev) {
 
 function renderCardHtml(bug, exec) {
   const req = exec.request;
+  const primary = exec.primaryRequest || req;
+  const hasSub = Boolean(exec.hasPostConditionSubRequest);
   const res = exec.response;
   const failedAsserts = (exec.assertions || []).filter((a) => !a.passed);
   const stuHdr = (req.headers || []).find((h) => h.key.toLowerCase() === "x-student-id");
   const authHdr = (req.headers || []).find((h) => h.key.toLowerCase() === "authorization");
+  const cleanDiscovery = bug.discoveredBy.replace(/`/g, "");
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -280,14 +283,15 @@ function renderCardHtml(bug, exec) {
   .meta-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; background: #334155; color: #93c5fd; margin-left: 8px; font-weight: 600; }
   h1 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; color: #f8fafc; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px 24px; }
-  .box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; }
+  .box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px 16px; min-width: 0; }
   .box h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8; }
-  .kv { font-size: 13px; margin: 5px 0; word-break: break-all; }
+  .kv { font-size: 13px; margin: 5px 0; overflow-wrap: break-word; word-break: normal; }
+  .url-val { font-family: Consolas, monospace; font-size: 12px; color: #f8fafc; overflow-wrap: anywhere; word-break: break-all; }
   .k { color: #94a3b8; font-weight: 600; }
-  pre { margin: 8px 0 0; padding: 10px 12px; background: #020617; border: 1px solid #1e293b; border-radius: 6px; font-family: Consolas, monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; word-break: break-all; max-height: 220px; overflow: hidden; }
+  pre { margin: 8px 0 0; padding: 10px 12px; background: #020617; border: 1px solid #1e293b; border-radius: 6px; font-family: Consolas, monospace; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: hidden; }
   .fail-box { grid-column: 1 / -1; background: #2c0b0e; border: 1px solid #dc2626; border-radius: 8px; padding: 14px 16px; }
   .fail-box h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; color: #fca5a5; }
-  .fail-item { font-family: Consolas, monospace; font-size: 12.5px; color: #fecaca; margin: 4px 0; }
+  .fail-item { font-family: Consolas, monospace; font-size: 12.5px; color: #fecaca; margin: 4px 0; overflow-wrap: break-word; }
   .footer { padding: 10px 24px; background: #0b1220; border-top: 1px solid #1e293b; font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; }
 </style>
 </head>
@@ -308,14 +312,15 @@ function renderCardHtml(bug, exec) {
     <div class="box">
       <h2>Live Newman Request (localhost:3000)</h2>
       <div class="kv"><span class="k">Test Case:</span> ${escHtml(exec.item.name)}</div>
-      <div class="kv"><span class="k">Method &amp; URL:</span> <b>${escHtml(req.method)}</b> ${escHtml(req.url)}</div>
+      <div class="kv"><span class="k">Primary Request:</span> <b>${escHtml(primary.method)}</b> <span class="url-val">${escHtml(primary.url)}</span></div>
+      ${hasSub ? `<div class="kv"><span class="k">Post-Condition Check:</span> <b>${escHtml(req.method)}</b> <span class="url-val">${escHtml(req.url)}</span></div>` : ""}
       <div class="kv"><span class="k">X-Student-Id:</span> <span style="color:#4ade80;font-weight:700">${escHtml(stuHdr ? stuHdr.value : "23120233")}</span></div>
       ${authHdr ? `<div class="kv"><span class="k">Authorization:</span> ${escHtml(authHdr.value)}</div>` : ""}
       <div class="kv"><span class="k">Linked Failed TCs (${bug.linkedTcs.length}):</span> ${escHtml(bug.linkedTcs.join(", "))}</div>
-      <div class="kv"><span class="k">Discovery:</span> ${escHtml(bug.discoveredBy)}</div>
+      <div class="kv"><span class="k">Discovery:</span> ${escHtml(cleanDiscovery)}</div>
     </div>
     <div class="box">
-      <h2>Actual SUT Response (Unpatched 85af3ba)</h2>
+      <h2>${hasSub ? "Post-Condition Read-Back Response (Unpatched 85af3ba)" : "Actual SUT Response (Unpatched 85af3ba)"}</h2>
       <div class="kv"><span class="k">HTTP Status:</span> <span style="color:#f87171;font-weight:700">${res ? res.code + " " + escHtml(res.status) : "N/A"}</span> &nbsp;|&nbsp; <span class="k">Time:</span> ${res ? res.responseTime + " ms" : "N/A"}</div>
       <div class="kv"><span class="k">Content-Type:</span> ${escHtml(res ? res.contentType : "")}</div>
       <pre>${escHtml(res ? res.bodyPreview.slice(0, 750) : "")}</pre>
@@ -405,6 +410,11 @@ ${bug.expected}
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** \`${(exec.primaryRequest || exec.request).method} ${(exec.primaryRequest || exec.request).url}\`${
+    exec.hasPostConditionSubRequest
+      ? `\n- **Post-Condition Verification Request:** \`${exec.request.method} ${exec.request.url}\``
+      : ""
+  }
 - **HTTP Status:** \`${exec.response ? exec.response.code + " " + exec.response.status : "N/A"}\`
 - **Content-Type:** \`${exec.response ? exec.response.contentType : "N/A"}\`
 - **Response Body (trích thực tế):**
@@ -447,9 +457,20 @@ screenshotHtml(
   950
 );
 
-// Write BUG_SUMMARY.md
+// Write BUG_SUMMARY.md (preserving live GitHub Issues map & screenshots when present)
+const ghMapPath = path.join(BUGS_DIR, "github_issues_map.json");
+const ghMap = new Map();
+if (fs.existsSync(ghMapPath)) {
+  for (const item of JSON.parse(fs.readFileSync(ghMapPath, "utf8"))) {
+    ghMap.set(item.bugId, item);
+  }
+}
+const hasGhIssues = ghMap.size === BUGS.length;
 const counts = { Critical: 0, High: 0, Medium: 0 };
 for (const b of BUGS) counts[b.severity]++;
+const ghListPng = path.join(ROOT, "HW06", "evidence", "github-issues", "gh-issues-hw06-list.png");
+const ghDetailPng = path.join(ROOT, "HW06", "evidence", "github-issues", "gh-issue-41-bug-api-01.png");
+
 const summaryMd = `# Tổng hợp Báo cáo Lỗi API (Bug Summary — HW06 · \`23120233\`)
 
 - **Hệ thống kiểm thử (SUT):** EShop Backend nguyên bản (\`commit 85af3ba\`, \`http://localhost:3000\`)
@@ -458,28 +479,44 @@ const summaryMd = `# Tổng hợp Báo cáo Lỗi API (Bug Summary — HW06 · \
   - **High:** ${counts.High} (\`BUG-API-02\`, \`BUG-API-04\`, \`BUG-API-06\`, \`BUG-API-07\`, \`BUG-API-10\`, \`BUG-API-11\`, \`BUG-API-12\`)
   - **Medium:** ${counts.Medium} (\`BUG-API-03\`, \`BUG-API-08\`, \`BUG-API-13\`, \`BUG-API-14\`)
 - **Phân tách giá trị Human-in-the-Loop:** Có **6 lỗi hoàn toàn do sinh viên mở rộng/kiểm định mới phát hiện** (\`BUG-API-03\`, \`BUG-API-04\`, \`BUG-API-05\`, \`BUG-API-08\`, \`BUG-API-09\`, \`BUG-API-10\`), **7 lỗi được đào sâu đáng kể sau Human Audit/Extension**, và **1 lỗi AI phát hiện trực tiếp** (\`BUG-API-14\`).
-- **Liên kết GitHub Issues:** [\`https://github.com/denny188/CSC13003-eshop/issues\`](https://github.com/denny188/CSC13003-eshop/issues)
+- **Trang GitHub Issues (lọc nhãn \`HW06\`):** [\`https://github.com/denny188/CSC13003-eshop/issues?q=is%3Aissue+label%3AHW06\`](https://github.com/denny188/CSC13003-eshop/issues?q=is%3Aissue+label%3AHW06)
 
 ---
 
-## Bảng Tổng hợp 14 Lỗi API
+## Bảng Tổng hợp 14 Lỗi API${hasGhIssues ? " & Liên kết GitHub Issues (`#41` – `#54`)" : ""}
 
-| Bug ID | API | FR / SEC | Severity | Priority | Nguồn phát hiện | Số TC FAIL | Tóm tắt lỗi | Chi tiết |
-| :---: | :--- | :--- | :---: | :---: | :--- | :---: | :--- | :---: |
-${BUGS.map(
-  (b) =>
-    `| **${b.id}** | ${b.api.replace(/API \d — /, "")} | ${b.frSec} | **${b.severity}** | ${b.priority} | ${b.discoveredBy} | ${b.linkedTcs.length} | ${b.title} | [${b.id}.md](${b.id}.md) |`
-).join("\n")}
+| Bug ID |${hasGhIssues ? " GitHub Issue |" : ""} API | FR / SEC | Severity | Nguồn phát hiện | Số TC FAIL | Tóm tắt lỗi | Chi tiết |
+| :---: |${hasGhIssues ? " :---: |" : ""} :--- | :--- | :---: | :--- | :---: | :--- | :---: |
+${BUGS.map((b) => {
+  const gi = ghMap.get(b.id);
+  const issueNum = gi ? (gi.number ?? gi.issueNumber) : "";
+  const ghCol = hasGhIssues ? ` [#${issueNum}](${gi.url}) |` : "";
+  return `| **${b.id}** |${ghCol} ${b.api.replace(/API \d — /, "")} | ${b.frSec} | **${b.severity}** | ${b.discoveredBy} | ${b.linkedTcs.length} | ${b.title} | [${b.id}.md](${b.id}.md) |`;
+}).join("\n")}
 
 ---
 
 ## Tổng kiểm đối chiếu số lượng TC FAIL
 
-- **API 1 (\`GET /api/products\`):** \`5 + 4 + 6 = 15\` TC FAIL → 3 Bugs (\`BUG-API-01..03\`)
-- **API 2 (\`POST /api/cart\`):** \`1 + 4 + 11 + 7 + 1 = 24\` TC FAIL → 5 Bugs (\`BUG-API-04..08\`)
-- **API 3 (\`POST /api/admin/import-products\`):** \`1 + 2 + 6 + 3 + 4 + 3 = 19\` TC FAIL → 6 Bugs (\`BUG-API-09..14\`)
+- **API 1 (\`GET /api/products\`):** \`5 + 4 + 6 = 15\` TC FAIL → 3 Bugs (\`BUG-API-01..03\`${hasGhIssues ? ", Issues `#41..#43`" : ""})
+- **API 2 (\`POST /api/cart\`):** \`1 + 4 + 11 + 7 + 1 = 24\` TC FAIL → 5 Bugs (\`BUG-API-04..08\`${hasGhIssues ? ", Issues `#44..#48`" : ""})
+- **API 3 (\`POST /api/admin/import-products\`):** \`1 + 2 + 6 + 3 + 4 + 3 = 19\` TC FAIL → 6 Bugs (\`BUG-API-09..14\`${hasGhIssues ? ", Issues `#49..#54`" : ""})
 - **Tổng cộng:** **58 / 58 TC FAIL** được ánh xạ 100% vào **14 lỗi thật đã xác minh**.
-`;
+${
+  fs.existsSync(ghListPng) && fs.existsSync(ghDetailPng)
+    ? `
+---
+
+## Ảnh chụp Trang GitHub Issues (\`label:HW06\`)
+
+![Danh sách 14 GitHub Issues HW06](../evidence/github-issues/gh-issues-hw06-list.png)
+
+### Ví dụ Chi tiết GitHub Issue \`#41\` (\`BUG-API-01\`) kèm Ảnh Minh chứng
+
+![Chi tiết Issue #41 trên GitHub](../evidence/github-issues/gh-issue-41-bug-api-01.png)
+`
+    : ""
+}`;
 
 fs.writeFileSync(path.join(BUGS_DIR, "BUG_SUMMARY.md"), summaryMd, "utf8");
 fs.writeFileSync(path.join(BUGS_DIR, "bugs_metadata.json"), JSON.stringify(metaOut, null, 2), "utf8");

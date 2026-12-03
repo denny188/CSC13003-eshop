@@ -33,6 +33,7 @@ Truy vấn tham số hóa không sinh lỗi cú pháp với ký tự `'` (`O'Rei
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `GET http://localhost:3000/api/products?search='%20%22%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%22`
 - **HTTP Status:** `500 Internal Server Error`
 - **Content-Type:** `text/html; charset=utf-8`
 - **Response Body (trích thực tế):**

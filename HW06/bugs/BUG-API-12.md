@@ -33,6 +33,7 @@ Mọi phần tử không phải object (`null`, primitive), sai `Content-Type` h
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `POST http://localhost:3000/api/admin/import-products`
 - **HTTP Status:** `500 Internal Server Error`
 - **Content-Type:** `text/html; charset=utf-8`
 - **Response Body (trích thực tế):**

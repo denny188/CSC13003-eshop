@@ -33,11 +33,12 @@ API phải dùng Parameterized Query (`WHERE name LIKE ? ESCAPE '\\'`), coi toà
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `GET http://localhost:3000/api/products?search=xyz'%20UNION%20SELECT%20id%2C%20email%2C%20password%2C%20role%2C%20name%2C%201%20FROM%20users--`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**
   ```
-  [{"id":1,"name":"admin@eshop.com","price":"Admin123!","description":"admin","imageUrl":"Admin User","category_id":1},{"id":2,"name":"test@eshop.com","price":"Test1234!","description":"user","imageUrl":"Test User","category_id":1},{"id":3,"name":"hw06_cartvalid_1796208248601_98265@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartValid","category_id":1},{"id":4,"name":"hw06_cartneg_1796208248788_13661@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartNeg","category_id":1},{"id":5,"name":"hw06_cartstate_1796208248959_54051@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartState","category_id":1},{"id":6,"name":"hw06_cartmerge
+  [{"id":1,"name":"admin@eshop.com","price":"Admin123!","description":"admin","imageUrl":"Admin User","category_id":1},{"id":2,"name":"test@eshop.com","price":"Test1234!","description":"user","imageUrl":"Test User","category_id":1},{"id":3,"name":"hw06_cartvalid_1796210420205_96729@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartValid","category_id":1},{"id":4,"name":"hw06_cartneg_1796210420376_44825@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartNeg","category_id":1},{"id":5,"name":"hw06_cartstate_1796210420560_98182@eshop.com","price":"User1234!","description":"user","imageUrl":"HW06 CartState","category_id":1},{"id":6,"name":"hw06_cartmerge
   ```
 - **Newman Assertion thất bại:**
   - `Response is safe empty JSON array [] with no SQL/HTML leakage`: expected [ { id: 1, …(5) }, …(7) ] to have a length of +0 but got 8

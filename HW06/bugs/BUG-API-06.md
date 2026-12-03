@@ -33,6 +33,7 @@ Theo **FR-06** (*"Số lượng chỉ nhận số nguyên dương, tối thiểu
 
 ## 4. Kết quả thực tế quan sát được (Actual Result — Từ Newman Run thật)
 
+- **Primary Request:** `POST http://localhost:3000/api/cart`
 - **HTTP Status:** `200 OK`
 - **Content-Type:** `application/json; charset=utf-8`
 - **Response Body (trích thực tế):**
