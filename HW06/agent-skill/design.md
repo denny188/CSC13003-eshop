@@ -62,6 +62,6 @@ Thiết kế trên đã được đóng gói thành một **Reusable Agent Skill
 - **Định nghĩa Skill:** [`.agent/skills/hw06-api-test-generator/SKILL.md`](../../.agent/skills/hw06-api-test-generator/SKILL.md)
 - **Script thực thi Python:** [`.agent/skills/hw06-api-test-generator/scripts/generate_api_tests.py`](../../.agent/skills/hw06-api-test-generator/scripts/generate_api_tests.py)
 - **Minh chứng chạy thử (Demo Output trên API thứ 4 — `POST /api/reset-password`):** [`HW06/agent-skill/demo_output/`](demo_output/)
-  - `test_cases_draft.md` (tự động sinh 42 test cases 4 chiều + kết quả Static Validator Gate)
-  - `postman_skeleton.json` (Postman Collection v2.1 sẵn sàng import + header `X-Student-Id: 23120233`)
+  - `test_cases_draft.md` (tự động sinh 44 test cases 4 chiều + kết quả Static Validator Gate)
+  - `postman_skeleton.json` (Postman Collection v2.1 sẵn sàng import + header `X-Student-Id: 23120233` + kiểm tra `Ajv` JSON Schema Draft-07)
   - `ai02_audit_stub.md` (mẫu nhật ký AI-02 FIT@HCMUS tự động)
