@@ -116,7 +116,7 @@
     "frSec": "FR-07, FR-08, FR-15, OWASP API6",
     "severity": "Critical",
     "priority": "P0",
-    "discoveredBy": "Human-Extended (`TC-CART-41` price=1) + Human Audit Fix (`TC-CART-13` price=0)",
+    "discoveredBy": "AI (negative/string price: TC-CART-14/15) + Human-Extended (`TC-CART-41` price=1) & Human Audit (`TC-CART-13` price=0)",
     "primaryTc": "TC-CART-41",
     "linkedTcs": [
       "TC-CART-13",
@@ -379,7 +379,7 @@
       "TC-IMP-30"
     ],
     "rootCause": "`backend/server.js:218-224` lưu trực tiếp `row.name`, `row.description`, `row.imageUrl` vào bảng `products` mà không sanitize HTML tags hay kiểm tra giao thức URL (`http://`/`https://`).",
-    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"<script>alert('xss')</script>\",\"price\":10000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
+    "curl": "curl -i -X POST -H \"Authorization: Bearer <ADMIN_JWT>\" -H \"X-Student-Id: 23120233\" -H \"Content-Type: application/json\" -d '{\"products\":[{\"name\":\"<script>alert(1)</script>\",\"price\":10000,\"category_id\":1}]}' http://localhost:3000/api/admin/import-products",
     "expected": "Từ chối `400 Bad Request` `{error: string}` (hoặc sanitize nghiêm ngặt) khi `name`/`description` chứa payload HTML/XSS (`<script>`, `onerror=`) hoặc `imageUrl` dùng scheme nguy hiểm (`javascript:`, `data:`) theo **SEC-04**.",
     "fix": "Kiểm tra regex chặn thẻ HTML/script trong `name` & `description`, và chỉ chấp nhận `imageUrl` rỗng hoặc bắt đầu bằng `http://`/`https://`.",
     "actualStatus": 200,

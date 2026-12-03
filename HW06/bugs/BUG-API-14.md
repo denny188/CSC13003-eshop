@@ -24,7 +24,7 @@
 1. Khởi động EShop Backend nguyên bản (`cd backend && node server.js`) tại `http://localhost:3000`.
 2. Thực thi yêu cầu sau (hoặc chạy test case `TC-IMP-28` trong bộ `EShop_HW06_23120233.postman_collection.json`):
    ```bash
-   curl -i -X POST -H "Authorization: Bearer <ADMIN_JWT>" -H "X-Student-Id: 23120233" -H "Content-Type: application/json" -d '{"products":[{"name":"<script>alert('xss')</script>","price":10000,"category_id":1}]}' http://localhost:3000/api/admin/import-products
+   curl -i -X POST -H "Authorization: Bearer <ADMIN_JWT>" -H "X-Student-Id: 23120233" -H "Content-Type: application/json" -d '{"products":[{"name":"<script>alert(1)</script>","price":10000,"category_id":1}]}' http://localhost:3000/api/admin/import-products
    ```
 
 ## 3. Kết quả mong đợi (Expected Result)

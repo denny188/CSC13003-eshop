@@ -7,7 +7,7 @@
 | **Yêu cầu liên quan** | FR-07, FR-08, FR-15, OWASP API6 |
 | **Mức độ nghiêm trọng (Severity)** | **Critical** |
 | **Độ ưu tiên (Priority)** | **P0** |
-| **Nguồn phát hiện** | Human-Extended (`TC-CART-41` price=1) + Human Audit Fix (`TC-CART-13` price=0) |
+| **Nguồn phát hiện** | AI (negative/string price: TC-CART-14/15) + Human-Extended (`TC-CART-41` price=1) & Human Audit (`TC-CART-13` price=0) |
 | **Test Case minh chứng chính** | `TC-CART-41` |
 | **Tất cả Test Case FAIL liên quan (4)** | `TC-CART-13`, `TC-CART-14`, `TC-CART-15`, `TC-CART-41` |
 | **Môi trường kiểm thử** | `http://localhost:3000` (EShop Backend `85af3ba`, Node.js + SQLite 3, Header `X-Student-Id: 23120233`) |

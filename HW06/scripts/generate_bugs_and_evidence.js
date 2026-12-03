@@ -102,7 +102,7 @@ const BUGS = [
     frSec: "FR-07, FR-08, FR-15, OWASP API6",
     severity: "Critical",
     priority: "P0",
-    discoveredBy: "Human-Extended (`TC-CART-41` price=1) + Human Audit Fix (`TC-CART-13` price=0)",
+    discoveredBy: "AI (negative/string price: TC-CART-14/15) + Human-Extended (`TC-CART-41` price=1) & Human Audit (`TC-CART-13` price=0)",
     primaryTc: "TC-CART-41",
     linkedTcs: ["TC-CART-13", "TC-CART-14", "TC-CART-15", "TC-CART-41"],
     rootCause: "`backend/server.js:290-295` không truy vấn bảng `products` để đối chiếu giá thật và không kiểm tra `typeof price === 'number' && price > 0`, cho phép kẻ tấn công tự đặt `price: 1` hoặc `price: -100000` cho iPhone 15 Pro Max (giá gốc `30,000,000₫`).",
@@ -241,7 +241,7 @@ const BUGS = [
     primaryTc: "TC-IMP-28",
     linkedTcs: ["TC-IMP-28", "TC-IMP-29", "TC-IMP-30"],
     rootCause: "`backend/server.js:218-224` lưu trực tiếp `row.name`, `row.description`, `row.imageUrl` vào bảng `products` mà không sanitize HTML tags hay kiểm tra giao thức URL (`http://`/`https://`).",
-    curl: `curl -i -X POST -H "Authorization: Bearer <ADMIN_JWT>" -H "X-Student-Id: 23120233" -H "Content-Type: application/json" -d '{"products":[{"name":"<script>alert(\x27xss\x27)</script>","price":10000,"category_id":1}]}' http://localhost:3000/api/admin/import-products`,
+    curl: `curl -i -X POST -H "Authorization: Bearer <ADMIN_JWT>" -H "X-Student-Id: 23120233" -H "Content-Type: application/json" -d '{"products":[{"name":"<script>alert(1)</script>","price":10000,"category_id":1}]}' http://localhost:3000/api/admin/import-products`,
     expected: "Từ chối `400 Bad Request` `{error: string}` (hoặc sanitize nghiêm ngặt) khi `name`/`description` chứa payload HTML/XSS (`<script>`, `onerror=`) hoặc `imageUrl` dùng scheme nguy hiểm (`javascript:`, `data:`) theo **SEC-04**.",
     fix: "Kiểm tra regex chặn thẻ HTML/script trong `name` & `description`, và chỉ chấp nhận `imageUrl` rỗng hoặc bắt đầu bằng `http://`/`https://`.",
   },
@@ -478,7 +478,7 @@ const summaryMd = `# Tổng hợp Báo cáo Lỗi API (Bug Summary — HW06 · \
   - **Critical:** ${counts.Critical} (\`BUG-API-01\`, \`BUG-API-05\`, \`BUG-API-09\`)
   - **High:** ${counts.High} (\`BUG-API-02\`, \`BUG-API-04\`, \`BUG-API-06\`, \`BUG-API-07\`, \`BUG-API-10\`, \`BUG-API-11\`, \`BUG-API-12\`)
   - **Medium:** ${counts.Medium} (\`BUG-API-03\`, \`BUG-API-08\`, \`BUG-API-13\`, \`BUG-API-14\`)
-- **Phân tách giá trị Human-in-the-Loop:** Có **6 lỗi hoàn toàn do sinh viên mở rộng/kiểm định mới phát hiện** (\`BUG-API-03\`, \`BUG-API-04\`, \`BUG-API-05\`, \`BUG-API-08\`, \`BUG-API-09\`, \`BUG-API-10\`), **7 lỗi được đào sâu đáng kể sau Human Audit/Extension**, và **1 lỗi AI phát hiện trực tiếp** (\`BUG-API-14\`).
+- **Phân tách giá trị Human-in-the-Loop:** Có **6 lỗi AI hoàn toàn không bắt được ở bản gốc (0 TC AI-VALID/INCOMPLETE — chỉ lộ sau Human Extension hoặc sửa Audit \`INVALID\`)** (\`BUG-API-03\`, \`BUG-API-04\`, \`BUG-API-08\`, \`BUG-API-09\` *Critical*, \`BUG-API-10\`, \`BUG-API-13\`), **7 lỗi được đào sâu/nâng mức độ nghiêm trọng đáng kể sau Human Audit/Extension** (\`BUG-API-01\`, \`BUG-API-02\`, \`BUG-API-05\`, \`BUG-API-06\`, \`BUG-API-07\`, \`BUG-API-11\`, \`BUG-API-12\`), và **1 lỗi AI phát hiện trực tiếp qua prompt \`SEC-04\` (siết thêm URI scheme)** (\`BUG-API-14\`).
 - **Trang GitHub Issues (lọc nhãn \`HW06\`):** [\`https://github.com/denny188/CSC13003-eshop/issues?q=is%3Aissue+label%3AHW06\`](https://github.com/denny188/CSC13003-eshop/issues?q=is%3Aissue+label%3AHW06)
 
 ---

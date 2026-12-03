@@ -423,6 +423,16 @@ function verifyAll() {
     check(!htxt.includes("\u0000CODE") && !htxt.includes("\u0000EMB") && !htxt.includes("\u0000BR"), `Rendered HTML ${hf} has zero leaked placeholder tokens`);
   }
 
+  // H. OpenAPI 3.0.3 strict exclusiveMinimum boolean check & Agent Skill demo skeleton integrity
+  const oaTxt = fs.readFileSync(path.join(HW06_DIR, "openapi", "eshop-openapi.yaml"), "utf8");
+  check(!/exclusiveMinimum:\s*\d/.test(oaTxt) && !/exclusiveMaximum:\s*\d/.test(oaTxt), "eshop-openapi.yaml uses strict OpenAPI 3.0.3 boolean exclusiveMinimum/exclusiveMaximum");
+  const demoSk = JSON.parse(fs.readFileSync(path.join(HW06_DIR, "agent-skill", "demo_output", "postman_skeleton.json"), "utf8"));
+  const badDemo = demoSk.item.filter((it) => {
+    const hdrs = (it.request.header || []).map((h) => h.key.toLowerCase());
+    return !it.request.body || !hdrs.includes("content-type");
+  });
+  check(badDemo.length === 0, `Agent Skill demo postman_skeleton.json has 0 missing Content-Type/body issues (${demoSk.item.length}/${demoSk.item.length} clean)`);
+
   if (failures.length > 0) {
     console.error("\nVERIFICATION FAILED:\n - " + failures.join("\n - "));
     process.exit(1);
@@ -442,11 +452,11 @@ function buildMoodleZip(gradeArg) {
   fs.rmSync(stageDir, { recursive: true, force: true });
   fs.mkdirSync(stageDir, { recursive: true });
 
-  // Copy required deliverables cleanly (excluding _tmp, scripts optional kept for transparency)
+  // Copy required deliverables cleanly (excluding _tmp, vendor dirs, __pycache__, *.pyc)
   const copyDir = (src, dst) => {
     fs.mkdirSync(dst, { recursive: true });
     for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
-      if (ent.name === "_tmp" || ent.name === "node_modules" || ent.name === ".venv") continue;
+      if (ent.name === "_tmp" || ent.name === "node_modules" || ent.name === ".venv" || ent.name === "__pycache__" || ent.name.endsWith(".pyc")) continue;
       const s = path.join(src, ent.name);
       const d = path.join(dst, ent.name);
       if (ent.isDirectory()) copyDir(s, d);
@@ -475,8 +485,10 @@ function buildMoodleZip(gradeArg) {
 
   // Create ZIP with Python zipfile (deflate level 9 for compact size)
   if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
+  const venvPy = path.join(ROOT, ".venv", "Scripts", "python.exe");
+  const pyBin = fs.existsSync(venvPy) ? `"${venvPy}"` : "python";
   execSync(
-    `python -c "import zipfile, pathlib; root=pathlib.Path(r'${stageDir}'); z=zipfile.ZipFile(r'${zipPath}','w',zipfile.ZIP_DEFLATED,compresslevel=9); [z.write(p, p.relative_to(root).as_posix()) for p in sorted(root.rglob('*')) if p.is_file()]; z.close()"`,
+    `${pyBin} -c "import zipfile, pathlib; root=pathlib.Path(r'${stageDir}'); z=zipfile.ZipFile(r'${zipPath}','w',zipfile.ZIP_DEFLATED,compresslevel=9); [z.write(p, p.relative_to(root).as_posix()) for p in sorted(root.rglob('*')) if p.is_file()]; z.close()"`,
     { cwd: ROOT }
   );
   const szBytes = fs.statSync(zipPath).size;
@@ -517,3 +529,6 @@ const zipIdx = process.argv.indexOf("--zip");
 if (zipIdx !== -1 && process.argv[zipIdx + 1]) {
   buildMoodleZip(process.argv[zipIdx + 1]);
 }
+
+// Clean up temporary render artifacts so workspace stays spotless
+fs.rmSync(path.join(HW06_DIR, "_tmp"), { recursive: true, force: true });
