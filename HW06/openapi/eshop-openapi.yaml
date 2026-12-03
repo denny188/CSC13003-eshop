@@ -89,7 +89,8 @@ components:
           example: "iPhone 15 Pro Max"
         price:
           type: number
-          exclusiveMinimum: 0
+          minimum: 0
+          exclusiveMinimum: true
           example: 30000000
         description:
           type: string
@@ -117,7 +118,8 @@ components:
           example: "Chuột Logitech MX Master 3S"
         price:
           type: number
-          exclusiveMinimum: 0
+          minimum: 0
+          exclusiveMinimum: true
           description: Bắt buộc, phải là số dương > 0 (FR-15, FR-16).
           example: 2490000
         description:
@@ -156,7 +158,8 @@ components:
           example: "iPhone 15 Pro Max"
         price:
           type: number
-          exclusiveMinimum: 0
+          minimum: 0
+          exclusiveMinimum: true
           description: Giá phải khớp với giá lưu trong CSDL (chống Price Tampering).
           example: 30000000
         quantity:
@@ -268,7 +271,8 @@ components:
           enum: [percent, fixed]
         discount_value:
           type: number
-          exclusiveMinimum: 0
+          minimum: 0
+          exclusiveMinimum: true
         min_order_amount:
           type: number
           minimum: 0

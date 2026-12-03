@@ -78,20 +78,31 @@ class GeneratedTC:
     check_student_header: bool = False
 
 
-def resolve_ref(spec: Dict[str, Any], obj: Any) -> Any:
-    if not isinstance(obj, dict):
+def resolve_ref(spec: Dict[str, Any], obj: Any, depth: int = 0) -> Any:
+    if depth > 16 or not isinstance(obj, dict):
         return obj
     if "$ref" in obj:
         ref_path = obj["$ref"].lstrip("#/").split("/")
         cur = spec
         for part in ref_path:
             cur = cur[part]
-        return resolve_ref(spec, cur)
+        return resolve_ref(spec, cur, depth + 1)
     return obj
 
 
+def _extract_exclusive_min(schema: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
+    """Support both OpenAPI 3.0.3 (minimum + exclusiveMinimum: true) and Draft-07 (exclusiveMinimum: num)."""
+    min_val = schema.get("minimum")
+    exc_raw = schema.get("exclusiveMinimum")
+    if isinstance(exc_raw, bool):
+        if exc_raw and min_val is not None:
+            return None, float(min_val)
+        return min_val, None
+    return min_val, exc_raw
+
+
 def to_json_schema_draft07(spec: Dict[str, Any], raw: Any, depth: int = 0) -> Any:
-    """Recursively expand $ref and normalize OpenAPI 3.0 schema into Ajv Draft-07 compatible JSON Schema."""
+    """Recursively expand $ref and normalize OpenAPI 3.0.3 schema into Ajv Draft-07 compatible JSON Schema."""
     if depth > 12:
         return {}
     obj = resolve_ref(spec, raw)
@@ -100,8 +111,22 @@ def to_json_schema_draft07(spec: Dict[str, Any], raw: Any, depth: int = 0) -> An
 
     out: Dict[str, Any] = {}
     nullable = bool(obj.get("nullable", False))
+    exc_min_bool = isinstance(obj.get("exclusiveMinimum"), bool)
+    exc_max_bool = isinstance(obj.get("exclusiveMaximum"), bool)
     for k, v in obj.items():
         if k in ("example", "examples", "nullable", "description", "default", "xml", "externalDocs", "deprecated"):
+            continue
+        if k == "exclusiveMinimum" and exc_min_bool:
+            if v and "minimum" in obj:
+                out["exclusiveMinimum"] = obj["minimum"]
+            continue
+        if k == "minimum" and exc_min_bool and obj.get("exclusiveMinimum") is True:
+            continue
+        if k == "exclusiveMaximum" and exc_max_bool:
+            if v and "maximum" in obj:
+                out["exclusiveMaximum"] = obj["maximum"]
+            continue
+        if k == "maximum" and exc_max_bool and obj.get("exclusiveMaximum") is True:
             continue
         if k == "properties" and isinstance(v, dict):
             out["properties"] = {
@@ -138,14 +163,15 @@ def extract_object_params(spec: Dict[str, Any], schema: Dict[str, Any], location
             item_schema = resolve_ref(spec, prop["items"])
             if isinstance(item_schema, dict) and item_schema.get("type") == "object":
                 nested_items = extract_object_params(spec, item_schema, location="body_item")
+        min_v, exc_min_v = _extract_exclusive_min(prop)
         params.append(
             ParamSpec(
                 name=prop_name,
                 location=location,
                 data_type=dtype,
                 required=prop_name in required_set,
-                min_val=prop.get("minimum"),
-                exclusive_min=prop.get("exclusiveMinimum"),
+                min_val=min_v,
+                exclusive_min=exc_min_v,
                 min_len=prop.get("minLength"),
                 max_len=prop.get("maxLength"),
                 min_items=prop.get("minItems"),
@@ -187,14 +213,15 @@ def parse_openapi(spec_path: Path, endpoint_str: str) -> EndpointAST:
         if p.get("name", "").lower() == "x-student-id":
             continue
         sch = resolve_ref(spec, p.get("schema", {}))
+        p_min, p_exc_min = _extract_exclusive_min(sch)
         params.append(
             ParamSpec(
                 name=p["name"],
                 location=p.get("in", "query"),
                 data_type=sch.get("type", "string"),
                 required=bool(p.get("required", p.get("in") == "path")),
-                min_val=sch.get("minimum"),
-                exclusive_min=sch.get("exclusiveMinimum"),
+                min_val=p_min,
+                exclusive_min=p_exc_min,
                 min_len=sch.get("minLength"),
                 max_len=sch.get("maxLength"),
                 pattern=sch.get("pattern"),
@@ -597,7 +624,7 @@ def generate_4dim_tests(ast: EndpointAST, prefix: str) -> List[GeneratedTC]:
         add("Security", "Invalid garbage JWT token (SEC-02)", sec_tag="SEC-02", headers={"Authorization": "Bearer bad.jwt.token"}, body=copy.deepcopy(base_body), expected_status=[403], expected_desc="403 Forbidden JSON error.")
         add("Security", "Tampered JWT signature (SEC-02)", sec_tag="SEC-02", headers={"Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MX0.BADSIG"}, body=copy.deepcopy(base_body), expected_status=[403], expected_desc="403 Forbidden JSON error.")
     else:
-        add("Security", "Public endpoint tolerates garbage Authorization header without crashing 500 (SEC-02)", sec_tag="SEC-02", headers={"Authorization": "Bearer invalid.jwt.token"}, expected_status=[200], expected_desc="200 OK valid JSON; invalid token on public read never crashes server.")
+        add("Security", "Public endpoint tolerates garbage Authorization header without crashing 500 (SEC-02)", sec_tag="SEC-02", headers={"Authorization": "Bearer invalid.jwt.token"}, body=copy.deepcopy(base_body), expected_status=[200], expected_desc="200 OK valid JSON; invalid token on public endpoint never crashes server.")
 
     if ast.required_role == "admin":
         add("Security", "Role Escalation: Valid normal user JWT calling Admin API (SEC-03 CRITICAL)", sec_tag="SEC-03", headers={"Authorization": "Bearer {{userToken}}"}, body=copy.deepcopy(base_body), expected_status=[403], expected_desc="403 Forbidden — must verify role === 'admin' (FR-12, SEC-03, OWASP API5).")
@@ -653,7 +680,7 @@ def generate_4dim_tests(ast: EndpointAST, prefix: str) -> List[GeneratedTC]:
             add("Security", "OTP brute-force / low-entropy 4-digit token check (SEC-07)", sec_tag="SEC-07", body={**base_body, "resetToken": "0000"}, expected_status=[400, 429], expected_desc="400/429 — OTP must be 6-digit high entropy with rate limit (FR-03, SEC-07).")
             add("Security", "Password not stored/returned in plaintext in response (SEC-01)", sec_tag="SEC-01", body=copy.deepcopy(base_body), expected_status=[200], expected_desc="200 OK; response body MUST NOT echo newPassword.", step_tag="sec01-no-echo")
 
-        add("Security", "Malformed JSON syntax returns 400 JSON without HTML stack trace (OWASP API8)", sec_tag="SEC-04", raw_body='{"broken": ', expected_status=[400], expected_desc="400 Bad Request with Content-Type: application/json and no <pre> stack trace.")
+        add("Security", "Malformed JSON syntax returns 400 JSON without HTML stack trace (OWASP API8)", sec_tag="SEC-04", headers={"Content-Type": "application/json"}, raw_body='{"broken": ', expected_status=[400], expected_desc="400 Bad Request with Content-Type: application/json and no <pre> stack trace.")
         add("Security", "Wrong Content-Type text/plain rejected cleanly (RFC 9110)", sec_tag="SEC-04", headers={"Content-Type": "text/plain"}, raw_body="plain text payload", expected_status=[400, 415], expected_desc="400/415 JSON error; must not crash 500.")
 
     # Query-parameter security payloads (for GET / query endpoints)
@@ -679,8 +706,18 @@ def generate_4dim_tests(ast: EndpointAST, prefix: str) -> List[GeneratedTC]:
     if base_body is not None:
         add("Schema Validation", "400 error response strictly conforms to {error: string} schema", body={}, expected_status=[400], expected_desc="400 JSON with required string 'error' and no stack trace.", step_tag="schema-400")
     else:
-        err_url = f"{valid_path}?{ast.params[0].name}=a&{ast.params[0].name}=b" if any(p.location == "query" for p in ast.params) else resolve_valid_path(ast, {ast.params[0].name: "invalid"}) if ast.params else valid_path
-        add("Schema Validation", "4xx error response strictly conforms to {error: string} schema", url_path=err_url, expected_status=[400, 404], expected_desc="4xx JSON with required string 'error' and no HTML stack trace.", step_tag="schema-4xx")
+        q_params = [p for p in ast.params if p.location == "query"]
+        p_params = [p for p in ast.params if p.location == "path"]
+        if q_params:
+            err_url = f"{valid_path}?{q_params[0].name}=a&{q_params[0].name}=b"
+            add("Schema Validation", "4xx error response strictly conforms to {error: string} schema", url_path=err_url, expected_status=[400, 404], expected_desc="4xx JSON with required string 'error' and no HTML stack trace.", step_tag="schema-4xx")
+        elif p_params:
+            err_url = resolve_valid_path(ast, {p_params[0].name: "invalid"})
+            add("Schema Validation", "4xx error response strictly conforms to {error: string} schema", url_path=err_url, expected_status=[400, 404], expected_desc="4xx JSON with required string 'error' and no HTML stack trace.", step_tag="schema-4xx")
+        elif ast.auth_required:
+            add("Schema Validation", "401 error response strictly conforms to {error: string} schema", headers={"Authorization": ""}, expected_status=[401], expected_desc="401 JSON with required string 'error' and no HTML stack trace.", step_tag="schema-401")
+        else:
+            add("Schema Validation", "Invalid query parameter error response conforms to JSON error contract", url_path=f"{valid_path}?invalid=%27", expected_status=[200, 400], expected_desc="Valid JSON response without HTML stack trace.", step_tag="schema-4xx")
     add("Schema Validation", "Mandatory X-Student-Id header attached & latency < 1000ms", body=copy.deepcopy(base_body), expected_status=[200], expected_desc="Request header X-Student-Id present; responseTime < 1000ms.", step_tag="schema-student-id", check_student_header=True)
     add("Schema Validation", "No unexpected internal fields (password, reset_token, stack) in response", body=copy.deepcopy(base_body), expected_status=[200], expected_desc="Response contains zero sensitive internal DB fields.", step_tag="schema-no-leak", validate_schema=True)
 
@@ -887,7 +924,9 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ast = parse_openapi(spec_path, args.endpoint)
-    slug = re.sub(r"[^A-Z0-9]+", "", ast.path.split("/")[-1].upper())[:6] or "API"
+    non_param_segs = [seg for seg in ast.path.strip("/").split("/") if seg and not (seg.startswith("{") and seg.endswith("}"))]
+    raw_seg = non_param_segs[-1] if non_param_segs else "API"
+    slug = re.sub(r"[^A-Z0-9]+", "", raw_seg.upper())[:6] or "API"
     prefix = f"TC-{slug}"
 
     raw_cases = generate_4dim_tests(ast, prefix)

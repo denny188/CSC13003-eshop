@@ -1288,9 +1288,23 @@
             "key": "Authorization",
             "value": "Bearer invalid.jwt.token",
             "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
           }
         ],
-        "url": "{{baseUrl}}/api/reset-password"
+        "url": "{{baseUrl}}/api/reset-password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@eshop.com\",\n  \"resetToken\": \"123456\",\n  \"newPassword\": \"NewStrong123!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
       },
       "event": [
         {
@@ -1602,7 +1616,13 @@
       "name": "TC-RESETP-39 | [Security] Malformed JSON syntax returns 400 JSON without HTML stack trace (OWASP API8)",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
         "url": "{{baseUrl}}/api/reset-password",
         "body": {
           "mode": "raw",
