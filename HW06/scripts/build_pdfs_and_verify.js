@@ -28,10 +28,10 @@ function syncPostmanDesktopScreenshots() {
   const postmanEvDir = path.join(HW06_DIR, "evidence", "postman");
   if (!fs.existsSync(postmanEvDir)) return [];
   const expected = [
-    { file: "postman-console-x-student-id.png", label: "Postman Console hiển thị header `X-Student-Id: 23120233`" },
-    { file: "postman-workspace.png", label: "Postman Workspace & Collections (`HW06-EShop-API-23120233`)" },
-    { file: "postman-mock-server.png", label: "Postman Mock Server khởi tạo từ Saved Examples" },
-    { file: "postman-monitor.png", label: "Postman Monitor chạy định kỳ kiểm tra Mock Server" },
+    { file: "postman-console-x-student-id.png", label: "Postman Console hiển thị header `X-Student-Id: 23120233` từ Pre-request Script (`GET http://localhost:3000/api/products`)" },
+    { file: "postman-workspace.png", label: "Postman Workspace `HW06-EShop-API-23120233`, Collections (`135 TCs` + `DataDriven`) và Environment `EShop_Local`" },
+    { file: "postman-mock-server.png", label: "Postman Mock Server (`https://55337d59-3132-4ec6-9bc0-b7a0245acbae.mock.pstmn.io/api/products` → `200 OK`)" },
+    { file: "postman-monitor.png", label: "Postman Monitor `EShop-HW06-Monitor-23120233` chạy trên Cloud US (East) kèm cảnh báo Unhealthy cho các bước stateful trên Mock tĩnh" },
   ];
   const found = expected.filter((e) => fs.existsSync(path.join(postmanEvDir, e.file)));
   if (found.length === 0) return [];

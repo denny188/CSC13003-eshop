@@ -91,8 +91,8 @@ Chi tiết đầy đủ xem tại [`HW06/postman/postman-features.md`](postman/p
 4. **Environments:** Tách biệt `EShop_Local.postman_environment.json` (chạy cục bộ) và `EShop_CI.postman_environment.json` (chạy trên GitHub Actions).
 5. **Pre-request & Test Scripts (`X-Student-Id` + Ajv + `pm.sendRequest`):** Collection-level Pre-request Script gắn `X-Student-Id: 23120233` lên 100% request và ghi log ra Console; Test Scripts dùng `require('ajv')` kiểm tra JSON Schema chặt và `pm.sendRequest` xác minh hậu điều kiện DB.
 6. **Data-Driven Runs (CSV 30 dòng):** Chạy `EShop_HW06_DataDriven.postman_collection.json` kèm `HW06/postman/data/api_data_driven.csv` bằng `newman -d`.
-7. **Mock Servers (Saved Examples):** Gắn sẵn 11 Saved Examples (`200/400/401/403/404`) trên cả 3 API để tạo Mock Server kiểm thử hợp đồng.
-8. **Monitors:** Cấu hình Postman Monitor chạy định kỳ kiểm tra Mock Server URL.
+7. **Mock Servers (Saved Examples):** Gắn sẵn 12 Saved Examples (`200/400/401/403/404`) trên cả 3 API và khởi tạo Mock Server tại `https://55337d59-3132-4ec6-9bc0-b7a0245acbae.mock.pstmn.io` (`GET /api/products` trả `200 OK`).
+8. **Monitors:** Cấu hình Postman Monitor `EShop-HW06-Monitor-23120233` trên Postman Cloud (`US East`) gắn Environment `EShop_Mock (23120233)` thực thi `162` requests và xác minh cơ chế cảnh báo *Unhealthy*.
 
 ### 4.1. Ảnh chụp Báo cáo Newman HTML trên SUT Nguyên bản (`http://localhost:3000`)
 
@@ -103,7 +103,21 @@ Chi tiết đầy đủ xem tại [`HW06/postman/postman-features.md`](postman/p
 ### 4.2. Bằng chứng Postman Desktop (Console `X-Student-Id: 23120233`, Mock Server & Monitor)
 
 <!-- POSTMAN_DESKTOP_EVIDENCE_START -->
-*(Ảnh chụp từ Postman Desktop đặt tại `HW06/evidence/postman/`: `postman-console-x-student-id.png`, `postman-mock-server.png`, `postman-monitor.png`. Khi chụp xong và chạy `node HW06/scripts/build_pdfs_and_verify.js --zip 096`, các ảnh này sẽ được tự động nhúng vào báo cáo PDF cuối cùng.)*
+#### Postman Console hiển thị header `X-Student-Id: 23120233` từ Pre-request Script (`GET http://localhost:3000/api/products`)
+
+![Postman Console hiển thị header `X-Student-Id: 23120233` từ Pre-request Script (`GET http://localhost:3000/api/products`)](evidence/postman/postman-console-x-student-id.png)
+
+#### Postman Workspace `HW06-EShop-API-23120233`, Collections (`135 TCs` + `DataDriven`) và Environment `EShop_Local`
+
+![Postman Workspace `HW06-EShop-API-23120233`, Collections (`135 TCs` + `DataDriven`) và Environment `EShop_Local`](evidence/postman/postman-workspace.png)
+
+#### Postman Mock Server (`https://55337d59-3132-4ec6-9bc0-b7a0245acbae.mock.pstmn.io/api/products` → `200 OK`)
+
+![Postman Mock Server (`https://55337d59-3132-4ec6-9bc0-b7a0245acbae.mock.pstmn.io/api/products` → `200 OK`)](evidence/postman/postman-mock-server.png)
+
+#### Postman Monitor `EShop-HW06-Monitor-23120233` chạy trên Cloud US (East) kèm cảnh báo Unhealthy cho các bước stateful trên Mock tĩnh
+
+![Postman Monitor `EShop-HW06-Monitor-23120233` chạy trên Cloud US (East) kèm cảnh báo Unhealthy cho các bước stateful trên Mock tĩnh](evidence/postman/postman-monitor.png)
 <!-- POSTMAN_DESKTOP_EVIDENCE_END -->
 
 ---

@@ -1,4 +1,19 @@
-commit d3c63cfe88156915153c811e9471b78d2f4d770b (HEAD -> hw06-23120233)
+commit 3b01bb59aa38d34c4f252a3635c90b6525179ba7 (HEAD -> hw06-23120233, origin/hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 18:14:02 2026 +0700
+
+    docs(gitlog): refresh UTF-8 git_commit_log.txt after reviewer verification fixes [skip ci]
+
+ HW06/AI_Critique.pdf              | Bin 65589 -> 65589 bytes
+ HW06/HW06_Main_Report.pdf         | Bin 2996200 -> 2996200 bytes
+ HW06/README.pdf                   | Bin 233911 -> 233911 bytes
+ HW06/ai-audit/AI_Audit_Report.pdf | Bin 502901 -> 502901 bytes
+ HW06/bugs/BUG_SUMMARY.pdf         | Bin 1349726 -> 1349726 bytes
+ HW06/cicd/CI_CD_Report.pdf        | Bin 782476 -> 782476 bytes
+ HW06/git_commit_log.txt           |  56 ++++++++++++++++++++++++++++++++++++--
+ 7 files changed, 54 insertions(+), 2 deletions(-)
+
+commit d3c63cfe88156915153c811e9471b78d2f4d770b
 Author: denny188 <gaolua217@gmail.com>
 Date:   Thu Dec 3 18:13:52 2026 +0700
 
@@ -41,7 +56,7 @@ Date:   Thu Dec 3 18:13:51 2026 +0700
  HW06/openapi/openapi-audit.md                      |  2 +-
  6 files changed, 87 insertions(+), 24 deletions(-)
 
-commit 0d374ee5e063244ae065fddce74e98bd4af4cd96 (origin/hw06-23120233)
+commit 0d374ee5e063244ae065fddce74e98bd4af4cd96
 Author: denny188 <gaolua217@gmail.com>
 Date:   Thu Dec 3 17:55:53 2026 +0700
 
