@@ -1,4 +1,92 @@
-commit ed63fe179f01bc50e4aa5a230ca632f03a8ddf1b (HEAD -> hw06-23120233)
+commit 8a7b49c66ab98ef0e761dd36810733aa8eaf5bed (HEAD -> hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 17:55:09 2026 +0700
+
+    fix(reports): fix PDF table/list/code layout, sync AI-02/03 audit & verbatim prompts, rebuild PDFs [skip ci]
+
+ HW06/AI_Critique.pdf                  | Bin 65616 -> 65589 bytes
+ HW06/HW06_Main_Report.md              |   2 +-
+ HW06/HW06_Main_Report.pdf             | Bin 3515325 -> 3514586 bytes
+ HW06/README.md                        |   2 +-
+ HW06/README.pdf                       | Bin 232130 -> 234185 bytes
+ HW06/ai-audit/AI_Audit_Report.md      |  17 +++---
+ HW06/ai-audit/AI_Audit_Report.pdf     | Bin 457130 -> 496096 bytes
+ HW06/ai-audit/prompt_log.md           |   2 +-
+ HW06/bugs/BUG_SUMMARY.pdf             | Bin 1881575 -> 1870382 bytes
+ HW06/cicd/CI_CD_Report.pdf            | Bin 788251 -> 782476 bytes
+ HW06/scripts/build_pdfs_and_verify.js | 112 ++++++++++++++++++++++++++--------
+ 11 files changed, 98 insertions(+), 37 deletions(-)
+
+commit c9a423f5c0630a898584187e971612f729ed3cbd
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 17:55:08 2026 +0700
+
+    fix(agent-skill): support path/query/array OpenAPI params, Ajv Draft-07 schema & semantic dedup [skip ci]
+
+ .../scripts/generate_api_tests.py                  | 603 +++++++++++++++------
+ HW06/agent-skill/demo_output/ai02_audit_stub.md    |   6 +-
+ HW06/agent-skill/demo_output/postman_skeleton.json | 291 +++++++++-
+ HW06/agent-skill/demo_output/test_cases_draft.md   |  32 +-
+ HW06/agent-skill/design.md                         |   4 +-
+ 5 files changed, 734 insertions(+), 202 deletions(-)
+
+commit f0d47cd613fc5592c340a294ba979ada5f93f4bc
+Author: denny188 <gaolua217@gmail.com>
+Date:   Thu Dec 3 17:55:08 2026 +0700
+
+    fix(evidence): preserve query strings & primaryRequest via compact_newman.js, fix UML & Excel [skip ci]
+
+ HW06/HW06_API_TestCases_23120233.xlsx              |  Bin 27869 -> 28282 bytes
+ HW06/agent-skill/architecture_diagram.png          |  Bin 523268 -> 521749 bytes
+ HW06/agent-skill/architecture_diagram.svg          |   94 +-
+ HW06/bugs/BUG-API-01.md                            |    3 +-
+ HW06/bugs/BUG-API-02.md                            |    1 +
+ HW06/bugs/BUG-API-03.md                            |    1 +
+ HW06/bugs/BUG-API-04.md                            |    2 +
+ HW06/bugs/BUG-API-05.md                            |    1 +
+ HW06/bugs/BUG-API-06.md                            |    1 +
+ HW06/bugs/BUG-API-07.md                            |    1 +
+ HW06/bugs/BUG-API-08.md                            |    1 +
+ HW06/bugs/BUG-API-09.md                            |    1 +
+ HW06/bugs/BUG-API-10.md                            |    2 +
+ HW06/bugs/BUG-API-11.md                            |    1 +
+ HW06/bugs/BUG-API-12.md                            |    1 +
+ HW06/bugs/BUG-API-13.md                            |    1 +
+ HW06/bugs/BUG-API-14.md                            |    1 +
+ HW06/bugs/bugs_metadata.json                       |    2 +-
+ HW06/evidence/bugs/BUG-API-01.png                  |  Bin 477765 -> 495228 bytes
+ HW06/evidence/bugs/BUG-API-02.png                  |  Bin 411122 -> 425469 bytes
+ HW06/evidence/bugs/BUG-API-03.png                  |  Bin 373317 -> 380593 bytes
+ HW06/evidence/bugs/BUG-API-04.png                  |  Bin 372226 -> 386093 bytes
+ HW06/evidence/bugs/BUG-API-05.png                  |  Bin 380574 -> 382737 bytes
+ HW06/evidence/bugs/BUG-API-06.png                  |  Bin 375160 -> 378596 bytes
+ HW06/evidence/bugs/BUG-API-07.png                  |  Bin 444200 -> 447211 bytes
+ HW06/evidence/bugs/BUG-API-08.png                  |  Bin 375533 -> 377030 bytes
+ HW06/evidence/bugs/BUG-API-09.png                  |  Bin 382136 -> 383229 bytes
+ HW06/evidence/bugs/BUG-API-10.png                  |  Bin 447823 -> 466776 bytes
+ HW06/evidence/bugs/BUG-API-11.png                  |  Bin 395203 -> 396581 bytes
+ HW06/evidence/bugs/BUG-API-12.png                  |  Bin 547833 -> 532809 bytes
+ HW06/evidence/bugs/BUG-API-13.png                  |  Bin 443779 -> 444137 bytes
+ HW06/evidence/bugs/BUG-API-14.png                  |  Bin 387529 -> 389001 bytes
+ HW06/evidence/newman/newman-datadriven-summary.png |  Bin 214773 -> 214639 bytes
+ HW06/evidence/newman/newman-full-summary.png       |  Bin 249115 -> 249341 bytes
+ HW06/newman/newman-datadriven-compact.json         |  616 ++++++--
+ HW06/newman/newman-results-compact.json            | 1558 +++++++++++++++-----
+ HW06/scripts/compact_newman.js                     |  129 ++
+ HW06/scripts/generate_bugs_and_evidence.js         |   77 +-
+ HW06/scripts/generate_excel.py                     |   57 +-
+ 39 files changed, 1935 insertions(+), 616 deletions(-)
+
+commit b25e6ae28bc1340357fe94473ff0dbfd6c5feba7 (origin/hw06-23120233)
+Author: denny188 <gaolua217@gmail.com>
+Date:   Wed Dec 2 18:10:23 2026 +0700
+
+    chore(gitlog): normalize git_commit_log.txt to UTF-8
+
+ HW06/git_commit_log.txt | Bin 31412 -> 15659 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit ed63fe179f01bc50e4aa5a230ca632f03a8ddf1b
 Author: denny188 <gaolua217@gmail.com>
 Date:   Wed Dec 2 18:09:40 2026 +0700
 
@@ -57,7 +145,7 @@ Date:   Wed Dec 2 17:58:14 2026 +0700
  backend/server.js | 288 +++++++++++-------------------------------------------
  1 file changed, 56 insertions(+), 232 deletions(-)
 
-commit 2778cfa6a3fec1cfe8b4ca86c01f7f632c04a488 (origin/hw06-23120233)
+commit 2778cfa6a3fec1cfe8b4ca86c01f7f632c04a488
 Author: denny188 <gaolua217@gmail.com>
 Date:   Wed Dec 2 17:57:50 2026 +0700
 
