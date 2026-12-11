@@ -1,0 +1,1331 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr10-order-state-machine.spec.ts",
+      "--project",
+      "firefox"
+    ],
+    "configFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\playwright.config.ts",
+    "rootDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "studentId": "23120233",
+      "runBy": "Run by: 23120233",
+      "executedAt": "2026-12-11T08:28:18.353Z",
+      "suiteLabel": "FR-10 Order State Machine [firefox]",
+      "sut": "EShop Web (:5173) & Web Admin (:5174)",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:28:18.353Z",
+          "suiteLabel": "FR-10 Order State Machine [firefox]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:28:18.353Z",
+          "suiteLabel": "FR-10 Order State Machine [firefox]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:28:18.353Z",
+          "suiteLabel": "FR-10 Order State Machine [firefox]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:28:18.353Z",
+          "suiteLabel": "FR-10 Order State Machine [firefox]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "snapshotDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "actionTimeout": 10000,
+          "navigationTimeout": 15000,
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "firefox"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\html\\fr10-firefox",
+          "open": "never",
+          "title": "Run by: 23120233 | FR-10 Order State Machine [firefox] | 2026-12-11T08:28:18.353Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\json\\fr10-firefox.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr10-order-state-machine.spec.ts",
+      "file": "fr10-order-state-machine.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-10 Order State Machine [Run by: 23120233]",
+          "file": "fr10-order-state-machine.spec.ts",
+          "line": 31,
+          "column": 6,
+          "specs": [
+            {
+              "title": "FR10-TC01 (TC-FR10-DT-001): Admin transitions order pending -> confirmed via UI button 'Xác nhận'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Admin Transition)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:20.462Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Admin Transition)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-d1eba4a041b5cb53e157",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC02 (TC-FR10-DT-002): Admin transitions order confirmed -> shipping via UI button 'Giao hàng'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Admin Transition)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2106,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:24.538Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Admin Transition)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-362e5e9fdcc17fd9a6e2",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC03 (TC-FR10-DT-003): Admin transitions order shipping -> delivered via UI button 'Hoàn thành'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Admin Transition)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2152,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:26.650Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Admin Transition)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-d5d51083081b3f728182",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC04 (TC-FR10-E2E-001): Full lifecycle pending -> confirmed -> shipping -> delivered syncs to User Profile UI",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-11, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Full Lifecycle E2E)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3270,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:28.807Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-11, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Full Lifecycle E2E)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-96e1e532c84780490ea8",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC05 (TC-FR10-DT-004): Admin cancels pending order via UI button 'Hủy'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Admin Cancel)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:32.081Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Admin Cancel)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-91fd6baa6de5b5a90d10",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC06 (TC-FR10-DT-005): Admin cancels confirmed order via UI button 'Hủy'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Admin Cancel)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2148,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:34.200Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Admin Cancel)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-ee1e7dc2223d46e516ae",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC07 (TC-FR10-DT-006): User cancels own pending order on /profile via 'Hủy đơn' button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-11"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (User Cancel)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2083,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:36.353Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-11"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (User Cancel)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-6c03b73117e47c7b9bd2",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC08 (TC-FR10-DT-007): User cancels own confirmed order on /profile via 'Hủy đơn' button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-11"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (User Cancel)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:38.440Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-11"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (User Cancel)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-e874958010305ad57b93",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC09 (TC-FR10-DT-008): User MUST NOT be allowed to cancel an order in 'shipping' state on /profile",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative / Defect (Shipping Cancel)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4444,
+                      "error": {
+                        "message": "Error: SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\nExpected: hidden\nReceived: visible\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\u001b[22m\n\u001b[2m    9 × locator resolved to <button class=\"bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs\">Hủy đơn</button>\u001b[22m\n\u001b[2m      - unexpected value \"visible\"\u001b[22m\n",
+                        "stack": "Error: SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\nExpected: hidden\nReceived: visible\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\u001b[22m\n\u001b[2m    9 × locator resolved to <button class=\"bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs\">Hủy đơn</button>\u001b[22m\n\u001b[2m      - unexpected value \"visible\"\u001b[22m\n\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:129:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                          "column": 15,
+                          "line": 129
+                        },
+                        "snippet": " \u001b[90m 127 |\u001b[39m               userOrders\u001b[33m.\u001b[39mcancelButton(orderId)\u001b[33m,\u001b[39m\n \u001b[90m 128 |\u001b[39m               \u001b[32m'SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 129 |\u001b[39m             )\u001b[33m.\u001b[39mtoBeHidden({ timeout\u001b[33m:\u001b[39m \u001b[35m2500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 130 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 131 |\u001b[39m           }\n \u001b[90m 132 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                            "column": 15,
+                            "line": 129
+                          },
+                          "message": "Error: SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\nExpected: hidden\nReceived: visible\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#39$/ }) }).getByRole('button', { name: 'Hủy đơn' })\u001b[22m\n\u001b[2m    9 × locator resolved to <button class=\"bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs\">Hủy đơn</button>\u001b[22m\n\u001b[2m      - unexpected value \"visible\"\u001b[22m\n\n\n  127 |               userOrders.cancelButton(orderId),\n  128 |               'SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status'\n> 129 |             ).toBeHidden({ timeout: 2500 });\n      |               ^\n  130 |             break;\n  131 |           }\n  132 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:129:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:40.539Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative / Defect (Shipping Cancel)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-baf9f-n-shipping-state-on-profile-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-baf9f-n-shipping-state-on-profile-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                        "column": 15,
+                        "line": 129
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-3b16f248c4eada0a1912",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC10 (TC-FR10-DT-018): Final state 'canceled' MUST NOT expose outgoing transition button ('Đánh dấu Đã giao') on Admin UI",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-18"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative / Defect (Final State)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5174,
+                      "error": {
+                        "message": "Error: SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\") locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n",
+                        "stack": "Error: SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\") locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:142:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                          "column": 15,
+                          "line": 142
+                        },
+                        "snippet": " \u001b[90m 140 |\u001b[39m               adminOrders\u001b[33m.\u001b[39mactionCell(orderId)\u001b[33m.\u001b[39mlocator(\u001b[32m'button'\u001b[39m)\u001b[33m,\u001b[39m\n \u001b[90m 141 |\u001b[39m               \u001b[32m'SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 142 |\u001b[39m             )\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m2500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 143 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 144 |\u001b[39m           }\n \u001b[90m 145 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                            "column": 15,
+                            "line": 142
+                          },
+                          "message": "Error: SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\") locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#40$/ }) }).locator('td').nth(5).locator('button')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n\n  140 |               adminOrders.actionCell(orderId).locator('button'),\n  141 |               'SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")'\n> 142 |             ).toHaveCount(0, { timeout: 2500 });\n      |               ^\n  143 |             break;\n  144 |           }\n  145 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:142:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:45.854Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-18"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative / Defect (Final State)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-c71f2-ánh-dấu-Đã-giao-on-Admin-UI-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-c71f2-ánh-dấu-Đã-giao-on-Admin-UI-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                        "column": 15,
+                        "line": 142
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-e6d219f13cb4da067d2b",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC11 (TC-FR10-DT-014): Final state 'delivered' exposes zero transition buttons on Admin UI",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative (Final State)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2546,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:52.439Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative (Final State)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-71801d06cbec677b1dfc",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC12 (TC-FR10-DT-015): User Profile hides 'Hủy đơn' button when order is in 'delivered' state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-11"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative (Final State - User)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1997,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:55.499Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-11"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative (Final State - User)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-ff4cd816f8576eba17d8",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC13 (TC-FR10-DT-016): User Profile hides 'Hủy đơn' button when order is already 'canceled'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-10, FR-11"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative (Final State - User)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:57.501Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-10, FR-11"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative (Final State - User)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-9e23f8ec7ef139ba86a0",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC14 (TC-FR10-OWN-01): User B cannot view User A's orders on /profile Order History page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-11"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Security (Ownership Isolation)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1991,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:28:59.424Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-11"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Security (Ownership Isolation)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-368003e1eb4b576e7d35",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            },
+            {
+              "title": "FR10-TC15 (TC-FR18-XSS-01): Shipping address on Admin Orders table must be safely escaped without injecting HTML elements",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:28:18.353Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-18, SEC-04"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Security / Defect (Stored XSS)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4049,
+                      "error": {
+                        "message": "Error: SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n",
+                        "stack": "Error: SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:181:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                          "column": 15,
+                          "line": 181
+                        },
+                        "snippet": " \u001b[90m 179 |\u001b[39m               adminOrders\u001b[33m.\u001b[39maddressCell(orderId)\u001b[33m.\u001b[39mlocator(\u001b[32m'img[data-hw04-xss=\"1\"]'\u001b[39m)\u001b[33m,\u001b[39m\n \u001b[90m 180 |\u001b[39m               \u001b[32m'SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 181 |\u001b[39m             )\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m2500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 182 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 183 |\u001b[39m           }\n \u001b[90m 184 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                            "column": 15,
+                            "line": 181
+                          },
+                          "message": "Error: SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  2500ms\n\nCall log:\n\u001b[2m  - SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]') with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#45$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\u001b[22m\n\u001b[2m    9 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n\n  179 |               adminOrders.addressCell(orderId).locator('img[data-hw04-xss=\"1\"]'),\n  180 |               'SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags'\n> 181 |             ).toHaveCount(0, { timeout: 2500 });\n      |               ^\n  182 |             break;\n  183 |           }\n  184 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts:181:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:29:01.420Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:28:18.353Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-18, SEC-04"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Security / Defect (Stored XSS)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-ac5e7-out-injecting-HTML-elements-firefox\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr10-order-state-machine-F-ac5e7-out-injecting-HTML-elements-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr10-order-state-machine.spec.ts",
+                        "column": 15,
+                        "line": 181
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "4eab54ca0ef3d23d079a-b304de4ffdda76b816c8",
+              "file": "fr10-order-state-machine.spec.ts",
+              "line": 33,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T08:28:19.979Z",
+    "duration": 45959.954999999994,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

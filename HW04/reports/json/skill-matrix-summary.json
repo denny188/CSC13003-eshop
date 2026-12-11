@@ -1,0 +1,94 @@
+{
+  "studentId": "23120233",
+  "runBy": "Run by: 23120233",
+  "generatedAt": "2026-12-11T08:25:02.126Z",
+  "mode": "skill-demo",
+  "runs": [
+    {
+      "id": "fr14-chromium",
+      "label": "FR-14 Category CRUD (Agent Skill Demo) [chromium]",
+      "specs": [
+        "tests/fr14-category-crud.spec.ts"
+      ],
+      "projects": [
+        "chromium"
+      ],
+      "timestamp": "2026-12-11T08:22:08.678Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr14-chromium/index.html",
+      "jsonReport": "reports/json/fr14-chromium.json",
+      "attributionVerified": true,
+      "total": 12,
+      "passed": 10,
+      "failed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 18199
+    },
+    {
+      "id": "fr14-firefox",
+      "label": "FR-14 Category CRUD (Agent Skill Demo) [firefox]",
+      "specs": [
+        "tests/fr14-category-crud.spec.ts"
+      ],
+      "projects": [
+        "firefox"
+      ],
+      "timestamp": "2026-12-11T08:22:28.470Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr14-firefox/index.html",
+      "jsonReport": "reports/json/fr14-firefox.json",
+      "attributionVerified": true,
+      "total": 12,
+      "passed": 10,
+      "failed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 29179
+    },
+    {
+      "id": "fr14-webkit",
+      "label": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+      "specs": [
+        "tests/fr14-category-crud.spec.ts"
+      ],
+      "projects": [
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:22:59.387Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr14-webkit/index.html",
+      "jsonReport": "reports/json/fr14-webkit.json",
+      "attributionVerified": true,
+      "total": 12,
+      "passed": 10,
+      "failed": 2,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 35958
+    },
+    {
+      "id": "fr14-skill-demo",
+      "label": "FR-14 Category CRUD (Agent Skill Demo) [All 3 Browsers]",
+      "specs": [
+        "tests/fr14-category-crud.spec.ts"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:23:37.238Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr14-skill-demo/index.html",
+      "jsonReport": "reports/json/fr14-skill-demo.json",
+      "attributionVerified": true,
+      "total": 36,
+      "passed": 30,
+      "failed": 6,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 83196
+    }
+  ]
+}

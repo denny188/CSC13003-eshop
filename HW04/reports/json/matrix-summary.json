@@ -1,0 +1,222 @@
+{
+  "studentId": "23120233",
+  "runBy": "Run by: 23120233",
+  "generatedAt": "2026-12-11T08:48:44.741Z",
+  "mode": "matrix-9-plus-full",
+  "runs": [
+    {
+      "id": "fr03-chromium",
+      "label": "FR-03 Forgot Password [chromium]",
+      "specs": [
+        "tests/fr03-forgot-password.spec.ts"
+      ],
+      "projects": [
+        "chromium"
+      ],
+      "timestamp": "2026-12-11T08:25:26.160Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr03-chromium/index.html",
+      "jsonReport": "reports/json/fr03-chromium.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 10,
+      "failed": 6,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 31930
+    },
+    {
+      "id": "fr03-firefox",
+      "label": "FR-03 Forgot Password [firefox]",
+      "specs": [
+        "tests/fr03-forgot-password.spec.ts"
+      ],
+      "projects": [
+        "firefox"
+      ],
+      "timestamp": "2026-12-11T08:25:59.813Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr03-firefox/index.html",
+      "jsonReport": "reports/json/fr03-firefox.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 10,
+      "failed": 6,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 57407
+    },
+    {
+      "id": "fr03-webkit",
+      "label": "FR-03 Forgot Password [webkit]",
+      "specs": [
+        "tests/fr03-forgot-password.spec.ts"
+      ],
+      "projects": [
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:26:59.158Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr03-webkit/index.html",
+      "jsonReport": "reports/json/fr03-webkit.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 10,
+      "failed": 6,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 44108
+    },
+    {
+      "id": "fr10-chromium",
+      "label": "FR-10 Order State Machine [chromium]",
+      "specs": [
+        "tests/fr10-order-state-machine.spec.ts"
+      ],
+      "projects": [
+        "chromium"
+      ],
+      "timestamp": "2026-12-11T08:27:45.048Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr10-chromium/index.html",
+      "jsonReport": "reports/json/fr10-chromium.json",
+      "attributionVerified": true,
+      "total": 15,
+      "passed": 12,
+      "failed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 31602
+    },
+    {
+      "id": "fr10-firefox",
+      "label": "FR-10 Order State Machine [firefox]",
+      "specs": [
+        "tests/fr10-order-state-machine.spec.ts"
+      ],
+      "projects": [
+        "firefox"
+      ],
+      "timestamp": "2026-12-11T08:28:18.353Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr10-firefox/index.html",
+      "jsonReport": "reports/json/fr10-firefox.json",
+      "attributionVerified": true,
+      "total": 15,
+      "passed": 12,
+      "failed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 45960
+    },
+    {
+      "id": "fr10-webkit",
+      "label": "FR-10 Order State Machine [webkit]",
+      "specs": [
+        "tests/fr10-order-state-machine.spec.ts"
+      ],
+      "projects": [
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:41:20.793Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr10-webkit/index.html",
+      "jsonReport": "reports/json/fr10-webkit.json",
+      "attributionVerified": true,
+      "total": 15,
+      "passed": 12,
+      "failed": 3,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 53005
+    },
+    {
+      "id": "fr15-chromium",
+      "label": "FR-15 Product CRUD [chromium]",
+      "specs": [
+        "tests/fr15-product-crud.spec.ts"
+      ],
+      "projects": [
+        "chromium"
+      ],
+      "timestamp": "2026-12-11T08:30:19.283Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr15-chromium/index.html",
+      "jsonReport": "reports/json/fr15-chromium.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 9,
+      "failed": 7,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 29116
+    },
+    {
+      "id": "fr15-firefox",
+      "label": "FR-15 Product CRUD [firefox]",
+      "specs": [
+        "tests/fr15-product-crud.spec.ts"
+      ],
+      "projects": [
+        "firefox"
+      ],
+      "timestamp": "2026-12-11T08:30:50.419Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr15-firefox/index.html",
+      "jsonReport": "reports/json/fr15-firefox.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 9,
+      "failed": 7,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 56185
+    },
+    {
+      "id": "fr15-webkit",
+      "label": "FR-15 Product CRUD [webkit]",
+      "specs": [
+        "tests/fr15-product-crud.spec.ts"
+      ],
+      "projects": [
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:31:48.657Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/fr15-webkit/index.html",
+      "jsonReport": "reports/json/fr15-webkit.json",
+      "attributionVerified": true,
+      "total": 16,
+      "passed": 9,
+      "failed": 7,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 43271
+    },
+    {
+      "id": "full-suite",
+      "label": "EShop HW04 Full Suite (FR-03 + FR-10 + FR-15 | 3 Browsers)",
+      "specs": [
+        "tests/fr03-forgot-password.spec.ts",
+        "tests/fr10-order-state-machine.spec.ts",
+        "tests/fr15-product-crud.spec.ts"
+      ],
+      "projects": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "timestamp": "2026-12-11T08:42:15.519Z",
+      "exitCode": 1,
+      "htmlReport": "reports/html/full-suite/index.html",
+      "jsonReport": "reports/json/full-suite.json",
+      "attributionVerified": true,
+      "total": 141,
+      "passed": 93,
+      "failed": 48,
+      "skipped": 0,
+      "flaky": 0,
+      "durationMs": 387237
+    }
+  ]
+}

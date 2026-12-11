@@ -1,0 +1,215 @@
+{
+  "extractedAt": "2026-12-11T08:48:44.821Z",
+  "items": [
+    {
+      "bugId": "BUG-HW04-FR03-01",
+      "tcPrefix": "FR03-TC07",
+      "feature": "FR-03",
+      "specTitle": "FR03-TC07 (TC-FR03-DT-001): Registered email generates 6-digit random OTP per FR-03 and SEC-07",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR03-01.png",
+      "errorSnippet": "Error: SRS FR-03 & SEC-07: OTP must have 6 numeric digits, but SUT generated \"6636\"\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^\\d{6}$/\nReceived string:  \"6636\""
+    },
+    {
+      "bugId": "BUG-HW04-FR03-02",
+      "tcPrefix": "FR03-TC02",
+      "feature": "FR-03",
+      "specTitle": "FR03-TC02 (TC-FR03-DT-004): Step 1 Email input must use type='email' for HTML5 format validation",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR03-02.png",
+      "errorSnippet": "Error: SRS FR-02/FR-22: Email input must use type=\"email\" instead of type=\"text\"\n\nexpect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('form input').first()\nExpected: \"email\""
+    },
+    {
+      "bugId": "BUG-HW04-FR03-03",
+      "tcPrefix": "FR03-TC01",
+      "feature": "FR-03",
+      "specTitle": "FR03-TC01 (TC-FR03-DT-001): Step 1 must display Step Indicator (Bước 1/2) and Back to Login control",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR03-03.png",
+      "errorSnippet": "Error: SRS FR-03/FR-22: Step 1 must render Step Indicator (e.g. \"Bước 1 / 2\")\n\nexpect(locator).toBeVisible() failed\n\nLocator: locator('text=/Bước\\\\s*[12]\\\\s*\\\\/\\\\s*2/i')\nExpected: visible"
+    },
+    {
+      "bugId": "BUG-HW04-FR03-04",
+      "tcPrefix": "FR03-TC08",
+      "feature": "FR-03",
+      "specTitle": "FR03-TC08 (TC-FR03-DT-008): Step 2 must render Confirm New Password field and Step Indicator (Bước 2/2)",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR03-04.png",
+      "errorSnippet": "Error: SRS FR-03: Step 2 must include \"Xác nhận mật khẩu mới\" input field\n\nexpect(locator).toBeVisible() failed\n\nLocator: locator('input[name*=\"confirm\" i], input[placeholder*=\"Xác nhận\" i], input[type=\"password\"]:nth-of-type(2)')\nExpected: visible"
+    },
+    {
+      "bugId": "BUG-HW04-FR03-05",
+      "tcPrefix": "FR03-TC09",
+      "feature": "FR-03",
+      "specTitle": "FR03-TC09 (TC-FR03-BV-002): Reset with valid OTP and SRS-compliant password 'NewPass1!' must succeed and navigate to /login",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR03-05.png",
+      "errorSnippet": "Error: SRS FR-01/FR-03: Valid strong password \"NewPass1!\" must succeed, but got alert \"Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.\"\n\nexpect(received).toContain(expected) // indexOf\n\nExpected substring: \"Đổi mật khẩu thành công\"\nReceived string:    \"Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.\""
+    },
+    {
+      "bugId": "BUG-HW04-FR10-01",
+      "tcPrefix": "FR10-TC09",
+      "feature": "FR-10",
+      "specTitle": "FR10-TC09 (TC-FR10-DT-008): User MUST NOT be allowed to cancel an order in 'shipping' state on /profile",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR10-01.png",
+      "errorSnippet": "Error: SRS FR-10: User MUST NOT be able to cancel an order in \"shipping\" status\n\nexpect(locator).toBeHidden() failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#144$/ }) }).getByRole('button', { name: 'Hủy đơn' })\nExpected: hidden"
+    },
+    {
+      "bugId": "BUG-HW04-FR10-02",
+      "tcPrefix": "FR10-TC10",
+      "feature": "FR-10",
+      "specTitle": "FR10-TC10 (TC-FR10-DT-018): Final state 'canceled' MUST NOT expose outgoing transition button ('Đánh dấu Đã giao') on Admin UI",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR10-02.png",
+      "errorSnippet": "Error: SRS FR-10: Final state \"canceled\" MUST NOT expose any transition button (\"Đánh dấu Đã giao\")\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#145$/ }) }).locator('td').nth(5).locator('button')\nExpected: 0"
+    },
+    {
+      "bugId": "BUG-HW04-FR10-03",
+      "tcPrefix": "FR10-TC15",
+      "feature": "FR-10",
+      "specTitle": "FR10-TC15 (TC-FR18-XSS-01): Shipping address on Admin Orders table must be safely escaped without injecting HTML elements",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR10-03.png",
+      "errorSnippet": "Error: SRS FR-18/SEC-04: Shipping address must be HTML-escaped and NOT render raw <img> tags\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  locator('table tbody tr').filter({ has: locator('td').first().filter({ hasText: /^#150$/ }) }).locator('td').nth(3).locator('img[data-hw04-xss=\"1\"]')\nExpected: 0"
+    },
+    {
+      "bugId": "BUG-HW04-FR15-01",
+      "tcPrefix": "FR15-TC04",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC04 (TC-FR15-BV-005): Reject product name exceeding 255 characters (max + 1 = 256)",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-01.png",
+      "errorSnippet": "Error: SRS FR-15: Invalid product name (len=256, trimmed=\"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\") MUST be rejected\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 5\nReceived: 6"
+    },
+    {
+      "bugId": "BUG-HW04-FR15-02",
+      "tcPrefix": "FR15-TC06",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC06 (TC-FR15-DT-003): Reject whitespace-only product name",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-02.png",
+      "errorSnippet": "Error: SRS FR-15: Invalid product name (len=5, trimmed=\"\") MUST be rejected\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 5\nReceived: 6"
+    },
+    {
+      "bugId": "BUG-HW04-FR15-03",
+      "tcPrefix": "FR15-TC07",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC07 (TC-FR15-DT-005): Empty price must be blocked by required validation per FR-15 and FR-22",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-03.png",
+      "errorSnippet": "Error: SRS FR-15 & FR-22: Price field must have HTML5 required attribute\n\nexpect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByPlaceholder('Giá tiền')\nExpected: \"\""
+    },
+    {
+      "bugId": "BUG-HW04-FR15-04",
+      "tcPrefix": "FR15-TC08",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC08 (TC-FR15-DT-006): Reject product with price equal to 0 (must be > 0)",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-04.png",
+      "errorSnippet": "Error: SRS FR-15: Non-positive price (0) MUST be rejected (price > 0 required)\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 5\nReceived: 6"
+    },
+    {
+      "bugId": "BUG-HW04-FR15-05",
+      "tcPrefix": "FR15-TC13",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC13 (TC-FR15-DT-011): Editing one product must update ONLY that product without altering other rows",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-05.png",
+      "errorSnippet": "Error: SRS FR-15: Editing \"[HW04-TC13] SP Trước Khi Sửa\" overwrote unrelated product \"iPhone 15 Pro Max\" in table UI!\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: \"iPhone 15 Pro Max\"\nReceived array: [\"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\"]"
+    },
+    {
+      "bugId": "BUG-HW04-FR15-06",
+      "tcPrefix": "FR15-TC16",
+      "feature": "FR-15",
+      "specTitle": "FR15-TC16 (TC-FR21-PRICE-01): Non-admin is blocked from Admin UI and table prices must use thousand-separator currency format",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": true,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR15-06.png",
+      "errorSnippet": "Error: SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"30000000 ₫\"\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^\\d{1,3}([,.]\\d{3})+\\s*₫$/\nReceived string:  \"30000000 ₫\""
+    },
+    {
+      "bugId": "BUG-HW04-FR14-01",
+      "tcPrefix": "FR14-TC05",
+      "feature": "FR-14",
+      "specTitle": "FR14-TC05: Empty category name must be rejected per FR-14 and FR-22 (required attribute)",
+      "browsersFailed": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "screenshotCopied": false,
+      "screenshotRelPath": "evidence/failures/BUG-HW04-FR14-01.png",
+      "errorSnippet": "Error: SRS FR-14/FR-22: Category name input must carry HTML5 required attribute\n\nexpect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByPlaceholder('Tên danh mục mới')\nExpected: \"\""
+    }
+  ]
+}

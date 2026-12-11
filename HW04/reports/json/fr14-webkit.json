@@ -1,0 +1,1092 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr14-category-crud.spec.ts",
+      "--project",
+      "webkit"
+    ],
+    "configFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\playwright.config.ts",
+    "rootDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "studentId": "23120233",
+      "runBy": "Run by: 23120233",
+      "executedAt": "2026-12-11T08:22:59.387Z",
+      "suiteLabel": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+      "sut": "EShop Web (:5173) & Web Admin (:5174)",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:22:59.387Z",
+          "suiteLabel": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:22:59.387Z",
+          "suiteLabel": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:22:59.387Z",
+          "suiteLabel": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:22:59.387Z",
+          "suiteLabel": "FR-14 Category CRUD (Agent Skill Demo) [webkit]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "name": "webkit",
+        "testDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "snapshotDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "actionTimeout": 10000,
+          "navigationTimeout": 15000,
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit",
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "webkit"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\html\\fr14-webkit",
+          "open": "never",
+          "title": "Run by: 23120233 | FR-14 Category CRUD (Agent Skill Demo) [webkit] | 2026-12-11T08:22:59.387Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\json\\fr14-webkit.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr14-category-crud.spec.ts",
+      "file": "fr14-category-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-14 Category Management CRUD — Agent Skill Reuse [Run by: 23120233]",
+          "file": "fr14-category-crud.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "FR14-TC01: Admin Categories tab lists seeded categories (Điện thoại, Laptop, Phụ kiện)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1196,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:01.714Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-4288eb7d020cd3893e9b",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC02: Admin creates a valid new category and verifies persistence after reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1838,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:02.981Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-07b00be7a0011278dfa5",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC03: Admin creates a category with 1-character name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3804,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:04.823Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-2c8ad66ea6f5eba8d649",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC04: Admin creates a category containing Vietnamese diacritics and symbols (& / -)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:08.632Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-67aea5da583bb9267892",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC05: Empty category name must be rejected per FR-14 and FR-22 (required attribute)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14, FR-22"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4597,
+                      "error": {
+                        "message": "Error: SRS FR-14/FR-22: Category name input must carry HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Tên danh mục mới')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-14/FR-22: Category name input must carry HTML5 required attribute getByPlaceholder('Tên danh mục mới') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Tên danh mục mới')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"text\" placeholder=\"Tên danh mục mới\" class=\"border p-2 rounded flex-1\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
+                        "stack": "Error: SRS FR-14/FR-22: Category name input must carry HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Tên danh mục mới')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-14/FR-22: Category name input must carry HTML5 required attribute getByPlaceholder('Tên danh mục mới') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Tên danh mục mới')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"text\" placeholder=\"Tên danh mục mới\" class=\"border p-2 rounded flex-1\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts:83:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                          "column": 15,
+                          "line": 83
+                        },
+                        "snippet": " \u001b[90m 81 |\u001b[39m               adminCategories\u001b[33m.\u001b[39mnameInput\u001b[33m,\u001b[39m\n \u001b[90m 82 |\u001b[39m               \u001b[32m'SRS FR-14/FR-22: Category name input must carry HTML5 required attribute'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 83 |\u001b[39m             )\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'required'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m1500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 84 |\u001b[39m             \u001b[36mconst\u001b[39m afterIds \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m getCategoryIds(request)\u001b[33m;\u001b[39m\n \u001b[90m 85 |\u001b[39m             expect(afterIds\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m 86 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                            "column": 15,
+                            "line": 83
+                          },
+                          "message": "Error: SRS FR-14/FR-22: Category name input must carry HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Tên danh mục mới')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-14/FR-22: Category name input must carry HTML5 required attribute getByPlaceholder('Tên danh mục mới') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Tên danh mục mới')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"text\" placeholder=\"Tên danh mục mới\" class=\"border p-2 rounded flex-1\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  81 |               adminCategories.nameInput,\n  82 |               'SRS FR-14/FR-22: Category name input must carry HTML5 required attribute'\n> 83 |             ).toHaveAttribute('required', '', { timeout: 1500 });\n     |               ^\n  84 |             const afterIds = await getCategoryIds(request);\n  85 |             expect(afterIds.length).toBe(baselineIds.size);\n  86 |             break;\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts:83:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:12.458Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14, FR-22"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr14-category-crud-FR-14-C-4c30c-d-FR-22-required-attribute--webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr14-category-crud-FR-14-C-4c30c-d-FR-22-required-attribute--webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                        "column": 15,
+                        "line": 83
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-476692235a80d05939fc",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC06: Whitespace-only category name must be rejected per FR-14",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1267,
+                      "error": {
+                        "message": "Error: SRS FR-14: Whitespace-only category name MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m4\u001b[39m",
+                        "stack": "Error: SRS FR-14: Whitespace-only category name MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m4\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts:105:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                          "column": 15,
+                          "line": 105
+                        },
+                        "snippet": " \u001b[90m 103 |\u001b[39m               afterIds\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\n \u001b[90m 104 |\u001b[39m               \u001b[32m'SRS FR-14: Whitespace-only category name MUST be rejected'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 105 |\u001b[39m             )\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 106 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 107 |\u001b[39m           }\n \u001b[90m 108 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                            "column": 15,
+                            "line": 105
+                          },
+                          "message": "Error: SRS FR-14: Whitespace-only category name MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m4\u001b[39m\n\n  103 |               afterIds.length,\n  104 |               'SRS FR-14: Whitespace-only category name MUST be rejected'\n> 105 |             ).toBe(baselineIds.size);\n      |               ^\n  106 |             break;\n  107 |           }\n  108 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts:105:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:17.519Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr14-category-crud-FR-14-C-334d9--must-be-rejected-per-FR-14-webkit\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr14-category-crud-FR-14-C-334d9--must-be-rejected-per-FR-14-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr14-category-crud.spec.ts",
+                        "column": 15,
+                        "line": 105
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-1e7d82225978b4614919",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC07: Admin creates a 100-character category name safely without UI break",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1949,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:19.310Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-0d31fcef334d075f101c",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC08: Category name with <script> / <img> payload is rendered as escaped text without DOM injection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "SEC-04"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:21.340Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "SEC-04"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-5434db9a9c865eb4b881",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC09: Category name containing SQL injection string is inserted literally via parameterized query",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "SEC-05"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3808,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:22.512Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "SEC-05"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-4ef515bf46ba36d6131a",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC10: Admin deletes newly created category and confirms removal persists after reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3818,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:26.325Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-0cfffac55591e458a996",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC11: Category input field clears automatically after successful creation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-14"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3529,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:30.146Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-14"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-203c665092fd5ff931da",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            },
+            {
+              "title": "FR14-TC12: Unauthenticated visitor sees Admin Login gate instead of Category CRUD table",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:22:59.387Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-12"
+                    },
+                    {
+                      "type": "generated-by-skill",
+                      "description": "hw04-web-automation-generator"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3339,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:23:33.679Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:22:59.387Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-12"
+                        },
+                        {
+                          "type": "generated-by-skill",
+                          "description": "hw04-web-automation-generator"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f8efae7125d4baf5814d-7227e655f8356857bc44",
+              "file": "fr14-category-crud.spec.ts",
+              "line": 27,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T08:23:01.108Z",
+    "duration": 35957.835,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

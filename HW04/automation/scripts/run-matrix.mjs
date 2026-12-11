@@ -16,6 +16,10 @@ fs.mkdirSync(REPORTS_JSON_DIR, { recursive: true });
 
 const skillOnly = process.argv.includes('--skill-only');
 const fullOnly = process.argv.includes('--full-only');
+const onlyIdx = process.argv.indexOf('--only');
+const onlyIds = onlyIdx !== -1 && process.argv[onlyIdx + 1]
+  ? new Set(process.argv[onlyIdx + 1].split(',').map((s) => s.trim()))
+  : null;
 
 const BROWSERS = ['chromium', 'firefox', 'webkit'];
 const MAIN_FEATURES = [
@@ -175,11 +179,21 @@ if (skillOnly) {
   });
 }
 
-const results = jobs.map(runPlaywrightJob);
+const jobsToRun = onlyIds ? jobs.filter((j) => onlyIds.has(j.id)) : jobs;
+const freshResults = jobsToRun.map(runPlaywrightJob);
 const manifestFile = path.join(
   REPORTS_JSON_DIR,
   skillOnly ? 'skill-matrix-summary.json' : 'matrix-summary.json'
 );
+let mergedResults = freshResults;
+if (onlyIds && fs.existsSync(manifestFile)) {
+  const prev = JSON.parse(fs.readFileSync(manifestFile, 'utf8')).runs || [];
+  const byId = new Map(prev.map((r) => [r.id, r]));
+  for (const r of freshResults) {
+    byId.set(r.id, r);
+  }
+  mergedResults = jobs.map((j) => byId.get(j.id)).filter(Boolean);
+}
 fs.writeFileSync(
   manifestFile,
   JSON.stringify(
@@ -188,7 +202,7 @@ fs.writeFileSync(
       runBy: `Run by: ${STUDENT_ID}`,
       generatedAt: new Date().toISOString(),
       mode: skillOnly ? 'skill-demo' : fullOnly ? 'full-only' : 'matrix-9-plus-full',
-      runs: results,
+      runs: mergedResults,
     },
     null,
     2
@@ -198,7 +212,7 @@ fs.writeFileSync(
 
 console.log('\n=== EXECUTION MATRIX SUMMARY ===');
 console.table(
-  results.map((r) => ({
+  mergedResults.map((r) => ({
     Run: r.id,
     Total: r.total,
     Passed: r.passed,

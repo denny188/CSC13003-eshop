@@ -1,0 +1,1539 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr15-product-crud.spec.ts",
+      "--project",
+      "chromium"
+    ],
+    "configFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\playwright.config.ts",
+    "rootDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "studentId": "23120233",
+      "runBy": "Run by: 23120233",
+      "executedAt": "2026-12-11T08:30:19.283Z",
+      "suiteLabel": "FR-15 Product CRUD [chromium]",
+      "sut": "EShop Web (:5173) & Web Admin (:5174)",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:30:19.283Z",
+          "suiteLabel": "FR-15 Product CRUD [chromium]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:30:19.283Z",
+          "suiteLabel": "FR-15 Product CRUD [chromium]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:30:19.283Z",
+          "suiteLabel": "FR-15 Product CRUD [chromium]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/MSI GF63/.gemini/antigravity/worktrees/CSC13003-eshop/lam_bai_tap/HW04/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "studentId": "23120233",
+          "runBy": "Run by: 23120233",
+          "executedAt": "2026-12-11T08:30:19.283Z",
+          "suiteLabel": "FR-15 Product CRUD [chromium]",
+          "sut": "EShop Web (:5173) & Web Admin (:5174)",
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "snapshotDir": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "headless": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "actionTimeout": 10000,
+          "navigationTimeout": 15000,
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\html\\fr15-chromium",
+          "open": "never",
+          "title": "Run by: 23120233 | FR-15 Product CRUD [chromium] | 2026-12-11T08:30:19.283Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\reports\\json\\fr15-chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr15-product-crud.spec.ts",
+      "file": "fr15-product-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-15 Product Management CRUD [Run by: 23120233]",
+          "file": "fr15-product-crud.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "FR15-TC01 (TC-FR15-DT-001): Create valid product with all fields and verify reload persistence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Create)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1775,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:21.708Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Create)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-78a94e47c92135c387ef",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC02 (TC-FR15-BV-001): Create product with 1-character name (min boundary)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary (Name min=1)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1661,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:23.587Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary (Name min=1)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-2909eac9ad70d2948259",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC03 (TC-FR15-BV-004): Create product with 255-character name (max boundary)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary (Name max=255)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:25.253Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary (Name max=255)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-ef18383d553c4449e245",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC04 (TC-FR15-BV-005): Reject product name exceeding 255 characters (max + 1 = 256)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary / Defect (Name 256)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1031,
+                      "error": {
+                        "message": "Error: SRS FR-15: Invalid product name (len=256, trimmed=\"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m",
+                        "stack": "Error: SRS FR-15: Invalid product name (len=256, trimmed=\"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:150:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 150
+                        },
+                        "snippet": " \u001b[90m 148 |\u001b[39m               afterIds\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\n \u001b[90m 149 |\u001b[39m               \u001b[32m`SRS FR-15: Invalid product name (len=${tc.name.length}, trimmed=\"${tc.name.trim()}\") MUST be rejected`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m             )\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 152 |\u001b[39m           }\n \u001b[90m 153 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 150
+                          },
+                          "message": "Error: SRS FR-15: Invalid product name (len=256, trimmed=\"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n\n  148 |               afterIds.length,\n  149 |               `SRS FR-15: Invalid product name (len=${tc.name.length}, trimmed=\"${tc.name.trim()}\") MUST be rejected`\n> 150 |             ).toBe(baselineIds.size);\n      |               ^\n  151 |             break;\n  152 |           }\n  153 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:150:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:26.920Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary / Defect (Name 256)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-f59d5-g-255-characters-max-1-256--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-f59d5-g-255-characters-max-1-256--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 150
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-62c37adf6cdb66cbb4a2",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC05 (TC-FR15-DT-002): Empty product name is blocked by HTML5 required attribute",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15, FR-22"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative (Empty Name)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1085,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:28.534Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15, FR-22"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative (Empty Name)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-58e5831e7fa690ad108c",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC06 (TC-FR15-DT-003): Reject whitespace-only product name",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative / Defect (Spaces Name)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1021,
+                      "error": {
+                        "message": "Error: SRS FR-15: Invalid product name (len=5, trimmed=\"\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m",
+                        "stack": "Error: SRS FR-15: Invalid product name (len=5, trimmed=\"\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:150:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 150
+                        },
+                        "snippet": " \u001b[90m 148 |\u001b[39m               afterIds\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\n \u001b[90m 149 |\u001b[39m               \u001b[32m`SRS FR-15: Invalid product name (len=${tc.name.length}, trimmed=\"${tc.name.trim()}\") MUST be rejected`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 150 |\u001b[39m             )\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 151 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 152 |\u001b[39m           }\n \u001b[90m 153 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 150
+                          },
+                          "message": "Error: SRS FR-15: Invalid product name (len=5, trimmed=\"\") MUST be rejected\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n\n  148 |               afterIds.length,\n  149 |               `SRS FR-15: Invalid product name (len=${tc.name.length}, trimmed=\"${tc.name.trim()}\") MUST be rejected`\n> 150 |             ).toBe(baselineIds.size);\n      |               ^\n  151 |             break;\n  152 |           }\n  153 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:150:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:29.733Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative / Defect (Spaces Name)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-0176a-hitespace-only-product-name-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-0176a-hitespace-only-product-name-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 150
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-0ff80bdbbcb6c4749537",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC07 (TC-FR15-DT-005): Empty price must be blocked by required validation per FR-15 and FR-22",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15, FR-22"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Negative / Defect (Empty Price)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2593,
+                      "error": {
+                        "message": "Error: SRS FR-15 & FR-22: Price field must have HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Giá tiền')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-15 & FR-22: Price field must have HTML5 required attribute getByPlaceholder('Giá tiền') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Giá tiền')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"number\" placeholder=\"Giá tiền\" class=\"border p-2 rounded\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
+                        "stack": "Error: SRS FR-15 & FR-22: Price field must have HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Giá tiền')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-15 & FR-22: Price field must have HTML5 required attribute getByPlaceholder('Giá tiền') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Giá tiền')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"number\" placeholder=\"Giá tiền\" class=\"border p-2 rounded\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:121:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 121
+                        },
+                        "snippet": " \u001b[90m 119 |\u001b[39m               adminProducts\u001b[33m.\u001b[39mpriceInput\u001b[33m,\u001b[39m\n \u001b[90m 120 |\u001b[39m               \u001b[32m'SRS FR-15 & FR-22: Price field must have HTML5 required attribute'\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 121 |\u001b[39m             )\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'required'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m''\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m1500\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 122 |\u001b[39m             \u001b[36mconst\u001b[39m afterIds \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m getProductIds(request)\u001b[33m;\u001b[39m\n \u001b[90m 123 |\u001b[39m             expect(afterIds\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m 124 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 121
+                          },
+                          "message": "Error: SRS FR-15 & FR-22: Price field must have HTML5 required attribute\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByPlaceholder('Giá tiền')\nExpected: \u001b[32m\"\"\u001b[39m\nReceived: serializes to the same string\nTimeout:  1500ms\n\nCall log:\n\u001b[2m  - SRS FR-15 & FR-22: Price field must have HTML5 required attribute getByPlaceholder('Giá tiền') with timeout 1500ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('Giá tiền')\u001b[22m\n\u001b[2m    16 × locator resolved to <input value=\"\" type=\"number\" placeholder=\"Giá tiền\" class=\"border p-2 rounded\"/>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  119 |               adminProducts.priceInput,\n  120 |               'SRS FR-15 & FR-22: Price field must have HTML5 required attribute'\n> 121 |             ).toHaveAttribute('required', '', { timeout: 1500 });\n      |               ^\n  122 |             const afterIds = await getProductIds(request);\n  123 |             expect(afterIds.length).toBe(baselineIds.size);\n  124 |             break;\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:121:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:31.295Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15, FR-22"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Negative / Defect (Empty Price)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-83665-idation-per-FR-15-and-FR-22-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-83665-idation-per-FR-15-and-FR-22-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 121
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-6a7b73ad51a685503beb",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC08 (TC-FR15-DT-006): Reject product with price equal to 0 (must be > 0)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary / Defect (Price=0)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1115,
+                      "error": {
+                        "message": "Error: SRS FR-15: Non-positive price (0) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m",
+                        "stack": "Error: SRS FR-15: Non-positive price (0) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:177:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 177
+                        },
+                        "snippet": " \u001b[90m 175 |\u001b[39m               afterIds\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\n \u001b[90m 176 |\u001b[39m               \u001b[32m`SRS FR-15: Non-positive price (${tc.price}) MUST be rejected (price > 0 required)`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m             )\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 179 |\u001b[39m           }\n \u001b[90m 180 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 177
+                          },
+                          "message": "Error: SRS FR-15: Non-positive price (0) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n\n  175 |               afterIds.length,\n  176 |               `SRS FR-15: Non-positive price (${tc.price}) MUST be rejected (price > 0 required)`\n> 177 |             ).toBe(baselineIds.size);\n      |               ^\n  178 |             break;\n  179 |           }\n  180 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:177:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:34.536Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary / Defect (Price=0)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-390fe-price-equal-to-0-must-be-0--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-390fe-price-equal-to-0-must-be-0--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 177
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-b4c5789d4778af2911fa",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC09 (TC-FR15-BV-008): Reject product with negative price (-1000)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary / Defect (Negative Price)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1111,
+                      "error": {
+                        "message": "Error: SRS FR-15: Non-positive price (-1000) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m",
+                        "stack": "Error: SRS FR-15: Non-positive price (-1000) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:177:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 177
+                        },
+                        "snippet": " \u001b[90m 175 |\u001b[39m               afterIds\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m\n \u001b[90m 176 |\u001b[39m               \u001b[32m`SRS FR-15: Non-positive price (${tc.price}) MUST be rejected (price > 0 required)`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m             )\u001b[33m.\u001b[39mtoBe(baselineIds\u001b[33m.\u001b[39msize)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 179 |\u001b[39m           }\n \u001b[90m 180 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 177
+                          },
+                          "message": "Error: SRS FR-15: Non-positive price (-1000) MUST be rejected (price > 0 required)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5\u001b[39m\nReceived: \u001b[31m6\u001b[39m\n\n  175 |               afterIds.length,\n  176 |               `SRS FR-15: Non-positive price (${tc.price}) MUST be rejected (price > 0 required)`\n> 177 |             ).toBe(baselineIds.size);\n      |               ^\n  178 |             break;\n  179 |           }\n  180 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:177:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:36.325Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary / Defect (Negative Price)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-a8e6a--with-negative-price--1000--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-a8e6a--with-negative-price--1000--chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 177
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-7122f31e9683ba52250e",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC10 (TC-FR15-BV-006): Create product with smallest positive integer price (1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary (Price=1)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:38.077Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary (Price=1)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-1af844a1217395d6dc3f",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC11 (TC-FR15-BV-009): Create product with large valid price (999999999)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Boundary (Large Price)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:39.974Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Boundary (Large Price)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-7a5cf40fedb633c275a0",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC12 (TC-FR15-DT-009): Create product under Laptop category (id=2) and verify category binding",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Category Binding)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1727,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:41.686Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Category Binding)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-d29799cb2b48d34aa4aa",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC13 (TC-FR15-DT-011): Editing one product must update ONLY that product without altering other rows",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Critical Defect (Edit Isolation)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1167,
+                      "error": {
+                        "message": "Error: SRS FR-15: Editing \"[HW04-TC13] SP Trước Khi Sửa\" overwrote unrelated product \"iPhone 15 Pro Max\" in table UI!\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"iPhone 15 Pro Max\"\u001b[39m\nReceived array: \u001b[31m[\"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\"]\u001b[39m",
+                        "stack": "Error: SRS FR-15: Editing \"[HW04-TC13] SP Trước Khi Sửa\" overwrote unrelated product \"iPhone 15 Pro Max\" in table UI!\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"iPhone 15 Pro Max\"\u001b[39m\nReceived array: \u001b[31m[\"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\"]\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:209:17",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 17,
+                          "line": 209
+                        },
+                        "snippet": " \u001b[90m 207 |\u001b[39m                 afterNames\u001b[33m,\u001b[39m\n \u001b[90m 208 |\u001b[39m                 \u001b[32m`SRS FR-15: Editing \"${tc.name}\" overwrote unrelated product \"${original}\" in table UI!`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 209 |\u001b[39m               )\u001b[33m.\u001b[39mtoContain(original)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 210 |\u001b[39m             }\n \u001b[90m 211 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 212 |\u001b[39m           }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 17,
+                            "line": 209
+                          },
+                          "message": "Error: SRS FR-15: Editing \"[HW04-TC13] SP Trước Khi Sửa\" overwrote unrelated product \"iPhone 15 Pro Max\" in table UI!\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m\"iPhone 15 Pro Max\"\u001b[39m\nReceived array: \u001b[31m[\"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\", \"[HW04-TC13] SP Sau Khi Sửa\"]\u001b[39m\n\n  207 |                 afterNames,\n  208 |                 `SRS FR-15: Editing \"${tc.name}\" overwrote unrelated product \"${original}\" in table UI!`\n> 209 |               ).toContain(original);\n      |                 ^\n  210 |             }\n  211 |             break;\n  212 |           }\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:209:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:43.418Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Critical Defect (Edit Isolation)"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-b9edf-without-altering-other-rows-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-b9edf-without-altering-other-rows-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 17,
+                        "line": 209
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-5d1817eb2f08ad9ee037",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC14 (TC-FR15-UI-CANCEL): Clicking 'Hủy sửa' resets edit form back to 'Thêm sản phẩm mới' without mutating data",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Cancel Edit)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1216,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:45.172Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Cancel Edit)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-3066860b619bba63b095",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC15 (TC-FR15-DT-012): Deleting a product removes it from UI table and persists after page reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-15"
+                    },
+                    {
+                      "type": "category",
+                      "description": "Positive (Delete)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1692,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:46.492Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-15"
+                        },
+                        {
+                          "type": "category",
+                          "description": "Positive (Delete)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-27ebf4422cbac9058f40",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            },
+            {
+              "title": "FR15-TC16 (TC-FR21-PRICE-01): Non-admin is blocked from Admin UI and table prices must use thousand-separator currency format",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "run-by",
+                      "description": "Run by: 23120233"
+                    },
+                    {
+                      "type": "timestamp",
+                      "description": "2026-12-11T08:30:19.283Z"
+                    },
+                    {
+                      "type": "srs",
+                      "description": "FR-12, FR-15, FR-21"
+                    },
+                    {
+                      "type": "category",
+                      "description": "UI Standard + Guard"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1994,
+                      "error": {
+                        "message": "Error: SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"30000000 ₫\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^\\d{1,3}([,.]\\d{3})+\\s*₫$/\u001b[39m\nReceived string:  \u001b[31m\"30000000 ₫\"\u001b[39m",
+                        "stack": "Error: SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"30000000 ₫\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^\\d{1,3}([,.]\\d{3})+\\s*₫$/\u001b[39m\nReceived string:  \u001b[31m\"30000000 ₫\"\u001b[39m\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:277:15",
+                        "location": {
+                          "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                          "column": 15,
+                          "line": 277
+                        },
+                        "snippet": " \u001b[90m 275 |\u001b[39m               rows[\u001b[35m0\u001b[39m]\u001b[33m.\u001b[39mpriceText\u001b[33m,\u001b[39m\n \u001b[90m 276 |\u001b[39m               \u001b[32m`SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"${rows[0].priceText}\"`\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 277 |\u001b[39m             )\u001b[33m.\u001b[39mtoMatch(\u001b[35m/^\\d{1,3}([,.]\\d{3})+\\s*₫$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 278 |\u001b[39m             \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 279 |\u001b[39m           }\n \u001b[90m 280 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                            "column": 15,
+                            "line": 277
+                          },
+                          "message": "Error: SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"30000000 ₫\"\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/^\\d{1,3}([,.]\\d{3})+\\s*₫$/\u001b[39m\nReceived string:  \u001b[31m\"30000000 ₫\"\u001b[39m\n\n  275 |               rows[0].priceText,\n  276 |               `SRS FR-21: Product price must use thousand separators with '₫' (e.g. 30,000,000 ₫), got \"${rows[0].priceText}\"`\n> 277 |             ).toMatch(/^\\d{1,3}([,.]\\d{3})+\\s*₫$/);\n      |               ^\n  278 |             break;\n  279 |           }\n  280 |\n    at C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts:277:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T08:30:48.189Z",
+                      "annotations": [
+                        {
+                          "type": "run-by",
+                          "description": "Run by: 23120233"
+                        },
+                        {
+                          "type": "timestamp",
+                          "description": "2026-12-11T08:30:19.283Z"
+                        },
+                        {
+                          "type": "srs",
+                          "description": "FR-12, FR-15, FR-21"
+                        },
+                        {
+                          "type": "category",
+                          "description": "UI Standard + Guard"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-6695b-d-separator-currency-format-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\test-results\\fr15-product-crud-FR-15-Pr-6695b-d-separator-currency-format-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\MSI GF63\\.gemini\\antigravity\\worktrees\\CSC13003-eshop\\lam_bai_tap\\HW04\\automation\\tests\\fr15-product-crud.spec.ts",
+                        "column": 15,
+                        "line": 277
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d5ab8204070d34bb2afe-9a0b6c02f031751133cf",
+              "file": "fr15-product-crud.spec.ts",
+              "line": 31,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T08:30:21.169Z",
+    "duration": 29115.589,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}
