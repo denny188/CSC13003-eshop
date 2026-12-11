@@ -66,12 +66,17 @@ export class AdminProductsPage extends AdminBasePage {
   }
 
   async submitEditExpectDialog(): Promise<string> {
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const dialogMessagePromise = new Promise<string>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timed out waiting for edit product dialog')), 8000);
+      this.page.once('dialog', async (dialog) => {
+        clearTimeout(timer);
+        const msg = dialog.message();
+        await dialog.accept();
+        resolve(msg);
+      });
+    });
     await this.saveButton.click();
-    const dialog = await dialogPromise;
-    const message = dialog.message();
-    await dialog.accept();
-    return message;
+    return dialogMessagePromise;
   }
 
   rowByExactName(name: string): Locator {

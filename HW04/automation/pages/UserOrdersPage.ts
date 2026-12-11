@@ -38,11 +38,16 @@ export class UserOrdersPage {
   async clickCancelExpectDialog(orderId: number): Promise<string> {
     const btn = this.cancelButton(orderId);
     await expect(btn).toBeVisible();
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const dialogMessagePromise = new Promise<string>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timed out waiting for cancel order dialog')), 8000);
+      this.page.once('dialog', async (dialog) => {
+        clearTimeout(timer);
+        const msg = dialog.message();
+        await dialog.accept();
+        resolve(msg);
+      });
+    });
     await btn.click();
-    const dialog = await dialogPromise;
-    const msg = dialog.message();
-    await dialog.accept();
-    return msg;
+    return dialogMessagePromise;
   }
 }

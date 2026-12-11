@@ -1,6 +1,10 @@
 import path from 'path';
 import { defineConfig, devices } from '@playwright/test';
-import { RUN_LABEL, RUN_TIMESTAMP, STUDENT_ID } from './utils/attribution';
+
+const STUDENT_ID = process.env.HW04_STUDENT_ID || '23120233';
+const RUN_TIMESTAMP = process.env.HW04_RUN_TIMESTAMP || new Date().toISOString();
+process.env.HW04_RUN_TIMESTAMP = RUN_TIMESTAMP;
+const RUN_LABEL = process.env.HW04_RUN_LABEL || 'EShop HW04 Multi-Browser Suite';
 
 const reportDir =
   process.env.HW04_REPORT_DIR ||

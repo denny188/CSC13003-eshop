@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
-import { RUN_ATTRIBUTION, RUN_TIMESTAMP, STUDENT_ID } from '../utils/attribution';
+import { RUN_BY_LABEL, RUN_TIMESTAMP } from '../utils/attribution';
 import { loadJsonDataset } from '../utils/dataLoader';
 import {
   ADMIN_CREDENTIALS,
@@ -26,11 +26,11 @@ interface Fr03TestCase {
 
 const dataset = loadJsonDataset<Fr03TestCase>('fr03-forgot-password.json');
 
-test.describe(`FR-03 Forgot Password & Reset [${RUN_ATTRIBUTION}]`, () => {
+test.describe(`FR-03 Forgot Password & Reset [${RUN_BY_LABEL}]`, () => {
   for (const tc of dataset) {
     test(`${tc.id} (${tc.hw02Ref}): ${tc.title}`, async ({ page, request }, testInfo) => {
       testInfo.annotations.push(
-        { type: 'run-by', description: `Run by: ${STUDENT_ID}` },
+        { type: 'run-by', description: RUN_BY_LABEL },
         { type: 'timestamp', description: RUN_TIMESTAMP },
         { type: 'srs', description: tc.srsRef },
         { type: 'category', description: tc.category }

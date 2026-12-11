@@ -36,12 +36,17 @@ export class AdminBasePage {
     await this.page.reload({ waitUntil: 'networkidle' });
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const dialogMessagePromise = new Promise<string>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timed out waiting for admin login dialog')), 8000);
+      this.page.once('dialog', async (dialog) => {
+        clearTimeout(timer);
+        const msg = dialog.message();
+        await dialog.accept();
+        resolve(msg);
+      });
+    });
     await this.loginButton.click();
-    const dialog = await dialogPromise;
-    const message = dialog.message();
-    await dialog.accept();
-    return message;
+    return dialogMessagePromise;
   }
 
   async openSidebarTab(label: string): Promise<void> {

@@ -52,23 +52,33 @@ export class ForgotPasswordPage {
 
   async requestOtpExpectDialog(email: string): Promise<string> {
     await this.step1EmailInput.fill(email);
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const dialogMessagePromise = new Promise<string>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timed out waiting for Step 1 alert dialog')), 8000);
+      this.page.once('dialog', async (dialog) => {
+        clearTimeout(timer);
+        const msg = dialog.message();
+        await dialog.accept();
+        resolve(msg);
+      });
+    });
     await this.requestOtpButton.click();
-    const dialog = await dialogPromise;
-    const message = dialog.message();
-    await dialog.accept();
-    return message;
+    return dialogMessagePromise;
   }
 
   async submitResetExpectDialog(otp: string, newPassword: string): Promise<string> {
     await this.step2OtpInput.fill(otp);
     await this.step2NewPasswordInput.fill(newPassword);
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const dialogMessagePromise = new Promise<string>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timed out waiting for Step 2 alert dialog')), 8000);
+      this.page.once('dialog', async (dialog) => {
+        clearTimeout(timer);
+        const msg = dialog.message();
+        await dialog.accept();
+        resolve(msg);
+      });
+    });
     await this.resetSubmitButton.click();
-    const dialog = await dialogPromise;
-    const message = dialog.message();
-    await dialog.accept();
-    return message;
+    return dialogMessagePromise;
   }
 
   async loginOnWeb(email: string, password: string): Promise<void> {
