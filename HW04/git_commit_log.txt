@@ -2,7 +2,7 @@ HW04 – Automation Testing (23120233) — Git Commit Log
 Repository : https://github.com/denny188/CSC13003-eshop
 Branch     : hw04-23120233
 Base Commit: 85af3ba
-Generated  : 2026-12-11T09:08:34.471Z
+Generated  : 2026-12-11T09:08:41.689Z
 Commits modifying test scripts (*.spec.ts): 12 (minimum required by §12: 8)
 
 --- Summary of *.spec.ts Commits ---
@@ -20,6 +20,25 @@ Commits modifying test scripts (*.spec.ts): 12 (minimum required by §12: 8)
 12. 5a9af0f test(fr03): add initial AI-generated automation draft for FR-03
 
 --- Full Detailed Commit History ---
+================================================================================
+Commit: 6f767f00150bdee889280667ad6e129598f809c6
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 16:08:34 +0700
+Title:  docs(hw04): finalize Main Report, AI Audit, AI Critique (265w), README, PDFs and git_commit_log.txt
+
+ HW04/AI_Critique.md               |   11 +
+ HW04/AI_Critique.pdf              |  Bin 0 -> 73946 bytes
+ HW04/HW04_Main_Report.md          |  174 +
+ HW04/HW04_Main_Report.pdf         |  Bin 0 -> 1183297 bytes
+ HW04/README.md                    |   59 +
+ HW04/README.pdf                   |  Bin 0 -> 237745 bytes
+ HW04/agent-skill/design.pdf       |  Bin 0 -> 139089 bytes
+ HW04/ai-audit/AI_Audit_Report.md  |   53 +
+ HW04/ai-audit/AI_Audit_Report.pdf |  Bin 0 -> 329093 bytes
+ HW04/bugs/BUG_SUMMARY.pdf         | 8293 ++++++++++++++++++++++++-------------
+ HW04/git_commit_log.txt           |  468 +++
+ 11 files changed, 6246 insertions(+), 2812 deletions(-)
+
 ================================================================================
 Commit: b510404907599501e7d8a1cc8fbbe20a9c9dc046
 Author: denny188 <gaolua217@gmail.com>
