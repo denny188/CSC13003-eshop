@@ -49,6 +49,25 @@ function summarizeJsonReport(jsonPath) {
   };
 }
 
+function stampHtmlReportAttribution(indexPath, { studentId, label, timestamp, projects, summary }) {
+  if (!fs.existsSync(indexPath)) return false;
+  let html = fs.readFileSync(indexPath, 'utf8');
+  const titleText = `Run by: ${studentId} | ${label} | ${timestamp}`;
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${titleText}</title>`);
+
+  const bannerHtml = `
+<div id="hw04-run-attribution" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#f8fafc;padding:10px 18px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #2563eb;">
+  <div><strong style="color:#60a5fa;">Run by: ${studentId}</strong> &nbsp;|&nbsp; <span>${label}</span></div>
+  <div style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#cbd5e1;">Timestamp (ISO): <strong>${timestamp}</strong> &nbsp;|&nbsp; Browsers: ${projects.join(', ')} &nbsp;|&nbsp; Total: ${summary.total} (Pass: ${summary.passed}, Fail: ${summary.failed})</div>
+</div>`;
+
+  if (!html.includes('id="hw04-run-attribution"')) {
+    html = html.replace(/<body([^>]*)>/i, `<body$1>${bannerHtml}`);
+  }
+  fs.writeFileSync(indexPath, html, 'utf8');
+  return html.includes(`Run by: ${studentId}`) && html.includes(timestamp);
+}
+
 function runPlaywrightJob({ id, label, specs, projects }) {
   const timestamp = new Date().toISOString();
   const reportDir = path.join(REPORTS_HTML_DIR, id);
@@ -70,6 +89,8 @@ function runPlaywrightJob({ id, label, specs, projects }) {
 
   const env = {
     ...process.env,
+    NO_PROXY: process.env.NO_PROXY || 'localhost,127.0.0.1,::1',
+    no_proxy: process.env.no_proxy || 'localhost,127.0.0.1,::1',
     HW04_STUDENT_ID: STUDENT_ID,
     HW04_RUN_TIMESTAMP: timestamp,
     HW04_RUN_LABEL: label,
@@ -88,9 +109,15 @@ function runPlaywrightJob({ id, label, specs, projects }) {
   const summary = summarizeJsonReport(jsonOut);
   const indexPath = path.join(reportDir, 'index.html');
   const htmlExists = fs.existsSync(indexPath);
-  const htmlContent = htmlExists ? fs.readFileSync(indexPath, 'utf8') : '';
-  const hasAttribution =
-    htmlContent.includes(`Run by: ${STUDENT_ID}`) && htmlContent.includes(timestamp);
+  const hasAttribution = htmlExists
+    ? stampHtmlReportAttribution(indexPath, {
+        studentId: STUDENT_ID,
+        label,
+        timestamp,
+        projects,
+        summary,
+      })
+    : false;
 
   console.log(
     `[HW04] Completed ${id}: total=${summary.total}, passed=${summary.passed}, failed=${summary.failed}, exit=${result.status}, html=${htmlExists}, attributionVerified=${hasAttribution}`
