@@ -1,0 +1,122 @@
+[
+  {
+    "bugId": "BUG-HW04-FR03-01",
+    "feature": "FR-03 (Pool A — Quên mật khẩu)",
+    "severity": "High",
+    "number": 55,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/55",
+    "title": "[BUG-HW04-FR03-01] Mã OTP đặt lại mật khẩu chỉ sinh 4 chữ số thay vì 6 chữ số theo FR-03 & SEC-07"
+  },
+  {
+    "bugId": "BUG-HW04-FR03-02",
+    "feature": "FR-03 (Pool A — Quên mật khẩu)",
+    "severity": "Medium",
+    "number": 56,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/56",
+    "title": "[BUG-HW04-FR03-02] Trường nhập Email tại /forgot-password dùng type=\"text\" thay vì type=\"email\", bỏ qua HTML5 format validation"
+  },
+  {
+    "bugId": "BUG-HW04-FR03-03",
+    "feature": "FR-03 (Pool A — Quên mật khẩu)",
+    "severity": "Medium",
+    "number": 57,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/57",
+    "title": "[BUG-HW04-FR03-03] Form Quên mật khẩu 2 bước thiếu Step Indicator (\"Bước 1/2\", \"Bước 2/2\") và thiếu nút \"Quay lại đăng nhập\" ở Bước 1"
+  },
+  {
+    "bugId": "BUG-HW04-FR03-04",
+    "feature": "FR-03 (Pool A — Quên mật khẩu)",
+    "severity": "High",
+    "number": 58,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/58",
+    "title": "[BUG-HW04-FR03-04] Bước 2 Quên mật khẩu thiếu trường \"Xác nhận mật khẩu mới\" theo đặc tả FR-03"
+  },
+  {
+    "bugId": "BUG-HW04-FR03-05",
+    "feature": "FR-03 (Pool A — Quên mật khẩu)",
+    "severity": "Critical",
+    "number": 59,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/59",
+    "title": "[BUG-HW04-FR03-05] Regex kiểm tra mật khẩu mạnh viết sai ((?=.*\\s) đòi khoảng trắng, từ chối ký tự đặc biệt !@$%*?&), chặn mọi mật khẩu chuẩn FR-01"
+  },
+  {
+    "bugId": "BUG-HW04-FR10-01",
+    "feature": "FR-10 (Pool B — Trạng thái Đơn hàng)",
+    "severity": "High",
+    "number": 60,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/60",
+    "title": "[BUG-HW04-FR10-01] Khách hàng vẫn thấy nút \"Hủy đơn\" và tự hủy được đơn hàng khi đang ở trạng thái shipping (\"Đang giao\")"
+  },
+  {
+    "bugId": "BUG-HW04-FR10-02",
+    "feature": "FR-10 (Pool B — Trạng thái Đơn hàng)",
+    "severity": "Critical",
+    "number": 61,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/61",
+    "title": "[BUG-HW04-FR10-02] Web Admin hiển thị nút \"Đánh dấu Đã giao\" trên trạng thái kết thúc canceled và cho phép chuyển canceled -> delivered"
+  },
+  {
+    "bugId": "BUG-HW04-FR10-03",
+    "feature": "FR-10 (Pool B — Trạng thái Đơn hàng / FR-18)",
+    "severity": "Critical",
+    "number": 62,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/62",
+    "title": "[BUG-HW04-FR10-03] Stored XSS nghiêm trọng trên bảng Quản lý Đơn hàng Admin do dùng dangerouslySetInnerHTML cho cột Địa chỉ"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-01",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm)",
+    "severity": "Medium",
+    "number": 63,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/63",
+    "title": "[BUG-HW04-FR15-01] Web Admin & Backend chấp nhận tạo sản phẩm với tên dài 256 ký tự (vượt giới hạn 255 ký tự của FR-15)"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-02",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm)",
+    "severity": "Medium",
+    "number": 64,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/64",
+    "title": "[BUG-HW04-FR15-02] Hệ thống chấp nhận tạo sản phẩm với tên chỉ gồm khoảng trắng (\"     \")"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-03",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm)",
+    "severity": "High",
+    "number": 65,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/65",
+    "title": "[BUG-HW04-FR15-03] Ô nhập Giá tiền thiếu thuộc tính required, cho phép tạo sản phẩm không có giá"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-04",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm)",
+    "severity": "High",
+    "number": 66,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/66",
+    "title": "[BUG-HW04-FR15-04] Hệ thống chấp nhận tạo sản phẩm với giá bằng 0 và giá âm (-1000 ₫), vi phạm ràng buộc price > 0"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-05",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm)",
+    "severity": "Critical",
+    "number": 67,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/67",
+    "title": "[BUG-HW04-FR15-05] [Seeded Critical Bug] Sửa tên 1 sản phẩm trên Web Admin làm ghi đè tên toàn bộ các sản phẩm khác trong bảng"
+  },
+  {
+    "bugId": "BUG-HW04-FR15-06",
+    "feature": "FR-15 (Pool C — Quản lý Sản phẩm / FR-21)",
+    "severity": "Low",
+    "number": 68,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/68",
+    "title": "[BUG-HW04-FR15-06] Cột Giá trên bảng Quản lý Sản phẩm Web Admin không định dạng phân cách hàng nghìn (hiển thị thô 30000000 ₫)"
+  },
+  {
+    "bugId": "BUG-HW04-FR14-01",
+    "feature": "FR-14 (Agent Skill Reuse Demo — Quản lý Danh mục)",
+    "severity": "Medium",
+    "number": 69,
+    "url": "https://github.com/denny188/CSC13003-eshop/issues/69",
+    "title": "[BUG-HW04-FR14-01] Form Quản lý Danh mục thiếu thuộc tính required và Backend chấp nhận tạo danh mục rỗng hoặc chỉ chứa khoảng trắng"
+  }
+]
