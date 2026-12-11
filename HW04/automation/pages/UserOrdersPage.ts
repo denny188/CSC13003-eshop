@@ -17,7 +17,13 @@ export class UserOrdersPage {
     await inputs.nth(1).fill(password);
     await this.page.getByRole('button', { name: 'Sign In' }).click();
     await expect(this.page).toHaveURL(`${WEB_URL}/`);
-    await this.page.goto(`${WEB_URL}/profile`, { waitUntil: 'networkidle' });
+
+    // Use real SPA navbar link instead of hard page.goto('/profile') to prevent
+    // WebKit full-reload AuthContext hydration race on /api/users/me.
+    const profileLink = this.page.locator('header a[href="/profile"]');
+    await expect(profileLink).toBeVisible();
+    await profileLink.click();
+    await expect(this.page).toHaveURL(`${WEB_URL}/profile`);
     await expect(this.ordersHeading).toBeVisible();
   }
 

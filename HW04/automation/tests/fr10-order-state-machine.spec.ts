@@ -28,6 +28,9 @@ interface Fr10TestCase {
 
 const dataset = loadJsonDataset<Fr10TestCase>('fr10-order-state-machine.json');
 
+// Cross-browser hardening (WebKit/Firefox/Chromium):
+// - User Profile navigation uses SPA header link (a[href="/profile"]) to avoid WebKit hard-reload auth hydration races.
+// - All 15 cases isolate orders by exact `#orderId` and use deadlock-free dialog listeners.
 test.describe(`FR-10 Order State Machine [${RUN_BY_LABEL}]`, () => {
   for (const tc of dataset) {
     test(`${tc.id} (${tc.hw02Ref}): ${tc.title}`, async ({ page, request }, testInfo) => {
