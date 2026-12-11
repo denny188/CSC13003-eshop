@@ -1,0 +1,56 @@
+{
+  "studentId": "23120233",
+  "auditedAt": "2026-12-11T08:14:21.486Z",
+  "allPassed": true,
+  "suites": [
+    {
+      "spec": "fr14-category-crud.spec.ts",
+      "dataFile": "fr14-category-crud.csv",
+      "tcCount": 12,
+      "assertionPatterns": [
+        "DOM_VISIBILITY_TEXT",
+        "URL_NAVIGATION",
+        "REGEX_FORMAT"
+      ],
+      "passed": true,
+      "rules": [
+        {
+          "id": "QG-01",
+          "name": "External Data-Driven File",
+          "pass": true,
+          "detail": "fr14-category-crud.csv"
+        },
+        {
+          "id": "QG-02",
+          "name": "Minimum >= 12 Test Cases",
+          "pass": true,
+          "detail": "12 test cases"
+        },
+        {
+          "id": "QG-03",
+          "name": "At Least 3 Assertion Patterns",
+          "pass": true,
+          "detail": "3 patterns (DOM_VISIBILITY_TEXT, URL_NAVIGATION, REGEX_FORMAT)"
+        },
+        {
+          "id": "QG-04",
+          "name": "No Flaky waitForTimeout()",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-05",
+          "name": "No Absolute XPath",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-06",
+          "name": "StudentID & ISO Attribution",
+          "pass": true,
+          "detail": "Run by: 23120233 + ISO"
+        }
+      ]
+    }
+  ]
+}

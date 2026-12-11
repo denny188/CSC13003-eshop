@@ -1,0 +1,13 @@
+id,category,title,scenario,inputValue,expectedOutcome,srsRef
+FR14-TC01,Positive (Read Seed),"Admin Categories tab lists seeded categories (Điện thoại, Laptop, Phụ kiện)",read_seeded_categories,Điện thoại|Laptop|Phụ kiện,seed_visible,FR-14
+FR14-TC02,Positive (Create),Admin creates a valid new category and verifies persistence after reload,create_valid_category,[HW04-FR14-02] Đồng hồ thông minh,created_and_persisted,FR-14
+FR14-TC03,Boundary (Min Length = 1),Admin creates a category with 1-character name,create_valid_category,X,created_and_persisted,FR-14
+FR14-TC04,Positive (Unicode / Special Chars),Admin creates a category containing Vietnamese diacritics and symbols (& / -),create_valid_category,[HW04-FR14-04] Thiết bị Âm thanh & Hình ảnh - 4K,created_and_persisted,FR-14
+FR14-TC05,Negative / Defect (Empty Name),Empty category name must be rejected per FR-14 and FR-22 (required attribute),create_empty_rejected,,rejected_empty,"FR-14, FR-22"
+FR14-TC06,Negative / Defect (Whitespace Name),Whitespace-only category name must be rejected per FR-14,create_whitespace_rejected,SPACES:6,rejected_whitespace,FR-14
+FR14-TC07,Boundary (Long Name 100 chars),Admin creates a 100-character category name safely without UI break,create_valid_category,REPEAT:C:100,created_and_persisted,FR-14
+FR14-TC08,Security (XSS Escaping),Category name with <script> / <img> payload is rendered as escaped text without DOM injection,create_xss_safe,"<img src=x data-hw04-cat-xss=""1"" onerror=""window.__catXss=1"">",xss_escaped,SEC-04
+FR14-TC09,Security (SQLi Safe),Category name containing SQL injection string is inserted literally via parameterized query,create_valid_category,'; DROP TABLE categories; --,created_and_persisted,SEC-05
+FR14-TC10,Positive (Delete),Admin deletes newly created category and confirms removal persists after reload,delete_category,[HW04-FR14-10] Danh mục tạm xóa,deleted_and_persisted,FR-14
+FR14-TC11,Positive (Input Reset),Category input field clears automatically after successful creation,input_reset_after_create,[HW04-FR14-11] Phụ kiện Gaming,input_cleared,FR-14
+FR14-TC12,Security (Access Control),Unauthenticated visitor sees Admin Login gate instead of Category CRUD table,unauthenticated_login_gate,,login_gate_visible,FR-12

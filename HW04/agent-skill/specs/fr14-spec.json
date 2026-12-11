@@ -1,0 +1,125 @@
+{
+  "featureId": "FR-14",
+  "featureName": "Category Management CRUD",
+  "slug": "fr14-category-crud",
+  "interfaceName": "Fr14TestCase",
+  "baseUrl": "http://localhost:5174",
+  "urlPattern": "localhost:5174",
+  "rootSelector": "h2",
+  "srsSummary": [
+    "Admin có thể Thêm / Xem / Xóa danh mục (FR-14).",
+    "Tên danh mục là bắt buộc, không được để trống (FR-14, FR-22).",
+    "Chỉ tài khoản admin mới truy cập được phân hệ Web Admin (FR-12).",
+    "Dữ liệu người dùng nhập phải được escape an toàn, chống XSS (SEC-04)."
+  ],
+  "testCases": [
+    {
+      "id": "FR14-TC01",
+      "category": "Positive (Read Seed)",
+      "title": "Admin Categories tab lists seeded categories (Điện thoại, Laptop, Phụ kiện)",
+      "scenario": "read_seeded_categories",
+      "inputValue": "Điện thoại|Laptop|Phụ kiện",
+      "expectedOutcome": "seed_visible",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC02",
+      "category": "Positive (Create)",
+      "title": "Admin creates a valid new category and verifies persistence after reload",
+      "scenario": "create_valid_category",
+      "inputValue": "[HW04-FR14-02] Đồng hồ thông minh",
+      "expectedOutcome": "created_and_persisted",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC03",
+      "category": "Boundary (Min Length = 1)",
+      "title": "Admin creates a category with 1-character name",
+      "scenario": "create_valid_category",
+      "inputValue": "X",
+      "expectedOutcome": "created_and_persisted",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC04",
+      "category": "Positive (Unicode / Special Chars)",
+      "title": "Admin creates a category containing Vietnamese diacritics and symbols (& / -)",
+      "scenario": "create_valid_category",
+      "inputValue": "[HW04-FR14-04] Thiết bị Âm thanh & Hình ảnh - 4K",
+      "expectedOutcome": "created_and_persisted",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC05",
+      "category": "Negative / Defect (Empty Name)",
+      "title": "Empty category name must be rejected per FR-14 and FR-22 (required attribute)",
+      "scenario": "create_empty_rejected",
+      "inputValue": "",
+      "expectedOutcome": "rejected_empty",
+      "srsRef": "FR-14, FR-22"
+    },
+    {
+      "id": "FR14-TC06",
+      "category": "Negative / Defect (Whitespace Name)",
+      "title": "Whitespace-only category name must be rejected per FR-14",
+      "scenario": "create_whitespace_rejected",
+      "inputValue": "SPACES:6",
+      "expectedOutcome": "rejected_whitespace",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC07",
+      "category": "Boundary (Long Name 100 chars)",
+      "title": "Admin creates a 100-character category name safely without UI break",
+      "scenario": "create_valid_category",
+      "inputValue": "REPEAT:C:100",
+      "expectedOutcome": "created_and_persisted",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC08",
+      "category": "Security (XSS Escaping)",
+      "title": "Category name with <script> / <img> payload is rendered as escaped text without DOM injection",
+      "scenario": "create_xss_safe",
+      "inputValue": "<img src=x data-hw04-cat-xss=\"1\" onerror=\"window.__catXss=1\">",
+      "expectedOutcome": "xss_escaped",
+      "srsRef": "SEC-04"
+    },
+    {
+      "id": "FR14-TC09",
+      "category": "Security (SQLi Safe)",
+      "title": "Category name containing SQL injection string is inserted literally via parameterized query",
+      "scenario": "create_valid_category",
+      "inputValue": "'; DROP TABLE categories; --",
+      "expectedOutcome": "created_and_persisted",
+      "srsRef": "SEC-05"
+    },
+    {
+      "id": "FR14-TC10",
+      "category": "Positive (Delete)",
+      "title": "Admin deletes newly created category and confirms removal persists after reload",
+      "scenario": "delete_category",
+      "inputValue": "[HW04-FR14-10] Danh mục tạm xóa",
+      "expectedOutcome": "deleted_and_persisted",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC11",
+      "category": "Positive (Input Reset)",
+      "title": "Category input field clears automatically after successful creation",
+      "scenario": "input_reset_after_create",
+      "inputValue": "[HW04-FR14-11] Phụ kiện Gaming",
+      "expectedOutcome": "input_cleared",
+      "srsRef": "FR-14"
+    },
+    {
+      "id": "FR14-TC12",
+      "category": "Security (Access Control)",
+      "title": "Unauthenticated visitor sees Admin Login gate instead of Category CRUD table",
+      "scenario": "unauthenticated_login_gate",
+      "inputValue": "",
+      "expectedOutcome": "login_gate_visible",
+      "srsRef": "FR-12"
+    }
+  ]
+}

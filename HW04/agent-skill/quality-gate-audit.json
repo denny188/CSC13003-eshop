@@ -1,0 +1,210 @@
+{
+  "studentId": "23120233",
+  "auditedAt": "2026-12-11T08:14:36.256Z",
+  "allPassed": true,
+  "suites": [
+    {
+      "spec": "fr03-forgot-password.spec.ts",
+      "dataFile": "fr03-forgot-password.json",
+      "tcCount": 16,
+      "assertionPatterns": [
+        "DOM_VISIBILITY_TEXT",
+        "ATTRIBUTE_CLASS_COUNT",
+        "BROWSER_DIALOG",
+        "URL_NAVIGATION",
+        "REGEX_FORMAT",
+        "POST_CONDITION_INTEGRITY"
+      ],
+      "passed": true,
+      "rules": [
+        {
+          "id": "QG-01",
+          "name": "External Data-Driven File",
+          "pass": true,
+          "detail": "fr03-forgot-password.json"
+        },
+        {
+          "id": "QG-02",
+          "name": "Minimum >= 12 Test Cases",
+          "pass": true,
+          "detail": "16 test cases"
+        },
+        {
+          "id": "QG-03",
+          "name": "At Least 3 Assertion Patterns",
+          "pass": true,
+          "detail": "6 patterns (DOM_VISIBILITY_TEXT, ATTRIBUTE_CLASS_COUNT, BROWSER_DIALOG, URL_NAVIGATION, REGEX_FORMAT, POST_CONDITION_INTEGRITY)"
+        },
+        {
+          "id": "QG-04",
+          "name": "No Flaky waitForTimeout()",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-05",
+          "name": "No Absolute XPath",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-06",
+          "name": "StudentID & ISO Attribution",
+          "pass": true,
+          "detail": "Run by: 23120233 + ISO"
+        }
+      ]
+    },
+    {
+      "spec": "fr10-order-state-machine.spec.ts",
+      "dataFile": "fr10-order-state-machine.json",
+      "tcCount": 15,
+      "assertionPatterns": [
+        "DOM_VISIBILITY_TEXT",
+        "ATTRIBUTE_CLASS_COUNT",
+        "BROWSER_DIALOG",
+        "POST_CONDITION_INTEGRITY"
+      ],
+      "passed": true,
+      "rules": [
+        {
+          "id": "QG-01",
+          "name": "External Data-Driven File",
+          "pass": true,
+          "detail": "fr10-order-state-machine.json"
+        },
+        {
+          "id": "QG-02",
+          "name": "Minimum >= 12 Test Cases",
+          "pass": true,
+          "detail": "15 test cases"
+        },
+        {
+          "id": "QG-03",
+          "name": "At Least 3 Assertion Patterns",
+          "pass": true,
+          "detail": "4 patterns (DOM_VISIBILITY_TEXT, ATTRIBUTE_CLASS_COUNT, BROWSER_DIALOG, POST_CONDITION_INTEGRITY)"
+        },
+        {
+          "id": "QG-04",
+          "name": "No Flaky waitForTimeout()",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-05",
+          "name": "No Absolute XPath",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-06",
+          "name": "StudentID & ISO Attribution",
+          "pass": true,
+          "detail": "Run by: 23120233 + ISO"
+        }
+      ]
+    },
+    {
+      "spec": "fr14-category-crud.spec.ts",
+      "dataFile": "fr14-category-crud.csv",
+      "tcCount": 12,
+      "assertionPatterns": [
+        "DOM_VISIBILITY_TEXT",
+        "ATTRIBUTE_CLASS_COUNT",
+        "URL_NAVIGATION",
+        "POST_CONDITION_INTEGRITY"
+      ],
+      "passed": true,
+      "rules": [
+        {
+          "id": "QG-01",
+          "name": "External Data-Driven File",
+          "pass": true,
+          "detail": "fr14-category-crud.csv"
+        },
+        {
+          "id": "QG-02",
+          "name": "Minimum >= 12 Test Cases",
+          "pass": true,
+          "detail": "12 test cases"
+        },
+        {
+          "id": "QG-03",
+          "name": "At Least 3 Assertion Patterns",
+          "pass": true,
+          "detail": "4 patterns (DOM_VISIBILITY_TEXT, ATTRIBUTE_CLASS_COUNT, URL_NAVIGATION, POST_CONDITION_INTEGRITY)"
+        },
+        {
+          "id": "QG-04",
+          "name": "No Flaky waitForTimeout()",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-05",
+          "name": "No Absolute XPath",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-06",
+          "name": "StudentID & ISO Attribution",
+          "pass": true,
+          "detail": "Run by: 23120233 + ISO"
+        }
+      ]
+    },
+    {
+      "spec": "fr15-product-crud.spec.ts",
+      "dataFile": "fr15-product-crud.csv",
+      "tcCount": 16,
+      "assertionPatterns": [
+        "DOM_VISIBILITY_TEXT",
+        "ATTRIBUTE_CLASS_COUNT",
+        "BROWSER_DIALOG",
+        "REGEX_FORMAT",
+        "POST_CONDITION_INTEGRITY"
+      ],
+      "passed": true,
+      "rules": [
+        {
+          "id": "QG-01",
+          "name": "External Data-Driven File",
+          "pass": true,
+          "detail": "fr15-product-crud.csv"
+        },
+        {
+          "id": "QG-02",
+          "name": "Minimum >= 12 Test Cases",
+          "pass": true,
+          "detail": "16 test cases"
+        },
+        {
+          "id": "QG-03",
+          "name": "At Least 3 Assertion Patterns",
+          "pass": true,
+          "detail": "5 patterns (DOM_VISIBILITY_TEXT, ATTRIBUTE_CLASS_COUNT, BROWSER_DIALOG, REGEX_FORMAT, POST_CONDITION_INTEGRITY)"
+        },
+        {
+          "id": "QG-04",
+          "name": "No Flaky waitForTimeout()",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-05",
+          "name": "No Absolute XPath",
+          "pass": true,
+          "detail": "Clean"
+        },
+        {
+          "id": "QG-06",
+          "name": "StudentID & ISO Attribution",
+          "pass": true,
+          "detail": "Run by: 23120233 + ISO"
+        }
+      ]
+    }
+  ]
+}
