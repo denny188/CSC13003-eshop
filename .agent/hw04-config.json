@@ -1,0 +1,71 @@
+{
+  "exerciseId": "HW04-AI",
+  "course": "CSC13003 / CS423 – Software Testing (AI-augmented · 2026)",
+  "institution": "Faculty of Information Technology (FIT) – HCMUS",
+  "student": {
+    "name": "Nguyễn Lê Hữu Điền",
+    "studentId": "23120233",
+    "email": "23120233@student.hcmus.edu.vn",
+    "githubUsername": "denny188",
+    "class": "23CLC / K2023"
+  },
+  "repository": {
+    "url": "https://github.com/denny188/CSC13003-eshop",
+    "branch": "hw04-23120233",
+    "upstreamSut": "https://github.com/ttbhanh/eshop-sut",
+    "baseCommit": "85af3ba"
+  },
+  "sut": {
+    "backendUrl": "http://localhost:3000",
+    "webUrl": "http://localhost:5173",
+    "adminUrl": "http://localhost:5174",
+    "accounts": {
+      "admin": "admin@eshop.com / Admin123!",
+      "user": "test@eshop.com / Test1234!"
+    }
+  },
+  "automation": {
+    "framework": "Playwright Test (TypeScript)",
+    "browsers": ["chromium", "firefox", "webkit"],
+    "reporter": "Playwright HTML Reporter + JSON Summary",
+    "attributionLabel": "Run by: 23120233"
+  },
+  "features": [
+    {
+      "pool": "Pool A",
+      "fr": "FR-03",
+      "name": "Quên mật khẩu & Đặt lại mật khẩu (2 bước)",
+      "platform": "Frontend Web (http://localhost:5173/forgot-password)",
+      "dataFile": "HW04/automation/data/fr03-forgot-password.json",
+      "specFile": "HW04/automation/tests/fr03-forgot-password.spec.ts",
+      "hw02Reference": "hw02-23120233:HW02/FR-03"
+    },
+    {
+      "pool": "Pool B",
+      "fr": "FR-10",
+      "name": "Trạng thái Đơn hàng (Order State Machine)",
+      "platform": "Frontend Web (/profile) + Web Admin (Đơn hàng)",
+      "dataFile": "HW04/automation/data/fr10-order-state-machine.json",
+      "specFile": "HW04/automation/tests/fr10-order-state-machine.spec.ts",
+      "hw02Reference": "hw02-23120233:HW02/FR-10"
+    },
+    {
+      "pool": "Pool C",
+      "fr": "FR-15",
+      "name": "Quản lý Sản phẩm (Product CRUD)",
+      "platform": "Web Admin (http://localhost:5174 — Sản phẩm)",
+      "dataFile": "HW04/automation/data/fr15-product-crud.csv",
+      "specFile": "HW04/automation/tests/fr15-product-crud.spec.ts",
+      "hw02Reference": "hw02-23120233:HW02/FR-15"
+    }
+  ],
+  "agentSkillDemo": {
+    "skillDir": ".agent/skills/hw04-web-automation-generator",
+    "fr": "FR-14",
+    "name": "Quản lý Danh mục (Category CRUD)",
+    "platform": "Web Admin (http://localhost:5174 — Danh mục)",
+    "dataFile": "HW04/automation/data/fr14-category-crud.csv",
+    "specFile": "HW04/automation/tests/fr14-category-crud.spec.ts"
+  },
+  "language": "vi"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "eshop-hw04-automation-23120233",
+  "version": "1.0.0",
+  "description": "HW04 AI-Augmented Web Automation Testing Suite for EShop SUT (Student ID: 23120233)",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:all": "playwright test tests/fr03-forgot-password.spec.ts tests/fr10-order-state-machine.spec.ts tests/fr15-product-crud.spec.ts",
+    "test:matrix": "node scripts/run-matrix.mjs",
+    "test:skill-demo": "node scripts/run-matrix.mjs --skill-only"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

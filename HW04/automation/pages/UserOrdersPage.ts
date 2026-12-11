@@ -1,0 +1,48 @@
+import { Locator, Page, expect } from '@playwright/test';
+import { WEB_URL } from '../utils/sutHelper';
+
+export class UserOrdersPage {
+  readonly page: Page;
+  readonly ordersHeading: Locator;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.ordersHeading = page.locator('h2', { hasText: 'Lịch sử đơn hàng' });
+  }
+
+  async loginAndOpenProfile(email: string, password: string): Promise<void> {
+    await this.page.goto(`${WEB_URL}/login`, { waitUntil: 'networkidle' });
+    const inputs = this.page.locator('form input');
+    await inputs.nth(0).fill(email);
+    await inputs.nth(1).fill(password);
+    await this.page.getByRole('button', { name: 'Sign In' }).click();
+    await expect(this.page).toHaveURL(`${WEB_URL}/`);
+    await this.page.goto(`${WEB_URL}/profile`, { waitUntil: 'networkidle' });
+    await expect(this.ordersHeading).toBeVisible();
+  }
+
+  orderRow(orderId: number): Locator {
+    return this.page.locator('table tbody tr', {
+      has: this.page.locator('td').first().filter({ hasText: new RegExp(`^#${orderId}$`) }),
+    });
+  }
+
+  statusBadge(orderId: number): Locator {
+    return this.orderRow(orderId).locator('td').nth(3).locator('span');
+  }
+
+  cancelButton(orderId: number): Locator {
+    return this.orderRow(orderId).getByRole('button', { name: 'Hủy đơn' });
+  }
+
+  async clickCancelExpectDialog(orderId: number): Promise<string> {
+    const btn = this.cancelButton(orderId);
+    await expect(btn).toBeVisible();
+    const dialogPromise = this.page.waitForEvent('dialog');
+    await btn.click();
+    const dialog = await dialogPromise;
+    const msg = dialog.message();
+    await dialog.accept();
+    return msg;
+  }
+}
