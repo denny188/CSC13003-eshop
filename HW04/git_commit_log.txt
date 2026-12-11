@@ -1,0 +1,468 @@
+HW04 – Automation Testing (23120233) — Git Commit Log
+Repository : https://github.com/denny188/CSC13003-eshop
+Branch     : hw04-23120233
+Base Commit: 85af3ba
+Generated  : 2026-12-11T09:08:34.471Z
+Commits modifying test scripts (*.spec.ts): 12 (minimum required by §12: 8)
+
+--- Summary of *.spec.ts Commits ---
+01. d5e9e74 fix(fr10): harden WebKit /profile navigation via SPA navbar link instead of hard reload
+02. cf2ca50 feat(skill): build reusable hw04-web-automation-generator Agent Skill and demo FR-14 suite
+03. db3d289 refactor(fr15): migrate all 16 product CRUD cases to RFC-4180 fr15-product-crud.csv
+04. 5436313 fix(fr15): human review - add cross-row baseline check for mass-overwrite bug and afterEach cleanup
+05. e5d56bd test(fr15): add initial AI-generated automation draft for FR-15 product CRUD
+06. 59e6a03 test(fr10): expand data-driven fr10-order-state-machine.json to 15 cases including shipping-cancel & XSS
+07. 7501f15 fix(fr10): human review - stabilize cross-app User/Admin order isolation and alert handling
+08. 7b03204 test(fr10): add initial AI-generated automation draft for FR-10 order state machine
+09. 6fa641b fix(fr03): resolve synchronous alert() click deadlock and stabilize worker attribution title
+10. 647af2e refactor(fr03): externalize 16 test cases into fr03-forgot-password.json and strengthen SRS assertions
+11. 4245139 fix(fr03): human review - fix fragile label selectors, dialog race & add isolated user fixture
+12. 5a9af0f test(fr03): add initial AI-generated automation draft for FR-03
+
+--- Full Detailed Commit History ---
+================================================================================
+Commit: b510404907599501e7d8a1cc8fbbe20a9c9dc046
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 16:08:27 +0700
+Title:  docs(bugs): add 15 BUG-HW04 reports, GitHub Issues (#55-#69) links and live screenshots
+
+ HW04/bugs/BUG-HW04-FR03-01.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR03-02.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR03-03.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR03-04.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR03-05.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR10-01.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR10-02.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR10-03.md                      |   48 +
+ HW04/bugs/BUG-HW04-FR14-01.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR15-01.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR15-02.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR15-03.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR15-04.md                      |   47 +
+ HW04/bugs/BUG-HW04-FR15-05.md                      |   49 +
+ HW04/bugs/BUG-HW04-FR15-06.md                      |   47 +
+ HW04/bugs/BUG_SUMMARY.md                           |   63 +
+ HW04/bugs/BUG_SUMMARY.pdf                          | 7118 ++++++++++++++++++++
+ HW04/bugs/bugs_metadata.json                       |  554 ++
+ HW04/bugs/github_issues_map.json                   |  122 +
+ .../github-issues/01-github-issues-hw04-list.png   |  Bin 0 -> 244845 bytes
+ .../02-github-issue-67-fr15-mass-overwrite.png     |  Bin 0 -> 118274 bytes
+ .../03-github-issue-60-fr10-shipping-cancel.png    |  Bin 0 -> 95473 bytes
+ HW04/scripts/generate_bugs.mjs                     |  472 ++
+ HW04/scripts/publish_github_issues.mjs             |  117 +
+ 24 files changed, 9159 insertions(+)
+
+================================================================================
+Commit: 42fd7d4e501196a756878d8a6add1f8c1b56992e
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:49:40 +0700
+Title:  test(reports): commit real multi-browser HTML reports (9+1+4 runs) and failure screenshots
+
+ HW04/automation/scripts/run-matrix.mjs             |    20 +-
+ HW04/evidence/failures/BUG-HW04-FR03-01.png        |   Bin 0 -> 20032 bytes
+ HW04/evidence/failures/BUG-HW04-FR03-02.png        |   Bin 0 -> 15576 bytes
+ HW04/evidence/failures/BUG-HW04-FR03-03.png        |   Bin 0 -> 15576 bytes
+ HW04/evidence/failures/BUG-HW04-FR03-04.png        |   Bin 0 -> 20026 bytes
+ HW04/evidence/failures/BUG-HW04-FR03-05.png        |   Bin 0 -> 20534 bytes
+ HW04/evidence/failures/BUG-HW04-FR10-01.png        |   Bin 0 -> 34376 bytes
+ HW04/evidence/failures/BUG-HW04-FR10-02.png        |   Bin 0 -> 57066 bytes
+ HW04/evidence/failures/BUG-HW04-FR10-03.png        |   Bin 0 -> 55811 bytes
+ HW04/evidence/failures/BUG-HW04-FR14-01.png        |   Bin 0 -> 24609 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-01.png        |   Bin 0 -> 32097 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-02.png        |   Bin 0 -> 34655 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-03.png        |   Bin 0 -> 34586 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-04.png        |   Bin 0 -> 34692 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-05.png        |   Bin 0 -> 37744 bytes
+ HW04/evidence/failures/BUG-HW04-FR15-06.png        |   Bin 0 -> 34188 bytes
+ HW04/evidence/failures/evidence-manifest.json      |   215 +
+ .../reports/playwright-fr14-skill-report.png       |   Bin 0 -> 159732 bytes
+ .../reports/playwright-full-suite-report.png       |   Bin 0 -> 149759 bytes
+ .../0355445cccf7a071f6c4fda7f81c66c48464f48d.md    |   213 +
+ .../0499f4d9e502782665c6a43a8051b0ca491a13e4.md    |   213 +
+ .../3dd3deb0d2fc193aedea4b3a6c4c1f8a6b8f59b6.md    |   248 +
+ .../4b865c531364681e5b26861e14b3be1ee5e8c978.png   |   Bin 0 -> 15576 bytes
+ .../74ebc3060bbf300abc7283b4a6c82a5a13f1dbca.png   |   Bin 0 -> 20014 bytes
+ .../78e1ddbec4fa7b7326ad075a1f2b236c07e72b05.png   |   Bin 0 -> 20008 bytes
+ .../7fd7575893030e6061818fc05290a93cb3acdc80.png   |   Bin 0 -> 20623 bytes
+ .../8ee6598b2cde4ff580fb28c6fb73d06880cd482c.png   |   Bin 0 -> 16443 bytes
+ .../cbaff93bdf9540c042ef2a347b8a89636df1a7df.md    |   243 +
+ .../d6f836eb4670eb646f43aeceacbd565c199453c1.md    |   232 +
+ .../e8b1751172c0012edd1e039c24597948f1786ddf.md    |   218 +
+ HW04/reports/html/fr03-chromium/index.html         |    53 +
+ .../0355445cccf7a071f6c4fda7f81c66c48464f48d.md    |   213 +
+ .../0499f4d9e502782665c6a43a8051b0ca491a13e4.md    |   213 +
+ .../35abb693b0c53493a4c7eb2c300e27a1444c132f.png   |   Bin 0 -> 17831 bytes
+ .../3dd3deb0d2fc193aedea4b3a6c4c1f8a6b8f59b6.md    |   248 +
+ .../580fb755e5f50b204e07292b43a9c08cb63ee6bb.png   |   Bin 0 -> 21263 bytes
+ .../5922e88ecf8e2aecbcf4d97994a6fac6b935896d.md    |   218 +
+ .../5af1dcf24b1f5fcc7dbcb30e19ed02836f61bc47.png   |   Bin 0 -> 16603 bytes
+ .../6b7f043f5888d90f8a8b7bf6503a06996aa57099.png   |   Bin 0 -> 21269 bytes
+ .../738fda4d2af4d670b3c7ea940c8a1761895a2ba4.png   |   Bin 0 -> 21920 bytes
+ .../c59d3bfd3666bfca7ec0131ad0830087cc6a01df.md    |   232 +
+ .../fe2204a234a5b6d55938384f81b41fb2ee5f6053.md    |   243 +
+ HW04/reports/html/fr03-firefox/index.html          |    53 +
+ .../0355445cccf7a071f6c4fda7f81c66c48464f48d.md    |   213 +
+ .../0499f4d9e502782665c6a43a8051b0ca491a13e4.md    |   213 +
+ .../195e478cfe2786d71657eec42adbc35084a47c68.md    |   218 +
+ .../348664127f3f069891a46350710fabe451cac87d.md    |   243 +
+ .../68ae47d78952530335a8db607fa4274b554b213c.md    |   248 +
+ .../779d29072e18857631b6366fc7e8b5eb3e05e308.png   |   Bin 0 -> 56645 bytes
+ .../9d0d2a989446464c9d95069ef52626db5ff341c1.png   |   Bin 0 -> 47467 bytes
+ .../bfa123ab924a7e22455e7c4fb625388bbce4f24f.png   |   Bin 0 -> 44772 bytes
+ .../d7b622ff1c6a46f1448ceac33f622e98c5abfd3e.png   |   Bin 0 -> 56962 bytes
+ .../e73d4e2326c6beef8ab102b1da126b15e08ad57e.png   |   Bin 0 -> 44784 bytes
+ .../f123252a3e2c3f43a4ca107c7001b39611d1e18b.md    |   232 +
+ .../f8fc89584a82ecdaba579a5e802db1d13b83d571.png   |   Bin 0 -> 58786 bytes
+ HW04/reports/html/fr03-webkit/index.html           |    53 +
+ .../0625ebc169899bbb3c9d3444ddb4866f24311dd5.md    |   208 +
+ .../8eef1017e5ab436ade22c32c4044c4d81792109e.png   |   Bin 0 -> 56684 bytes
+ .../9b2baf477deec57ac7e634630b93b9d93bec2b1c.png   |   Bin 0 -> 55799 bytes
+ .../b04b7f2cdb058c695e88747f965bb4f17560660c.md    |   421 +
+ .../b258e4c74874aa0238e9e63fea8625b7b4b8ee80.png   |   Bin 0 -> 34305 bytes
+ .../fe38272de60eb1dc0f90fe081d66995faabfbc77.md    |   424 +
+ HW04/reports/html/fr10-chromium/index.html         |    53 +
+ .../032589478d18623ed294d1ef3d7834b195ed7e85.md    |   546 +
+ .../1104dca72cf7f347f392848448a918b8864daa9a.md    |   543 +
+ .../5668e157cbe548000505d6b31b93750036c1710b.png   |   Bin 0 -> 38282 bytes
+ .../723e6c5a7b47897eb932514dc7402eda86826663.md    |   208 +
+ .../75f3f8090ccc1c41bdccf8efc5c7386c3de44183.png   |   Bin 0 -> 57186 bytes
+ .../aae437942d7f054baf10243a37040a4da69bc803.png   |   Bin 0 -> 58177 bytes
+ HW04/reports/html/fr10-firefox/index.html          |    53 +
+ .../04c0ea08b04be574bc7b47d92c6a1e6192d2566c.png   |   Bin 0 -> 167323 bytes
+ .../0a31528adfaadab1a3ee1e0a33644475610cdf1a.md    |   208 +
+ .../23d481b121b7153ab8d3b8576d01403a2295dc83.png   |   Bin 0 -> 166567 bytes
+ .../591a159dc3193d7115718070aef0d2ea92f0376e.md    |  1279 +++
+ .../7ecbf70616da13598441e7fe053c9473236f501b.md    |  1282 +++
+ .../bd83c4efc89e02e17f85f029cbe6447541dbbd87.png   |   Bin 0 -> 92926 bytes
+ HW04/reports/html/fr10-webkit/index.html           |    53 +
+ .../43889b4f99fc6c2750519145b3df285c78b5f154.png   |   Bin 0 -> 24609 bytes
+ .../62c3f151a3e7f16b2fccfa89be7572db7245694a.md    |   231 +
+ .../9c1bc1b0daeb6eda6f8beeeeb4204668bab6935f.png   |   Bin 0 -> 24668 bytes
+ .../c344368dccb3a60eac424c6b1c64ffcbd9d8a34a.md    |   200 +
+ HW04/reports/html/fr14-chromium/index.html         |    53 +
+ .../0496e7130a0d8180532a5e278e3fd13c339248d7.png   |   Bin 0 -> 25215 bytes
+ .../1c5b02493cf7321969183b57858252a8c1072489.md    |   226 +
+ .../c344368dccb3a60eac424c6b1c64ffcbd9d8a34a.md    |   200 +
+ .../c96f3a3b185c15981560534bd560e856b8225be3.png   |   Bin 0 -> 23780 bytes
+ HW04/reports/html/fr14-firefox/index.html          |    53 +
+ .../12ace0443646b8e7176cf61583ed03f349f159ed.png   |   Bin 0 -> 24646 bytes
+ .../1c5b02493cf7321969183b57858252a8c1072489.md    |   226 +
+ .../39b2fd95be6aaa1fe3521ba662222df5021e4be2.md    |   231 +
+ .../4d6cbbb233d86f4ce507eb9867f77c832f915ada.png   |   Bin 0 -> 24591 bytes
+ .../629ba8c93bf217f9da3f73100406095cf586f100.png   |   Bin 0 -> 25217 bytes
+ .../836223eebf61516ce652c316fd723b73bd2603c1.md    |   231 +
+ .../94501ef1985c4bf15f66449ba1cf947b5adec691.png   |   Bin 0 -> 69622 bytes
+ .../c344368dccb3a60eac424c6b1c64ffcbd9d8a34a.md    |   200 +
+ .../c96f3a3b185c15981560534bd560e856b8225be3.png   |   Bin 0 -> 23780 bytes
+ .../f4047b3061ccd04eb5658567499f54f60c063444.png   |   Bin 0 -> 69873 bytes
+ HW04/reports/html/fr14-skill-demo/index.html       |    53 +
+ .../0aeeaa177c95d231c093d4d4b3b6ef990cf35051.md    |   231 +
+ .../4b5363d0d092b14f102af3fc1dede8031146dbdb.png   |   Bin 0 -> 69572 bytes
+ .../747743676d27d7b30f67992f0c3832a01e8d15cf.png   |   Bin 0 -> 69856 bytes
+ .../c344368dccb3a60eac424c6b1c64ffcbd9d8a34a.md    |   200 +
+ HW04/reports/html/fr14-webkit/index.html           |    53 +
+ .../1038a5d9a0e490c84d148cb610e5ce626405238d.png   |   Bin 0 -> 37744 bytes
+ .../104d047ec5df7bb1f5b0c9b5e43ada62e74fcac3.png   |   Bin 0 -> 34690 bytes
+ .../14806332a1a5de9b35758a069bb756924226c80d.md    |   322 +
+ .../1ff45ceae6d38403205acb01e69fcf5da3c60eec.png   |   Bin 0 -> 34585 bytes
+ .../3413fcf70bacaab89772ebe3f14f9d6d948b650b.md    |   322 +
+ .../3892a0cecd9b59aafc86b9d4d0e91c3e6dd8d390.md    |   322 +
+ .../5c84c9510e3e89e94b25aa495c66a9aa1189b711.md    |   303 +
+ .../6457eb2fdefd01aab1b7e9e1be1bfdece8e38137.md    |   227 +
+ .../69a28f0c7897729c9536cc4870fd278129ab4fdf.md    |   241 +
+ .../84c91a29aae6e1afe9b70d2c847f4611802486af.png   |   Bin 0 -> 34197 bytes
+ .../a1b7777a6cf702a9341a650aea3261adf7487865.png   |   Bin 0 -> 34704 bytes
+ .../a5af8fea1b0734564202173e2ae438a938605be7.png   |   Bin 0 -> 31638 bytes
+ .../b9a2e66479165a332d99f72d1400a17abd175970.md    |   321 +
+ .../bb7abbc0928d6e978eca89d2753f726ba96af40a.png   |   Bin 0 -> 34188 bytes
+ HW04/reports/html/fr15-chromium/index.html         |    53 +
+ .../04ee23cb8a8db4b6dea8e4cd60ea06de223db3d8.png   |   Bin 0 -> 35299 bytes
+ .../0f5f782a16a4afd81404e9eef12d7bf8150a6062.md    |   241 +
+ .../14806332a1a5de9b35758a069bb756924226c80d.md    |   322 +
+ .../2e140c3cb51d54f82e8f1fba63d9701b4b8895b8.png   |   Bin 0 -> 35157 bytes
+ .../3413fcf70bacaab89772ebe3f14f9d6d948b650b.md    |   322 +
+ .../3892a0cecd9b59aafc86b9d4d0e91c3e6dd8d390.md    |   322 +
+ .../454bbec6912769040c05b896cac6ff045e06dbb6.png   |   Bin 0 -> 35300 bytes
+ .../5c84c9510e3e89e94b25aa495c66a9aa1189b711.md    |   303 +
+ .../6457eb2fdefd01aab1b7e9e1be1bfdece8e38137.md    |   227 +
+ .../7ce6cdda0ef69dbf060950b6c8926dd608b5b7c6.png   |   Bin 0 -> 32396 bytes
+ .../8842aa1c1728e5a40a957d6a015b336b09fa17db.png   |   Bin 0 -> 35145 bytes
+ .../b38d13a2204ec0d6e7b00e05de6d5f95cfd14c51.png   |   Bin 0 -> 40985 bytes
+ .../b9a2e66479165a332d99f72d1400a17abd175970.md    |   321 +
+ HW04/reports/html/fr15-firefox/index.html          |    53 +
+ .../01ca9e7de90bfd118fd84eca84f459b8bdc74b3e.png   |   Bin 0 -> 92570 bytes
+ .../3ccd0291a96a131cbb11cfa4ede02fb4f37a8d7d.png   |   Bin 0 -> 92598 bytes
+ .../41262d62282a4b20d19c853482ea35e82f216378.png   |   Bin 0 -> 92652 bytes
+ .../584a3200e23f80f74aa602928dac155b061ada96.png   |   Bin 0 -> 86171 bytes
+ .../6167ed4a44f02504e45dc3455c605dd333b7579f.md    |   227 +
+ .../61cde027f4c42c283c9a5c522868f2bed25a6d14.md    |   321 +
+ .../69a28f0c7897729c9536cc4870fd278129ab4fdf.md    |   241 +
+ .../7a14e54b6be12ba5ded8898fdc75fb9909de327a.png   |   Bin 0 -> 92548 bytes
+ .../857777863b464f0f0ddb65ae97c09c3983ae5baf.md    |   322 +
+ .../85853478cdf47e5308a31bfe7d03afc591442cc2.md    |   322 +
+ .../92dde69a49f1a1952582ab12cd5866389aad605e.md    |   322 +
+ .../db7b51b942d083be317fa1138dfb9982b09c9685.png   |   Bin 0 -> 113498 bytes
+ .../e4f8575fd0ea44410102a56c95f96c11cf699871.md    |   303 +
+ HW04/reports/html/fr15-webkit/index.html           |    53 +
+ .../007b9fbc327303e650d7c7587ce6ff897431bcf2.png   |   Bin 0 -> 20026 bytes
+ .../01ca9e7de90bfd118fd84eca84f459b8bdc74b3e.png   |   Bin 0 -> 92570 bytes
+ .../0355445cccf7a071f6c4fda7f81c66c48464f48d.md    |   213 +
+ .../0499f4d9e502782665c6a43a8051b0ca491a13e4.md    |   213 +
+ .../04ee23cb8a8db4b6dea8e4cd60ea06de223db3d8.png   |   Bin 0 -> 35299 bytes
+ .../0c7785102e4bb8f08decf535914642b49f3b9a4c.md    |   218 +
+ .../1038a5d9a0e490c84d148cb610e5ce626405238d.png   |   Bin 0 -> 37744 bytes
+ .../10c74a5100d35e6ab2b86b6954905e209d1bc4bb.md    |   314 +
+ .../142967970d0f436c62d1b7ab28ee93a196e6a063.png   |   Bin 0 -> 34376 bytes
+ .../14806332a1a5de9b35758a069bb756924226c80d.md    |   322 +
+ .../14fbecbdda5f21dbfe50ea781acff7553550b0c2.md    |   218 +
+ .../2268eb823fae83de9dfe6e600f49c935d36aa558.md    |   218 +
+ .../23bf1efacade0f0f5425c8723e0c071781788881.png   |   Bin 0 -> 58936 bytes
+ .../2e140c3cb51d54f82e8f1fba63d9701b4b8895b8.png   |   Bin 0 -> 35157 bytes
+ .../2f154532c5390deb6586a13ec1c7e4c4e609c982.md    |   232 +
+ .../3413fcf70bacaab89772ebe3f14f9d6d948b650b.md    |   322 +
+ .../35abb693b0c53493a4c7eb2c300e27a1444c132f.png   |   Bin 0 -> 17831 bytes
+ .../3892a0cecd9b59aafc86b9d4d0e91c3e6dd8d390.md    |   322 +
+ .../3978099d53e1d551b5ef72ef50d0edea5c5a7c3e.md    |   243 +
+ .../3b443cdfa21d47d6d500641dafa3b2ffbb852961.png   |   Bin 0 -> 56820 bytes
+ .../3be95e12da9986bfb8001d81a35b323a362fcefd.png   |   Bin 0 -> 20032 bytes
+ .../3ccd0291a96a131cbb11cfa4ede02fb4f37a8d7d.png   |   Bin 0 -> 92598 bytes
+ .../3dd3deb0d2fc193aedea4b3a6c4c1f8a6b8f59b6.md    |   248 +
+ .../41262d62282a4b20d19c853482ea35e82f216378.png   |   Bin 0 -> 92652 bytes
+ .../41f1962548b8693fefbfd27ee580b5847493b457.png   |   Bin 0 -> 56992 bytes
+ .../454bbec6912769040c05b896cac6ff045e06dbb6.png   |   Bin 0 -> 35300 bytes
+ .../470233f8f26bf1f086ac719f8a4be1b9fcd290c8.md    |  1401 +++
+ .../49d0f50f199d47322e11b7766db04c96125e0120.md    |   243 +
+ .../4ac82fcb71dc0dfc9ecc74d96800cacdc4c36d39.md    |   208 +
+ .../4b865c531364681e5b26861e14b3be1ee5e8c978.png   |   Bin 0 -> 15576 bytes
+ .../4fd8db34489b61fdf7745b69a963b707dce316b8.md    |  1526 +++
+ .../5662f41700ae7ad38861d665329e5556fcc67879.png   |   Bin 0 -> 21866 bytes
+ .../584a3200e23f80f74aa602928dac155b061ada96.png   |   Bin 0 -> 86171 bytes
+ .../593479a3c8a9295e58002227f853e7def25b12f4.png   |   Bin 0 -> 58747 bytes
+ .../5af1dcf24b1f5fcc7dbcb30e19ed02836f61bc47.png   |   Bin 0 -> 16603 bytes
+ .../5c84c9510e3e89e94b25aa495c66a9aa1189b711.md    |   303 +
+ .../5ee6bddbcc77b4ba578d9417bf4b26eb3ebf341d.png   |   Bin 0 -> 55811 bytes
+ .../60088aa9a826db7676dfe87a872566164ad7a070.md    |  1523 +++
+ .../6167ed4a44f02504e45dc3455c605dd333b7579f.md    |   227 +
+ .../61cde027f4c42c283c9a5c522868f2bed25a6d14.md    |   321 +
+ .../6457eb2fdefd01aab1b7e9e1be1bfdece8e38137.md    |   227 +
+ .../68ae47d78952530335a8db607fa4274b554b213c.md    |   248 +
+ .../69a28f0c7897729c9536cc4870fd278129ab4fdf.md    |   241 +
+ .../6c0e9d1dbf378f9272ea6cf50442b2e6b2fdb240.png   |   Bin 0 -> 32097 bytes
+ .../7a14e54b6be12ba5ded8898fdc75fb9909de327a.png   |   Bin 0 -> 92548 bytes
+ .../7ce6cdda0ef69dbf060950b6c8926dd608b5b7c6.png   |   Bin 0 -> 32396 bytes
+ .../81606517e92817dbccbddda2eefcef49af457f24.md    |   232 +
+ .../846bdc118e78d6f24ae17bd6004ec3857cd8363f.png   |   Bin 0 -> 92870 bytes
+ .../857777863b464f0f0ddb65ae97c09c3983ae5baf.md    |   322 +
+ .../85853478cdf47e5308a31bfe7d03afc591442cc2.md    |   322 +
+ .../8842aa1c1728e5a40a957d6a015b336b09fa17db.png   |   Bin 0 -> 35145 bytes
+ .../8aaef6a8e828b3011c5c26930afc5c498d97895e.md    |   208 +
+ .../8ba7ebcda96e9785460f68c5f1107d263e3de2a6.md    |   208 +
+ .../8ee6598b2cde4ff580fb28c6fb73d06880cd482c.png   |   Bin 0 -> 16443 bytes
+ .../92dde69a49f1a1952582ab12cd5866389aad605e.md    |   322 +
+ .../97cae3c4276c52394a7d7b489b5060b9d3d1c1e7.md    |  1648 +++
+ .../9a7b31f609fd1344560952120df88c7e7d4174d3.md    |  1404 +++
+ .../9af26b368b930ee2f726a75ab0f9820cc5f8461c.md    |   232 +
+ .../9d0d2a989446464c9d95069ef52626db5ff341c1.png   |   Bin 0 -> 47467 bytes
+ .../a15c77414c47648240c67c4328f3bb6764e4d769.png   |   Bin 0 -> 57066 bytes
+ .../a47c3ed0d036211eb09d18b05ad1ac1610ef9279.png   |   Bin 0 -> 34586 bytes
+ .../a4f75eb28652c979b4732a50786f2eea912f2b5d.png   |   Bin 0 -> 34692 bytes
+ .../aa0532e951641ba08f36120f9ab539f7a7283023.png   |   Bin 0 -> 167292 bytes
+ .../aae97205b68b0052588adb5a14b4619cf99f45da.png   |   Bin 0 -> 20534 bytes
+ .../ac4b83abf276fdc06d4a15ec3b63bd0f234b9b01.png   |   Bin 0 -> 34655 bytes
+ .../b239d863dea6a829729a71d3d463bb7cc4ccc2b2.png   |   Bin 0 -> 58078 bytes
+ .../b38d13a2204ec0d6e7b00e05de6d5f95cfd14c51.png   |   Bin 0 -> 40985 bytes
+ .../b455df3f4bbdeb8856a685dadbb632e46f39fbac.png   |   Bin 0 -> 165728 bytes
+ .../b77fa06b8b5f42893cfc01c596d7ea7e719d9633.png   |   Bin 0 -> 21227 bytes
+ .../b9a2e66479165a332d99f72d1400a17abd175970.md    |   321 +
+ .../bb7abbc0928d6e978eca89d2753f726ba96af40a.png   |   Bin 0 -> 34188 bytes
+ .../c0d6d369740a225b1374ca0d17a826f03a722cb1.md    |   241 +
+ .../d4f62d4f42d7db7fb82ba53106090bbec5823cf7.md    |   243 +
+ .../db7b51b942d083be317fa1138dfb9982b09c9685.png   |   Bin 0 -> 113498 bytes
+ .../e4f8575fd0ea44410102a56c95f96c11cf699871.md    |   303 +
+ .../e6d85234cd51aac56593c46b20d5c2c621bd7453.md    |  1645 +++
+ .../e73d4e2326c6beef8ab102b1da126b15e08ad57e.png   |   Bin 0 -> 44784 bytes
+ .../eef856242bd2f0884a1bc96f613f6081b542cf04.png   |   Bin 0 -> 21254 bytes
+ .../f021d70c44ab3894e76c34a149fde31f5e902643.png   |   Bin 0 -> 38473 bytes
+ HW04/reports/html/full-suite/index.html            |    53 +
+ HW04/reports/json/fr03-chromium.json               |  1506 +++
+ HW04/reports/json/fr03-firefox.json                |  1506 +++
+ HW04/reports/json/fr03-webkit.json                 |  1506 +++
+ HW04/reports/json/fr10-chromium.json               |  1331 +++
+ HW04/reports/json/fr10-firefox.json                |  1331 +++
+ HW04/reports/json/fr10-webkit.json                 |  1331 +++
+ HW04/reports/json/fr14-chromium.json               |  1092 ++
+ HW04/reports/json/fr14-firefox.json                |  1092 ++
+ HW04/reports/json/fr14-skill-demo.json             |  2698 +++++
+ HW04/reports/json/fr14-webkit.json                 |  1092 ++
+ HW04/reports/json/fr15-chromium.json               |  1539 +++
+ HW04/reports/json/fr15-firefox.json                |  1539 +++
+ HW04/reports/json/fr15-webkit.json                 |  1539 +++
+ HW04/reports/json/full-suite.json                  | 10576 +++++++++++++++++++
+ HW04/reports/json/matrix-summary.json              |   222 +
+ HW04/reports/json/skill-matrix-summary.json        |    94 +
+ HW04/scripts/build_pdfs_and_verify.js              |   506 +
+ HW04/scripts/extract-evidence.mjs                  |   110 +
+ 244 files changed, 66356 insertions(+), 3 deletions(-)
+
+================================================================================
+Commit: d5e9e74196ed646fd6423fa0038aba81bc1237cc
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:40:11 +0700
+Title:  fix(fr10): harden WebKit /profile navigation via SPA navbar link instead of hard reload
+
+ HW04/automation/pages/UserOrdersPage.ts                | 8 +++++++-
+ HW04/automation/tests/fr10-order-state-machine.spec.ts | 3 +++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+================================================================================
+Commit: 5e6b5595912a1de56aa7b8a121f77aac8d826611
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:22:07 +0700
+Title:  chore(runner): add localhost NO_PROXY for Firefox/WebKit and visible Run-by HTML report banner
+
+ HW04/automation/playwright.config.ts   |  2 +-
+ HW04/automation/scripts/run-matrix.mjs | 33 ++++++++++++++++++++++++++++++---
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+
+================================================================================
+Commit: cf2ca50a0d560a4a4af93623a287e3344da18d2e
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:14:38 +0700
+Title:  feat(skill): build reusable hw04-web-automation-generator Agent Skill and demo FR-14 suite
+
+ .../skills/hw04-web-automation-generator/SKILL.md  |  48 +++++
+ .../scripts/generate_web_suite.mjs                 | 232 +++++++++++++++++++++
+ .../ai-audit/fr14-category-crud-audit-stub.md      |  14 ++
+ .../demo_output/data/fr14-category-crud.csv        |  13 ++
+ .../demo_output/quality-gate-report.json           |  56 +++++
+ .../demo_output/tests/fr14-category-crud.spec.ts   |  33 +++
+ HW04/agent-skill/design.md                         |  62 ++++++
+ HW04/agent-skill/quality-gate-audit.json           | 210 +++++++++++++++++++
+ HW04/agent-skill/specs/fr14-spec.json              | 125 +++++++++++
+ HW04/automation/data/fr14-category-crud.csv        |  13 ++
+ HW04/automation/tests/fr14-category-crud.spec.ts   | 159 ++++++++++++++
+ 11 files changed, 965 insertions(+)
+
+================================================================================
+Commit: db3d289dc149d26fc33eb4eda240f983aea31596
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:12:50 +0700
+Title:  refactor(fr15): migrate all 16 product CRUD cases to RFC-4180 fr15-product-crud.csv
+
+ HW04/automation/data/fr15-product-crud.csv      |  17 ++
+ HW04/automation/tests/fr15-product-crud.spec.ts | 339 ++++++++++++++++++++----
+ 2 files changed, 301 insertions(+), 55 deletions(-)
+
+================================================================================
+Commit: 54363134acac3f372a0db1e6a3efca341a368dce
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:12:10 +0700
+Title:  fix(fr15): human review - add cross-row baseline check for mass-overwrite bug and afterEach cleanup
+
+ HW04/automation/tests/fr15-product-crud.spec.ts | 90 +++++++++++++++----------
+ 1 file changed, 54 insertions(+), 36 deletions(-)
+
+================================================================================
+Commit: e5d56bd2d9fd37777c1775f3fec3f01093fd1ca3
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:11:56 +0700
+Title:  test(fr15): add initial AI-generated automation draft for FR-15 product CRUD
+
+ HW04/automation/tests/fr15-product-crud.spec.ts | 42 +++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+================================================================================
+Commit: 59e6a03c7a6bcda2a8878873a5682abe48d7188b
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:11:26 +0700
+Title:  test(fr10): expand data-driven fr10-order-state-machine.json to 15 cases including shipping-cancel & XSS
+
+ HW04/automation/data/fr10-order-state-machine.json | 197 ++++++++++++++++++
+ .../tests/fr10-order-state-machine.spec.ts         | 226 ++++++++++++++++-----
+ 2 files changed, 377 insertions(+), 46 deletions(-)
+
+================================================================================
+Commit: 7501f151a5af4713fb71074d90ae5dac540f2439
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:11:02 +0700
+Title:  fix(fr10): human review - stabilize cross-app User/Admin order isolation and alert handling
+
+ .../tests/fr10-order-state-machine.spec.ts         | 77 ++++++++++++++++------
+ 1 file changed, 57 insertions(+), 20 deletions(-)
+
+================================================================================
+Commit: 7b03204c4f1d91ece90efe8d95f17e78054cae13
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:10:49 +0700
+Title:  test(fr10): add initial AI-generated automation draft for FR-10 order state machine
+
+ .../tests/fr10-order-state-machine.spec.ts         | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+================================================================================
+Commit: 6fa641b4cb8145b6a4ee8fbb67c731696c0fa132
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:10:49 +0700
+Title:  fix(fr03): resolve synchronous alert() click deadlock and stabilize worker attribution title
+
+ HW04/automation/pages/AdminBasePage.ts             | 15 +++++++----
+ HW04/automation/pages/AdminProductsPage.ts         | 15 +++++++----
+ HW04/automation/pages/ForgotPasswordPage.ts        | 30 ++++++++++++++--------
+ HW04/automation/pages/UserOrdersPage.ts            | 15 +++++++----
+ HW04/automation/playwright.config.ts               |  6 ++++-
+ HW04/automation/tests/fr03-forgot-password.spec.ts |  6 ++---
+ HW04/automation/utils/attribution.ts               |  2 ++
+ 7 files changed, 60 insertions(+), 29 deletions(-)
+
+================================================================================
+Commit: 647af2e5e6218fdb832367d2834585c01a646c1a
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:07:49 +0700
+Title:  refactor(fr03): externalize 16 test cases into fr03-forgot-password.json and strengthen SRS assertions
+
+ HW04/automation/data/fr03-forgot-password.json     | 210 ++++++++++++++++++
+ HW04/automation/tests/fr03-forgot-password.spec.ts | 245 +++++++++++++++++----
+ 2 files changed, 414 insertions(+), 41 deletions(-)
+
+================================================================================
+Commit: 4245139976ddc1c630beec7d671426e9ad8a4dc2
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:07:18 +0700
+Title:  fix(fr03): human review - fix fragile label selectors, dialog race & add isolated user fixture
+
+ HW04/automation/tests/fr03-forgot-password.spec.ts | 69 ++++++++++++----------
+ 1 file changed, 39 insertions(+), 30 deletions(-)
+
+================================================================================
+Commit: 5a9af0f7f4dbb0309359080e99ee03b8b5d85d92
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:06:23 +0700
+Title:  test(fr03): add initial AI-generated automation draft for FR-03
+
+ HW04/automation/tests/fr03-forgot-password.spec.ts | 36 ++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+================================================================================
+Commit: 9d4505f039ebddade0896efb2cbee948339309cf
+Author: denny188 <gaolua217@gmail.com>
+Date:   2026-12-11 15:05:44 +0700
+Title:  chore(hw04): initialize Playwright TypeScript multi-browser scaffold and config
+
+ .agent/hw04-config.json                      |  71 +++++++++++
+ .gitignore                                   |   8 ++
+ HW04/automation/package-lock.json            |  93 ++++++++++++++
+ HW04/automation/package.json                 |  17 +++
+ HW04/automation/pages/AdminBasePage.ts       |  53 ++++++++
+ HW04/automation/pages/AdminCategoriesPage.ts |  52 ++++++++
+ HW04/automation/pages/AdminOrdersPage.ts     |  45 +++++++
+ HW04/automation/pages/AdminProductsPage.ts   |  94 ++++++++++++++
+ HW04/automation/pages/ForgotPasswordPage.ts  |  83 ++++++++++++
+ HW04/automation/pages/UserOrdersPage.ts      |  48 +++++++
+ HW04/automation/playwright.config.ts         |  65 ++++++++++
+ HW04/automation/scripts/run-matrix.mjs       | 182 +++++++++++++++++++++++++++
+ HW04/automation/tsconfig.json                |  13 ++
+ HW04/automation/utils/attribution.ts         |   4 +
+ HW04/automation/utils/dataLoader.ts          | 110 ++++++++++++++++
+ HW04/automation/utils/sutHelper.ts           | 155 +++++++++++++++++++++++
+ 16 files changed, 1093 insertions(+)
+
