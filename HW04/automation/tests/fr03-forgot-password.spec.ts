@@ -1,36 +1,45 @@
 import { test, expect } from '@playwright/test';
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
+import { ADMIN_CREDENTIALS, deleteUserById, loginApi, registerIsolatedUser } from '../utils/sutHelper';
 
-// Initial AI-generated draft for FR-03 (before Human Review & Data-Driven refactor)
-const inlineEmails = [
-  { id: 'FR03-DRAFT-01', email: 'test@eshop.com', shouldSucceed: true },
-  { id: 'FR03-DRAFT-02', email: 'unknown@eshop.com', shouldSucceed: false },
-];
+// Human Review Pass 1:
+// - Replaced fragile getByLabel() locators with ForgotPasswordPage POM (JSX labels lack htmlFor/id)
+// - Replaced waitForTimeout(1000) with deterministic waitForEvent('dialog') and web-first assertions
+// - Isolated each test with registerIsolatedUser() instead of mutating shared test@eshop.com
+test.describe('FR-03 Forgot Password (Human Review Stabilized)', () => {
+  test('FR03-REV-01: isolated user requests OTP without label locator timeout', async ({ page, request }) => {
+    const admin = await loginApi(request, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password);
+    const user = await registerIsolatedUser(request, 'fr03-rev1');
+    try {
+      const fp = new ForgotPasswordPage(page);
+      await fp.goto();
+      const otp = await fp.requestOtpExpectSuccess(user.email);
+      expect(otp).toMatch(/^\d{6}$/);
+    } finally {
+      await deleteUserById(request, admin.token, user.id);
+    }
+  });
 
-test.describe('FR-03 Forgot Password (AI Initial Draft)', () => {
-  for (const row of inlineEmails) {
-    test(`${row.id}: request OTP for ${row.email}`, async ({ page }) => {
-      await page.goto('http://localhost:5173/forgot-password');
-      await page.getByLabel('Nhập Email của bạn').fill(row.email);
-      await page.getByRole('button', { name: 'Lấy mã OTP' }).click();
-      await page.waitForTimeout(1000);
-      if (row.shouldSucceed) {
-        const text = await page.locator('.bg-green-100').textContent();
-        expect(text).toContain('Mã OTP');
-      }
-    });
-  }
+  test('FR03-REV-02: unregistered email triggers deterministic alert dialog', async ({ page }) => {
+    const fp = new ForgotPasswordPage(page);
+    await fp.goto();
+    const alertMsg = await fp.requestOtpExpectDialog('unknown_hw04@eshop-test.local');
+    expect(alertMsg).toContain('User not found');
+    await expect(fp.requestOtpButton).toBeVisible();
+  });
 
-  test('FR03-DRAFT-03: reset password happy path', async ({ page }) => {
-    await page.goto('http://localhost:5173/forgot-password');
-    await page.getByLabel('Nhập Email của bạn').fill('test@eshop.com');
-    await page.getByRole('button', { name: 'Lấy mã OTP' }).click();
-    await page.waitForTimeout(1000);
-    const banner = (await page.locator('.bg-green-100').textContent()) || '';
-    const otp = banner.split(':').pop()?.trim() || '';
-    await page.getByLabel('Mã OTP (4 số)').fill(otp);
-    await page.getByLabel('Mật khẩu mới').fill('NewPass1!');
-    await page.getByRole('button', { name: 'Đặt lại mật khẩu' }).click();
-    await page.waitForTimeout(1000);
-    await expect(page).toHaveURL(/login/);
+  test('FR03-REV-03: reset password with SRS-compliant strong password', async ({ page, request }) => {
+    const admin = await loginApi(request, ADMIN_CREDENTIALS.email, ADMIN_CREDENTIALS.password);
+    const user = await registerIsolatedUser(request, 'fr03-rev3');
+    try {
+      const fp = new ForgotPasswordPage(page);
+      await fp.goto();
+      const otp = await fp.requestOtpExpectSuccess(user.email);
+      const alertMsg = await fp.submitResetExpectDialog(otp, 'NewPass1!');
+      expect(alertMsg).toContain('Đổi mật khẩu thành công');
+      await expect(page).toHaveURL(/\/login$/);
+    } finally {
+      await deleteUserById(request, admin.token, user.id);
+    }
   });
 });
