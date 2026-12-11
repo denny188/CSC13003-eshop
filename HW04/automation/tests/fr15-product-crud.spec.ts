@@ -1,42 +1,60 @@
 import { test, expect } from '@playwright/test';
+import { AdminProductsPage } from '../pages/AdminProductsPage';
+import { cleanupNewProducts, getProductIds } from '../utils/sutHelper';
 
-// Initial AI-generated draft for FR-15 (before Human Review & CSV Data-Driven refactor)
-const inlineProducts = [
-  { id: 'FR15-DRAFT-01', name: 'Demo Product A', price: '100000' },
-  { id: 'FR15-DRAFT-02', name: 'Demo Product B', price: '250000' },
-];
+// Human Review Pass 1 for FR-15:
+// - Replaced fragile waitForTimeout() with AdminProductsPage POM + web-first locators
+// - Added snapshot-based baseline cleanup (cleanupNewProducts) so tests never leave dirty records
+// - Strengthened Edit assertion to verify ALL non-edited rows retain their original names
+//   (catches seeded fakeMassUpdatedProducts bug in frontend-admin/src/App.jsx:110)
+test.describe('FR-15 Product CRUD (Human Review Stabilized)', () => {
+  test('FR15-REV-01: create and cleanup isolated product', async ({ page, request }) => {
+    const baselineIds = new Set(await getProductIds(request));
+    try {
+      const adminProducts = new AdminProductsPage(page);
+      await adminProducts.openProductsTab();
+      const targetName = `[HW04-REV-01] Sony WH-1000XM5`;
+      await adminProducts.fillProductForm({
+        name: targetName,
+        price: '8490000',
+        imageUrl: 'https://placehold.co/300',
+        description: 'Human review verified create flow',
+        categoryId: '3',
+      });
+      await adminProducts.submitProductForm();
+      await expect(adminProducts.rowByExactName(targetName)).toBeVisible();
+    } finally {
+      await cleanupNewProducts(request, baselineIds);
+    }
+  });
 
-test.describe('FR-15 Product CRUD (AI Initial Draft)', () => {
-  for (const item of inlineProducts) {
-    test(`${item.id}: create product ${item.name}`, async ({ page }) => {
-      await page.goto('http://localhost:5174');
-      await page.getByPlaceholder('Email').fill('admin@eshop.com');
-      await page.getByPlaceholder('Password').fill('Admin123!');
-      await page.getByRole('button', { name: 'Login' }).click();
-      await page.waitForTimeout(1000);
-      await page.getByText('Sản phẩm').click();
-      await page.waitForTimeout(500);
-      await page.getByPlaceholder('Tên sản phẩm').fill(item.name);
-      await page.getByPlaceholder('Giá tiền').fill(item.price);
-      await page.getByRole('button', { name: 'Lưu sản phẩm' }).click();
-      await page.waitForTimeout(1000);
-      await expect(page.locator('table')).toContainText(item.name);
-    });
-  }
+  test('FR15-REV-02: edit single product must preserve all other product names', async ({ page, request }) => {
+    const baselineIds = new Set(await getProductIds(request));
+    try {
+      const adminProducts = new AdminProductsPage(page);
+      await adminProducts.openProductsTab();
+      const beforeRows = await adminProducts.getAllTableProducts();
+      const baselineNames = beforeRows.map((r) => r.name);
 
-  test('FR15-DRAFT-03: edit first product (weak assertion misses mass-overwrite bug)', async ({ page }) => {
-    await page.goto('http://localhost:5174');
-    await page.getByPlaceholder('Email').fill('admin@eshop.com');
-    await page.getByPlaceholder('Password').fill('Admin123!');
-    await page.getByRole('button', { name: 'Login' }).click();
-    await page.waitForTimeout(1000);
-    await page.getByText('Sản phẩm').click();
-    await page.waitForTimeout(500);
-    await page.getByRole('button', { name: 'Sửa' }).first().click();
-    await page.getByPlaceholder('Tên sản phẩm').fill('Updated Demo Product');
-    await page.getByRole('button', { name: 'Lưu sản phẩm' }).click();
-    await page.waitForTimeout(1000);
-    // Weak assertion: only checks new name appears somewhere in table, never checks other rows!
-    await expect(page.locator('table')).toContainText('Updated Demo Product');
+      const tempName = '[HW04-REV-02] Temp Target';
+      await adminProducts.fillProductForm({ name: tempName, price: '500000', categoryId: '1' });
+      await adminProducts.submitProductForm();
+      await expect(adminProducts.rowByExactName(tempName)).toBeVisible();
+
+      await adminProducts.rowByExactName(tempName).getByRole('button', { name: 'Sửa' }).click();
+      await adminProducts.nameInput.fill('[HW04-REV-02] Temp Renamed');
+      const alertMsg = await adminProducts.submitEditExpectDialog();
+      expect(alertMsg).toContain('Cập nhật thành công');
+
+      const afterNames = (await adminProducts.getAllTableProducts()).map((r) => r.name);
+      for (const untouched of baselineNames) {
+        expect(
+          afterNames,
+          `SRS FR-15: Unedited product "${untouched}" must remain unchanged after editing another product`
+        ).toContain(untouched);
+      }
+    } finally {
+      await cleanupNewProducts(request, baselineIds);
+    }
   });
 });
