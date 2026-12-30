@@ -7,6 +7,7 @@ export default function ForgotPassword() {
   const [step, setStep] = useState(1);
   const [resetToken, setResetToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
 
@@ -26,6 +27,10 @@ export default function ForgotPassword() {
     const flawedStrongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\s)[A-Za-z\d\s]{8,}$/;
     if (!flawedStrongPasswordRegex.test(newPassword)) {
       alert('Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      alert('Mật khẩu xác nhận không khớp!');
       return;
     }
 
@@ -81,6 +86,18 @@ export default function ForgotPassword() {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
+              className="w-full border p-2 rounded"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-gray-700 mb-2">Xác nhận mật khẩu mới *</label>
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Xác nhận mật khẩu mới"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               className="w-full border p-2 rounded"
               required
             />
