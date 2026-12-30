@@ -301,6 +301,7 @@ export default function App() {
                 className="border p-2 rounded flex-1"
                 value={categoryName}
                 onChange={(e) => setCategoryName(e.target.value)}
+                required
               />
               <button className="bg-blue-600 text-white px-4 py-2 rounded">
                 Thêm mới
@@ -505,6 +506,7 @@ export default function App() {
                   onChange={(e) =>
                     setProductForm({ ...productForm, price: e.target.value })
                   }
+                  required
                 />
                 <input
                   placeholder="URL Ảnh"

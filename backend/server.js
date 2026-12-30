@@ -247,7 +247,8 @@ app.get("/api/categories", (req, res) => {
 });
 
 app.post("/api/categories", authenticateToken, (req, res) => {
-  const { name } = req.body;
+  const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+  if (!name) return res.status(400).json({ error: "Category name is required" });
   db.run("INSERT INTO categories (name) VALUES (?)", [name], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: "Category created", id: this.lastID });
