@@ -547,9 +547,6 @@ app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
       if (currentStatus === "shipping" && status === "delivered")
         isValidTransition = true;
 
-      if (currentStatus === "canceled" && status === "delivered")
-        isValidTransition = true;
-
       if (!isValidTransition) {
         return res.status(400).json({
           error: `Invalid state transition from ${currentStatus} to ${status}`,
