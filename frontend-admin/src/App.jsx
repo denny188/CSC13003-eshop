@@ -107,11 +107,7 @@ export default function App() {
     try {
       if (productForm.id) {
         await axios.put(`${API_URL}/products/${productForm.id}`, productForm);
-        const fakeMassUpdatedProducts = products.map((p) => ({
-          ...p,
-          name: productForm.name,
-        }));
-        setProducts(fakeMassUpdatedProducts);
+        await fetchData();
         alert("Cập nhật thành công!");
       } else {
         await axios.post(`${API_URL}/products`, productForm);
@@ -796,12 +792,9 @@ export default function App() {
                     <td className="p-3">
                       {Number(o.total_amount || 0).toLocaleString()} ₫
                     </td>
-                    <td
-                      className="p-3 font-mono text-sm"
-                      dangerouslySetInnerHTML={{
-                        __html: o.shipping_address || "Chưa cập nhật",
-                      }}
-                    />
+                    <td className="p-3 font-mono text-sm">
+                      {o.shipping_address || "Chưa cập nhật"}
+                    </td>
                     <td className="p-3">
                       <span
                         className={`px-2 py-1 rounded text-sm ${statusStyle(o.status)}`}
@@ -857,14 +850,6 @@ export default function App() {
                             onClick={() => updateOrderStatus(o.id, "delivered")}
                           >
                             Hoàn thành
-                          </button>
-                        )}
-                        {o.status === "canceled" && (
-                          <button
-                            className="bg-green-500 text-white px-2 py-1 rounded text-xs"
-                            onClick={() => updateOrderStatus(o.id, "delivered")}
-                          >
-                            Đánh dấu Đã giao
                           </button>
                         )}
                       </div>
