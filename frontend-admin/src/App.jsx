@@ -587,7 +587,7 @@ export default function App() {
                       />
                     </td>
                     <td className="p-3">{p.name}</td>
-                    <td className="p-3">{p.price} ₫</td>
+                    <td className="p-3">{Number(p.price || 0).toLocaleString()} ₫</td>
                     <td className="p-3 flex gap-2">
                       <button
                         className="bg-yellow-500 text-white px-2 py-1 rounded text-sm"
