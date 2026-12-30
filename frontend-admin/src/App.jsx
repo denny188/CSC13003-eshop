@@ -796,12 +796,9 @@ export default function App() {
                     <td className="p-3">
                       {Number(o.total_amount || 0).toLocaleString()} ₫
                     </td>
-                    <td
-                      className="p-3 font-mono text-sm"
-                      dangerouslySetInnerHTML={{
-                        __html: o.shipping_address || "Chưa cập nhật",
-                      }}
-                    />
+                    <td className="p-3 font-mono text-sm">
+                      {o.shipping_address || "Chưa cập nhật"}
+                    </td>
                     <td className="p-3">
                       <span
                         className={`px-2 py-1 rounded text-sm ${statusStyle(o.status)}`}
