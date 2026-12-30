@@ -40,7 +40,8 @@ export default function ForgotPassword() {
 
   return (
     <div className="max-w-md mx-auto mt-10 bg-white p-8 border rounded shadow-sm">
-      <h2 className="text-2xl font-bold mb-6 text-center">Quên Mật Khẩu</h2>
+      <h2 className="text-2xl font-bold mb-2 text-center">Quên Mật Khẩu</h2>
+      <p className="text-sm text-gray-500 text-center mb-6">Bước {step} / 2</p>
 
       {step === 1 && (
         <form onSubmit={handleRequest} className="space-y-4">
@@ -57,6 +58,11 @@ export default function ForgotPassword() {
           <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded">
             Lấy mã OTP
           </button>
+          <div className="text-center mt-2">
+            <Link to="/login" className="text-sm text-blue-600 hover:underline">
+              Quay lại đăng nhập
+            </Link>
+          </div>
         </form>
       )}
 
