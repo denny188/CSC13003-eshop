@@ -197,7 +197,7 @@ export default function Profile() {
                   </td>
                   <td className="p-2">
                     {/* Nút hủy hiển thị khi chưa giao xong và chưa hủy (kể cả khi đang giao) */}
-                    {o.status !== "delivered" && o.status !== "canceled" && (
+                    {(o.status === "pending" || o.status === "confirmed") && (
                       <button
                         onClick={() => cancelOrder(o.id)}
                         className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs"
