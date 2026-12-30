@@ -47,7 +47,7 @@ export default function ForgotPassword() {
           <div>
             <label className="block text-gray-700 mb-2">Nhập Email của bạn</label>
             <input
-              type="text"
+              type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full border p-2 rounded"
