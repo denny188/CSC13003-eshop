@@ -166,9 +166,16 @@ app.get("/api/products/:id", (req, res) => {
 
 app.post("/api/products", (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
+  const trimmedName = typeof name === "string" ? name.trim() : "";
+  if (!trimmedName || trimmedName.length > 255) {
+    return res.status(400).json({ error: "Product name must be 1–255 characters" });
+  }
+  if (!Number.isFinite(Number(price)) || Number(price) <= 0) {
+    return res.status(400).json({ error: "Product price must be greater than 0" });
+  }
   db.run(
     "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-    [name, price, description, imageUrl, category_id],
+    [trimmedName, Number(price), description, imageUrl, category_id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Product created", id: this.lastID });
@@ -178,9 +185,16 @@ app.post("/api/products", (req, res) => {
 
 app.put("/api/products/:id", (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
+  const trimmedName = typeof name === "string" ? name.trim() : "";
+  if (!trimmedName || trimmedName.length > 255) {
+    return res.status(400).json({ error: "Product name must be 1–255 characters" });
+  }
+  if (!Number.isFinite(Number(price)) || Number(price) <= 0) {
+    return res.status(400).json({ error: "Product price must be greater than 0" });
+  }
   db.run(
     "UPDATE products SET name = ?, price = ?, description = ?, imageUrl = ?, category_id = ? WHERE id = ?",
-    [name, price, description, imageUrl, category_id, req.params.id],
+    [trimmedName, Number(price), description, imageUrl, category_id, req.params.id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Product updated" });
