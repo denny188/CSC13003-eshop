@@ -69,7 +69,7 @@ app.post("/api/forgot-password", (req, res) => {
   const { email } = req.body;
   db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
     if (!user) return res.status(404).json({ error: "User not found" });
-    const resetToken = Math.floor(1000 + Math.random() * 9000).toString();
+    const resetToken = Math.floor(100000 + Math.random() * 900000).toString();
     db.run(
       "UPDATE users SET reset_token = ? WHERE id = ?",
       [resetToken, user.id],
@@ -545,9 +545,6 @@ app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
       )
         isValidTransition = true;
       if (currentStatus === "shipping" && status === "delivered")
-        isValidTransition = true;
-
-      if (currentStatus === "canceled" && status === "delivered")
         isValidTransition = true;
 
       if (!isValidTransition) {

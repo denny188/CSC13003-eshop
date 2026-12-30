@@ -66,7 +66,7 @@ export default function ForgotPassword() {
             {message}
           </div>
           <div>
-            <label className="block text-gray-700 mb-2">Mã OTP (4 số)</label>
+            <label className="block text-gray-700 mb-2">Mã OTP (6 số)</label>
             <input
               type="text"
               value={resetToken}
